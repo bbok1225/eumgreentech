@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주식회사 이음그린텍 | EUM GREENTECH - 친환경 복합 신소재 R&D</title>
+  <meta name="description" content="30년의 현장이 빚어낸 새로운 물질의 결, 주식회사 이음그린텍. 전북 익산 기반 친환경 고분자 복합 신소재 R&D 기업입니다." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Pretendard & Space Grotesk & JetBrains Mono Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#0D0F12',
+            cardDark: '#15181E',
+            cardHover: '#1B1F27',
+            limeAccent: '#C8F558',
+            limeHover: '#B5E63E',
+            offWhite: '#F4F5F7',
+            mutedGray: '#9CA3AF',
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Pretendard', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0D0F12;
+      color: #F4F5F7;
+      font-family: 'Pretendard', sans-serif;
+      overflow-x: hidden;
+      word-break: keep-all;
+    }
+
+    /* 미세한 엔지니어링 그리드 배경 */
+    .tech-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* 벤토 카드 기본 스타일 */
+    .bento-card {
+      background-color: #15181E;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(200, 245, 88, 0.35);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.75);
+    }
+
+    /* 네온 라임 글로우 */
+    .lime-glow {
+      box-shadow: 0 0 24px rgba(200, 245, 88, 0.25);
+    }
+    .lime-glow:hover {
+      box-shadow: 0 0 34px rgba(200, 245, 88, 0.45);
+    }
+
+    /* 스크롤 등장 애니메이션 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==================== 관리자 수정 모드 전용 시각 표시 ==================== */
+    body.edit-mode-active [data-editable="true"] {
+      outline: 1.5px dashed rgba(200, 245, 88, 0.45);
+      outline-offset: 4px;
+      border-radius: 6px;
+      cursor: text;
+      transition: outline-color 0.2s ease, background-color 0.2s ease;
+    }
+    body.edit-mode-active [data-editable="true"]:hover {
+      outline-color: #C8F558;
+      background-color: rgba(200, 245, 88, 0.06);
+    }
+    body.edit-mode-active [data-editable="true"]:focus {
+      outline: 2px solid #C8F558;
+      background-color: rgba(200, 245, 88, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-charcoal text-offWhite antialiased selection:bg-limeAccent selection:text-charcoal">
+
+  <!-- ==================== 1. 상단 고정 글래스모피즘 헤더 ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-charcoal/80 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-18 py-3.5 flex items-center justify-between">
+      <!-- 브랜드 로고 -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-limeAccent/15 border border-limeAccent/50 flex items-center justify-center lime-glow">
+          <svg class="w-5 h-5 text-limeAccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="6" r="3" />
+            <circle cx="18" cy="18" r="3" />
+            <line x1="8.7" y1="10.7" x2="15.3" y2="7.3" />
+            <line x1="8.7" y1="13.3" x2="15.3" y2="16.7" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-editable="true" class="text-base sm:text-lg font-bold tracking-tight text-offWhite leading-none">주식회사 이음그린텍</span>
+          <span data-editable="true" class="font-mono text-[10px] tracking-[0.2em] text-mutedGray mt-1">EUM GREENTECH</span>
+        </div>
+      </a>
+
+      <!-- 데스크톱 내비게이션 -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-mutedGray">
+        <a href="#story" class="hover:text-offWhite transition-colors">비전 &amp; 스토리</a>
+        <a href="#pipeline" class="hover:text-offWhite transition-colors">R&amp;D 파이프라인</a>
+        <a href="#iksan-hub" class="hover:text-offWhite transition-colors">익산 거점</a>
+        <a href="#contact" class="hover:text-offWhite transition-colors">제휴 문의</a>
+      </nav>
+
+      <!-- 우측 CTA 버튼 & 모바일 토글 -->
+      <div class="flex items-center gap-2.5">
+        <a href="#contact" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-limeAccent text-charcoal text-xs sm:text-sm font-bold hover:bg-limeHover transition-all lime-glow">
+          <span data-editable="true">R&amp;D·제휴 문의</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" />
+          </svg>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="메뉴 열기" class="md:hidden p-2 rounded-xl border border-white/10 text-mutedGray hover:text-offWhite">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 메뉴 패널 -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cardDark/95 backdrop-blur-xl border-t border-white/[0.08] px-6 py-4 space-y-2.5">
+      <a href="#story" class="block py-2 text-sm text-mutedGray hover:text-limeAccent mobile-link">비전 &amp; 스토리</a>
+      <a href="#pipeline" class="block py-2 text-sm text-mutedGray hover:text-limeAccent mobile-link">R&amp;D 파이프라인</a>
+      <a href="#iksan-hub" class="block py-2 text-sm text-mutedGray hover:text-limeAccent mobile-link">익산 거점</a>
+      <a href="#contact" class="block py-2 text-sm text-limeAccent font-semibold mobile-link">제휴 문의</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. 히어로 섹션 (Interactive Polymer Canvas) ==================== -->
+  <section id="top" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden border-b border-white/[0.08]">
+    <!-- 인터랙티브 배경 캔버스 -->
+    <canvas id="heroPolymerCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80"></canvas>
+    <!-- 배경 그라데이션 비네트 -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-charcoal/40 via-transparent to-charcoal"></div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+      <div class="max-w-3xl space-y-6">
+        <!-- 상단 필 뱃지 -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cardDark/90 border border-white/10 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-limeAccent animate-pulse"></span>
+          <span data-editable="true" class="font-mono text-xs tracking-wider text-limeAccent font-semibold">CLIMATE-TECH &amp; POLYMER R&amp;D • IKSAN</span>
+        </div>
+
+        <!-- 메인 헤드라인 -->
+        <h1 data-editable="true" class="text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.16] text-offWhite">
+          30년의 현장이 빚어낸<br />
+          새로운 물질의 결, 이음그린텍
+        </h1>
+
+        <!-- 서브타이틀 -->
+        <p data-editable="true" class="text-base sm:text-lg text-mutedGray leading-relaxed max-w-2xl">
+          버려진 폐플라스틱에 고기능성 컴파운딩 기술을 더해 산업 현장이 신뢰하는 고부가가치 복합 신소재를 개발합니다. 원료의 물성을 꿰뚫는 현장 노하우와 산학연 R&amp;D가 만나는 기후테크 소재 기업입니다.
+        </p>
+
+        <!-- 액션 버튼 -->
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+          <a href="#pipeline" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-limeAccent text-charcoal font-bold text-sm sm:text-base hover:bg-limeHover transition-all lime-glow">
+            <span data-editable="true">R&amp;D 파이프라인 살펴보기</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-cardDark/90 border border-white/15 text-offWhite font-semibold text-sm sm:text-base hover:border-limeAccent/50 transition-all">
+            <span data-editable="true">산학연·수요기업 파트너 문의</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3대 핵심 지표 벤토 블록 -->
+      <div class="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <div class="bento-card rounded-3xl p-6 sm:p-7">
+          <div class="flex items-center justify-between">
+            <span data-editable="true" class="font-display text-2xl sm:text-3xl font-bold text-limeAccent">30+ YRS</span>
+            <span class="font-mono text-xs text-mutedGray px-2.5 py-1 rounded-full bg-white/[0.04]">HERITAGE</span>
+          </div>
+          <h2 data-editable="true" class="mt-4 text-base sm:text-lg font-bold text-offWhite">현장 원료·물성 노하우</h2>
+          <p data-editable="true" class="mt-1.5 text-sm text-mutedGray leading-relaxed">
+            플라스틱 재생 칩 생산부터 산업용 파이프·필름·자재 납품까지 30년간 축적한 실전 데이터
+          </p>
+        </div>
+
+        <div class="bento-card rounded-3xl p-6 sm:p-7">
+          <div class="flex items-center justify-between">
+            <span data-editable="true" class="font-display text-2xl sm:text-3xl font-bold text-limeAccent">PCR / PIR</span>
+            <span class="font-mono text-xs text-mutedGray px-2.5 py-1 rounded-full bg-white/[0.04]">COMPOUNDING</span>
+          </div>
+          <h2 data-editable="true" class="mt-4 text-base sm:text-lg font-bold text-offWhite">고기능 복합 컴파운딩</h2>
+          <p data-editable="true" class="mt-1.5 text-sm text-mutedGray leading-relaxed">
+            인장강도·내열성·용융지수(MI)를 정밀 제어해 신재급 가공성을 구현하는 업사이클링 소재
+          </p>
+        </div>
+
+        <div class="bento-card rounded-3xl p-6 sm:p-7">
+          <div class="flex items-center justify-between">
+            <span data-editable="true" class="font-display text-2xl sm:text-3xl font-bold text-limeAccent">IKSAN HUB</span>
+            <span class="font-mono text-xs text-mutedGray px-2.5 py-1 rounded-full bg-white/[0.04]">ECOSYSTEM</span>
+          </div>
+          <h2 data-editable="true" class="mt-4 text-base sm:text-lg font-bold text-offWhite">전북 익산 산학연 R&amp;D 거점</h2>
+          <p data-editable="true" class="mt-1.5 text-sm text-mutedGray leading-relaxed">
+            익산 지역 대학 연구실·소재 연구기관 및 전북권 제조 산업단지를 잇는 개방형 연구 거점
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 벤토 섹션 1: 비전 & 브랜드 스토리 ==================== -->
+  <section id="story" class="py-20 sm:py-28 border-b border-white/[0.08]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+      <div class="max-w-2xl space-y-3 mb-12">
+        <span data-editable="true" class="font-mono text-xs tracking-[0.2em] text-limeAccent font-semibold uppercase">VISION &amp; BRAND STORY</span>
+        <h2 data-editable="true" class="text-2xl sm:text-4xl font-bold tracking-tight">
+          현장의 감각을 과학적 신소재로 확장하다
+        </h2>
+        <p data-editable="true" class="text-sm sm:text-base text-mutedGray">
+          주식회사 이음그린텍은 버려진 자원의 가치를 다시 보고, 세대와 기술을 연결하는 소재 전문 벤처입니다.
+        </p>
+      </div>
+
+      <!-- 비대칭 3-카드 벤토 그리드 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 카드 1: 30년 현장 헤리티지 (7컬럼) -->
+        <div class="lg:col-span-7 bento-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="inline-block font-mono text-xs px-3 py-1 rounded-full bg-limeAccent/10 text-limeAccent border border-limeAccent/25">01 · FIELD-PROVEN HERITAGE</span>
+            <h3 data-editable="true" class="text-xl sm:text-2xl font-bold text-offWhite">
+              30년 플라스틱 재활용 현장에서 시작된 R&amp;D 벤처
+            </h3>
+            <p data-editable="true" class="text-sm sm:text-base text-mutedGray leading-relaxed">
+              30여 년간 폐플라스틱을 선별·가공하여 고품질 재생 칩을 생산하고, 국내외 산업용 파이프 제조사와 비닐·공업용 자재 기업에 직접 공급해 왔습니다. 이제는 단순 원료 재생을 넘어, 제조 현장이 직면한 ESG 규제와 원가 절감 과제를 동시에 해결하는 고기능 복합 신소재 R&amp;D 기업으로 도약합니다.
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-white/[0.08] flex flex-wrap gap-2">
+            <span data-editable="true" class="text-xs px-3 py-1 rounded-lg bg-charcoal text-mutedGray border border-white/10">산업용 파이프·배관 납품 이력</span>
+            <span data-editable="true" class="text-xs px-3 py-1 rounded-lg bg-charcoal text-mutedGray border border-white/10">필름·공업용 자재 원료 설계</span>
+          </div>
+        </div>
+
+        <!-- 카드 2: 현장 기반 물성 엔지니어링 (5컬럼) -->
+        <div class="lg:col-span-5 bento-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="inline-block font-mono text-xs px-3 py-1 rounded-full bg-white/[0.05] text-limeAccent">02 · MATERIAL ENGINEERING</span>
+            <h3 data-editable="true" class="text-xl font-bold text-offWhite">
+              현장이 겪는 물성 한계를 정면으로 해결합니다
+            </h3>
+            <p data-editable="true" class="text-sm text-mutedGray leading-relaxed">
+              일반 재생 원료는 강도 저하, 내열성 부족, 불규칙한 용융지수(MI)로 인해 고부가가치 제품 적용이 까다롭습니다. 이음그린텍은 30년 선별 노하우에 기능성 첨가제 및 상용화제 배합 기술을 결합해 실제 생산 라인에서 바로 쓰이는 물성을 구현합니다.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/[0.08] font-mono text-xs text-limeAccent">
+            TENSILE STRENGTH · HEAT RESISTANCE · MI CONTROL
+          </div>
+        </div>
+
+        <!-- 카드 3: 하단 와이드 스토리 카드 (12컬럼) -->
+        <div class="lg:col-span-12 bento-card rounded-3xl p-7 sm:p-9 bg-gradient-to-r from-cardDark via-cardDark to-[#192018]">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8 space-y-3">
+              <span class="inline-block font-mono text-xs px-3 py-1 rounded-full bg-limeAccent text-charcoal font-bold">03 · SECOND LEAP &amp; LEADERSHIP</span>
+              <h3 data-editable="true" class="text-xl sm:text-2xl font-bold text-offWhite">
+                멈추지 않는 장인정신, 여성·시니어 기술창업의 새로운 기준
+              </h3>
+              <p data-editable="true" class="text-sm sm:text-base text-mutedGray leading-relaxed">
+                긴 투병의 시간을 이겨내고 다시 산업 현장에 선 대표자의 뚝심은 이음그린텍의 가장 단단한 자산입니다. 현장의 살아있는 경험과 젊은 연구진의 첨단 고분자 기술을 연결하여, 끝까지 책임지는 정직한 신소재 파트너가 되겠습니다.
+              </p>
+            </div>
+            <div class="lg:col-span-4 p-5 rounded-2xl bg-charcoal/80 border border-limeAccent/25">
+              <p data-editable="true" class="text-sm font-medium text-offWhite leading-relaxed">
+                “칩의 색과 결만 보아도 쓰임을 압니다. 30년 현장의 눈에 과학적 데이터를 더해, 대한민국 제조업이 믿고 쓰는 친환경 소재를 만들겠습니다.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 벤토 섹션 2: 핵심 R&D 파이프라인 ==================== -->
+  <section id="pipeline" class="py-20 sm:py-28 border-b border-white/[0.08] tech-grid">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+      <div class="max-w-2xl space-y-3 mb-12">
+        <span data-editable="true" class="font-mono text-xs tracking-[0.2em] text-limeAccent font-semibold uppercase">CORE R&amp;D PIPELINE</span>
+        <h2 data-editable="true" class="text-2xl sm:text-4xl font-bold tracking-tight">
+          3대 핵심 연구개발 파이프라인
+        </h2>
+        <p data-editable="true" class="text-sm sm:text-base text-mutedGray">
+          정부 R&amp;D 과제 및 산학연 공동 연구를 통해 상용화를 추진 중인 핵심 소재 기술입니다.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- R&D 01 -->
+        <div class="bento-card rounded-3xl p-7 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-limeAccent text-charcoal">R&amp;D 01</span>
+              <span class="font-mono text-xs text-mutedGray">COMPOUNDING</span>
+            </div>
+            <h3 data-editable="true" class="text-xl font-bold text-offWhite pt-1">
+              고기능성 업사이클링 복합소재
+            </h3>
+            <p data-editable="true" class="text-sm text-mutedGray leading-relaxed">
+              폐플라스틱 칩(r-HDPE, r-PP)에 천연광물 및 보강 첨가제를 정밀 배합하여 내충격성과 인장강도를 극대화한 산업용 파이프·공업용 부품 맞춤형 컴파운딩 신소재를 개발합니다.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/[0.08] space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-mutedGray">목표 적용처</span>
+              <span data-editable="true" class="text-offWhite font-medium">산업용 배관·사출 자재</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-mutedGray">핵심 기술</span>
+              <span data-editable="true" class="text-limeAccent font-mono">High-Strength Compound</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- R&D 02 -->
+        <div class="bento-card rounded-3xl p-7 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-limeAccent/15 text-limeAccent border border-limeAccent/30">R&amp;D 02</span>
+              <span class="font-mono text-xs text-mutedGray">BIO-COMPOSITE</span>
+            </div>
+            <h3 data-editable="true" class="text-xl font-bold text-offWhite pt-1">
+              지역 농생명 부산물 융합 바이오 복합재
+            </h3>
+            <p data-editable="true" class="text-sm text-mutedGray leading-relaxed">
+              전북 익산 지역의 풍부한 농식품 가공 부산물(왕겨, 곡물 껍질 등 식물성 자원)과 재생 폴리머를 결합해 플라스틱 사용량과 탄소 배출을 낮춘 친환경 건축·조경·물류 자재를 연구합니다.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/[0.08] space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-mutedGray">목표 적용처</span>
+              <span data-editable="true" class="text-offWhite font-medium">친환경 데크·물류 트레이</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-mutedGray">핵심 기술</span>
+              <span data-editable="true" class="text-limeAccent font-mono">Agro-Bio Polymer Blend</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- R&D 03 -->
+        <div class="bento-card rounded-3xl p-7 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-limeAccent/15 text-limeAccent border border-limeAccent/30">R&amp;D 03</span>
+              <span class="font-mono text-xs text-mutedGray">DATA &amp; QUALITY</span>
+            </div>
+            <h3 data-editable="true" class="text-xl font-bold text-offWhite pt-1">
+              재생 원료 물성 표준화 및 품질 검증 데이터
+            </h3>
+            <p data-editable="true" class="text-sm text-mutedGray leading-relaxed">
+              수분율, 불순물 함량, 용융흐름지수(MI) 등 30년간 현장에서 축적한 원료 판별 기준을 정량 데이터로 표준화하여, 수요기업 공정에 오차 없이 투입할 수 있는 품질 인증 체계를 구축합니다.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/[0.08] space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-mutedGray">목표 적용처</span>
+              <span data-editable="true" class="text-offWhite font-medium">B2B 원료 소싱·공정 매칭</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-mutedGray">핵심 기술</span>
+              <span data-editable="true" class="text-limeAccent font-mono">Resin Quality Standard</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 섹션 3: 익산 거점 & 제휴 문의 ==================== -->
+  <section id="iksan-hub" class="py-20 sm:py-28 border-b border-white/[0.08]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+      <div id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- 좌측: 익산 전략 거점 소개 카드 (6컬럼) -->
+        <div class="lg:col-span-6 bento-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+          <div class="space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-limeAccent/10 border border-limeAccent/25 text-limeAccent font-mono text-xs font-semibold">
+              STRATEGIC BASE · IKSAN, JEONBUK
+            </div>
+            <h2 data-editable="true" class="text-2xl sm:text-3xl font-bold text-offWhite leading-snug">
+              대한민국 순환경제와 소재 연구의 중심, 전북 익산 거점
+            </h2>
+            <p data-editable="true" class="text-sm sm:text-base text-mutedGray leading-relaxed">
+              주식회사 이음그린텍은 전북특별자치도 익산시를 거점으로 지역 내 대학 연구실(고분자·신소재·환경 분야) 및 전문 연구기관과 긴밀한 산학연 네트워크를 구축하고 있습니다. 또한 익산·완주·전주·군산 산업단지의 제조 기업들과 인접해 시제품 실증과 빠른 원료 공급이 가능합니다.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div class="p-4 rounded-2xl bg-charcoal border border-white/[0.07]">
+                <div class="font-mono text-xs text-limeAccent">ACADEMIA &amp; LAB</div>
+                <div data-editable="true" class="text-sm font-bold text-offWhite mt-1">익산·전북권 산학연 협력</div>
+                <p data-editable="true" class="text-xs text-mutedGray mt-1">고분자 물성 분석 및 정부 R&amp;D 공동 연구</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-charcoal border border-white/[0.07]">
+                <div class="font-mono text-xs text-limeAccent">INDUSTRIAL CLUSTER</div>
+                <div data-editable="true" class="text-sm font-bold text-offWhite mt-1">전북 산업단지 실증 연계</div>
+                <p data-editable="true" class="text-xs text-mutedGray mt-1">파이프·필름·자재 제조사 현장 테스트</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 다이렉트 제휴 & 문의 카드 (6컬럼) -->
+        <div class="lg:col-span-6 bento-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+          <div class="space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] text-limeAccent font-mono text-xs font-semibold">
+              B2B &amp; R&amp;D PARTNERSHIP
+            </div>
+            <h2 data-editable="true" class="text-2xl sm:text-3xl font-bold text-offWhite leading-snug">
+              산학연 공동 연구 및 시제품·원료 제휴 문의
+            </h2>
+            <p data-editable="true" class="text-sm sm:text-base text-mutedGray leading-relaxed">
+              정부지원사업(R&amp;D) 공동 컨소시엄을 희망하는 대학·연구기관, 개발 소재의 시제품 테스트 및 구매의향서(LOI) 협력이 가능한 기업, 재생 원료 소싱 문의 모두 열려 있습니다.
+            </p>
+
+            <!-- 원클릭 이메일 복사 박스 -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-charcoal border border-white/10 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-mutedGray">공식 대표 이메일</span>
+                <span class="font-mono text-[11px] text-limeAccent">CLICK TO COPY</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span id="displayContactEmail" data-editable="true" class="font-mono text-base sm:text-lg font-bold text-offWhite break-all">contact@eumgreentech.co.kr</span>
+                <button type="button" id="copyEmailBtn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-limeAccent text-charcoal text-xs font-bold hover:bg-limeHover transition-all shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                  </svg>
+                  <span>이메일 복사</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 빠른 문의 작성기 모달 열기 버튼 -->
+          <div class="mt-6 pt-5 border-t border-white/[0.08]">
+            <button type="button" id="openComposerBtn" class="w-full py-3.5 px-5 rounded-2xl bg-white/[0.05] hover:bg-limeAccent hover:text-charcoal border border-white/15 hover:border-limeAccent text-sm font-bold transition-all flex items-center justify-center gap-2">
+              <span data-editable="true">간편 제휴 문의서 작성하기 (이메일 발송·복사)</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. 푸터 & 관리자 수정 모드 트리거 ==================== -->
+  <footer class="py-12 bg-charcoal">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+      <div class="space-y-2 text-xs sm:text-sm text-mutedGray">
+        <div class="flex flex-wrap items-center gap-2 text-offWhite font-bold text-base">
+          <span data-editable="true">주식회사 이음그린텍</span>
+          <span class="text-white/20">|</span>
+          <span data-editable="true" class="text-sm font-normal text-mutedGray">대표이사 홍길동</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span data-editable="true">주소: 전북특별자치도 익산시</span>
+          <span class="text-white/20">|</span>
+          <span data-editable="true">사업자등록번호: 설립 준비중 (예비창업)</span>
+        </div>
+        <div data-editable="true" class="font-mono text-xs text-mutedGray/70 pt-1">
+          © 2026 EUM GREENTECH Co., Ltd. All rights reserved.
+        </div>
+      </div>
+
+      <!-- 하단 우측 관리자 수정 모드 진입 버튼 -->
+      <button type="button" id="openAdminModalBtn" title="단축키: Ctrl + Shift + E" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] text-xs text-mutedGray/70 hover:text-limeAccent transition-colors">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0110 0v4" />
+        </svg>
+        <span>관리자 수정 모드</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== 토스트 알림 ==================== -->
+  <div id="toastBanner" class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl bg-cardDark border border-limeAccent/60 text-xs sm:text-sm font-medium text-offWhite shadow-2xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+    <span id="toastText">알림 메시지</span>
+  </div>
+
+  <!-- ==================== 모달 1: 간편 문의 작성기 (백엔드 없이 작동) ==================== -->
+  <div id="composerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-cardDark border border-white/15 p-6 sm:p-8 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[11px] text-limeAccent">INQUIRY COMPOSER</span>
+          <h3 class="text-xl font-bold text-offWhite">제휴·R&amp;D 문의 양식 생성</h3>
+        </div>
+        <button type="button" id="closeComposerBtn" class="p-2 rounded-xl text-mutedGray hover:text-offWhite hover:bg-white/10">✕</button>
+      </div>
+
+      <div class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-mutedGray mb-1">기관 / 기업명</label>
+            <input type="text" id="compOrg" placeholder="예: OO대학교 / (주)OO산업" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-offWhite focus:outline-none focus:border-limeAccent" />
+          </div>
+          <div>
+            <label class="block text-xs text-mutedGray mb-1">담당자 성함 / 연락처</label>
+            <input type="text" id="compSender" placeholder="예: 김OO 연구원 / 010-0000-0000" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-offWhite focus:outline-none focus:border-limeAccent" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-mutedGray mb-1">협업 분야</label>
+          <select id="compCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-offWhite focus:outline-none focus:border-limeAccent">
+            <option value="산학연 공동 R&D 과제 협력">산학연 공동 R&amp;D 과제 협력</option>
+            <option value="시제품 테스트 및 구매의향(LOI) 협의">시제품 테스트 및 구매의향(LOI) 협의</option>
+            <option value="재생 원료(PCR/PIR) B2B 소싱 문의">재생 원료(PCR/PIR) B2B 소싱 문의</option>
+            <option value="기타 사업 제휴 문의">기타 사업 제휴 문의</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-mutedGray mb-1">문의 상세 내용</label>
+          <textarea id="compBody" rows="3" placeholder="검토 중이신 연구 주제나 필요 원료 물성(PE/PP 등)을 적어주세요." class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-offWhite focus:outline-none focus:border-limeAccent resize-none"></textarea>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <button type="button" id="copyInquiryTextBtn" class="py-3 px-4 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] text-xs sm:text-sm font-bold text-offWhite transition-colors">
+          📋 문의 내용 전체 복사
+        </button>
+        <button type="button" id="sendMailtoBtn" class="py-3 px-4 rounded-xl bg-limeAccent hover:bg-limeHover text-xs sm:text-sm font-bold text-charcoal transition-colors">
+          ✉️ 메일 앱으로 바로 보내기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 2: 대표님 전용 관리자 인증 및 설정 모달 ==================== -->
+  <div id="adminAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="w-full max-w-lg rounded-3xl bg-cardDark border border-limeAccent/35 p-6 sm:p-8 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-xs text-limeAccent font-semibold">OWNER CMS · ADMIN AUTH</span>
+          <h3 class="text-xl font-bold text-offWhite mt-0.5">대표님 전용 홈페이지 수정 모드</h3>
+        </div>
+        <button type="button" id="closeAdminModalBtn" class="p-2 rounded-xl text-mutedGray hover:text-offWhite hover:bg-white/10">✕</button>
+      </div>
+
+      <!-- 탭 전환 버튼 -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-charcoal border border-white/10">
+        <button type="button" id="tabGithubBtn" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-limeAccent text-charcoal transition-all">
+          1. 실시간 웹 반영 (GitHub 연동)
+        </button>
+        <button type="button" id="tabLocalBtn" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-mutedGray hover:text-offWhite transition-all">
+          2. 간편 로컬 수정 &amp; 파일 저장
+        </button>
+      </div>
+
+      <!-- 탭 1: GitHub API 연동 패널 -->
+      <div id="panelGithub" class="space-y-3.5">
+        <p class="text-xs text-mutedGray leading-relaxed">
+          GitHub 저장소 정보와 토큰(PAT)을 한 번만 입력하시면, 수정 후 클릭 한 번으로 실제 웹사이트가 즉시 업데이트됩니다. (정보는 대표님 브라우저에만 안전하게 저장됩니다.)
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-mutedGray mb-1">GitHub 사용자명 (Owner)</label>
+            <input type="text" id="ghOwner" placeholder="예: eumgreentech" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-offWhite focus:outline-none focus:border-limeAccent" />
+          </div>
+          <div>
+            <label class="block text-xs text-mutedGray mb-1">저장소 이름 (Repo)</label>
+            <input type="text" id="ghRepo" placeholder="예: eumgreentech" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-offWhite focus:outline-none focus:border-limeAccent" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-mutedGray mb-1">브랜치 (Branch)</label>
+            <input type="text" id="ghBranch" value="main" placeholder="main" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-offWhite focus:outline-none focus:border-limeAccent" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-mutedGray mb-1">Personal Access Token (PAT)</label>
+            <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-offWhite focus:outline-none focus:border-limeAccent" />
+          </div>
+        </div>
+        <div id="ghAuthStatus" class="text-xs text-limeAccent hidden"></div>
+        <button type="button" id="connectGithubBtn" class="w-full py-3.5 px-5 rounded-2xl bg-limeAccent hover:bg-limeHover text-charcoal font-bold text-sm transition-all lime-glow">
+          연결 확인 및 수정 모드 열기
+        </button>
+      </div>
+
+      <!-- 탭 2: 간편 로컬 PIN 패널 -->
+      <div id="panelLocal" class="hidden space-y-3.5">
+        <p class="text-xs text-mutedGray leading-relaxed">
+          토큰 없이 비밀번호만으로 바로 화면의 글자를 수정하고 완성된 <code class="text-limeAccent">index.html</code> 파일을 다운로드할 수 있습니다. (초기 비밀번호: <strong class="text-offWhite">0000</strong>)
+        </p>
+        <div>
+          <label class="block text-xs text-mutedGray mb-1">관리자 비밀번호 입력</label>
+          <input type="password" id="localPinInput" placeholder="비밀번호 입력 (초기값 0000)" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-offWhite focus:outline-none focus:border-limeAccent" />
+        </div>
+        <div class="pt-1 border-t border-white/[0.07]">
+          <label class="block text-xs text-mutedGray mb-1">새 비밀번호로 변경 (선택사항)</label>
+          <input type="password" id="newLocalPinInput" placeholder="변경할 새 비밀번호 4자리 이상" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-offWhite focus:outline-none focus:border-limeAccent" />
+        </div>
+        <div id="localAuthStatus" class="text-xs text-rose-400 hidden"></div>
+        <button type="button" id="unlockLocalBtn" class="w-full py-3.5 px-5 rounded-2xl bg-limeAccent hover:bg-limeHover text-charcoal font-bold text-sm transition-all lime-glow">
+          비밀번호 확인 및 수정 모드 열기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 플로팅 하단 관리자 툴바 (수정 모드 활성 시 표시) ==================== -->
+  <div id="adminFloatingBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden w-[95%] max-w-4xl rounded-2xl bg-cardDark/95 backdrop-blur-xl border-2 border-limeAccent p-3.5 sm:px-5 shadow-2xl">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-limeAccent text-charcoal text-xs font-extrabold">
+          ✏️ 수정 모드 활성화됨
+        </span>
+        <span class="text-xs text-mutedGray">점선 테두리 글자를 클릭해 직접 고치세요.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="publishGithubBtn" class="px-3.5 py-2 rounded-xl bg-limeAccent hover:bg-limeHover text-charcoal text-xs font-bold transition-all">
+          ☁️ 사이트에 즉시 반영 (GitHub 저장)
+        </button>
+        <button type="button" id="downloadHtmlBtn" class="px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-offWhite text-xs font-bold border border-white/15 transition-all">
+          💾 수정된 index.html 다운로드
+        </button>
+        <button type="button" id="exitEditModeBtn" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold border border-rose-500/30 transition-all">
+          ✖️ 수정 종료
+        </button>
+      </div>
+    </div>
+    <div id="publishStatusLine" class="hidden mt-2 pt-2 border-t border-white/10 text-xs text-limeAccent font-medium"></div>
+  </div>
+
+  <!-- ==================== JavaScript: 인터랙션, 캔버스 & 내장 CMS ==================== -->
+  <script>
+    (function () {
+      // 1. 모바일 메뉴 토글
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // 2. 스크롤 등장 애니메이션
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // 3. 토스트 알림 유틸리티
+      const toastBanner = document.getElementById('toastBanner');
+      const toastText = document.getElementById('toastText');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastBanner.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        }, 3000);
+      }
+
+      // 4. 원클릭 이메일 복사
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const displayContactEmail = document.getElementById('displayContactEmail');
+
+      function copyTextFallback(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          return true;
+        } catch (e) {
+          return false;
+        } finally {
+          document.body.removeChild(temp);
+        }
+      }
+
+      copyEmailBtn.addEventListener('click', () => {
+        const currentEmail = displayContactEmail.textContent.trim();
+        if (copyTextFallback(currentEmail)) {
+          showToast('✓ 이메일 주소(' + currentEmail + ')가 복사되었습니다.');
+        }
+      });
+
+      // 5. 간편 문의 작성기 모달
+      const composerModal = document.getElementById('composerModal');
+      const openComposerBtn = document.getElementById('openComposerBtn');
+      const closeComposerBtn = document.getElementById('closeComposerBtn');
+      const copyInquiryTextBtn = document.getElementById('copyInquiryTextBtn');
+      const sendMailtoBtn = document.getElementById('sendMailtoBtn');
+
+      openComposerBtn.addEventListener('click', () => {
+        composerModal.classList.remove('hidden');
+        composerModal.classList.add('flex');
+      });
+      closeComposerBtn.addEventListener('click', () => {
+        composerModal.classList.add('hidden');
+        composerModal.classList.remove('flex');
+      });
+
+      function buildInquiryMessage() {
+        const org = document.getElementById('compOrg').value.trim() || '(미입력)';
+        const sender = document.getElementById('compSender').value.trim() || '(미입력)';
+        const cat = document.getElementById('compCategory').value;
+        const body = document.getElementById('compBody').value.trim() || '(내용 미입력)';
+        return `[주식회사 이음그린텍 제휴·R&D 문의]\n\n- 기관/기업명: ${org}\n- 담당자/연락처: ${sender}\n- 협업 분야: ${cat}\n- 상세 내용:\n${body}`;
+      }
+
+      copyInquiryTextBtn.addEventListener('click', () => {
+        const formatted = buildInquiryMessage();
+        if (copyTextFallback(formatted)) {
+          showToast('✓ 작성된 문의 양식이 클립보드에 복사되었습니다.');
+        }
+      });
+
+      sendMailtoBtn.addEventListener('click', () => {
+        const targetEmail = displayContactEmail.textContent.trim();
+        const subject = encodeURIComponent('[주식회사 이음그린텍] ' + document.getElementById('compCategory').value);
+        const body = encodeURIComponent(buildInquiryMessage());
+        window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      });
+
+      // 6. 히어로 인터랙티브 폴리머 네트워크 캔버스
+      const canvas = document.getElementById('heroPolymerCanvas');
+      const ctx = canvas.getContext('2d');
+      let nodes = [];
+      let mouse = { x: -9999, y: -9999 };
+      let animId;
+
+      function setupCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        nodes = [];
+        const count = Math.min(55, Math.max(24, Math.floor(canvas.width / 24)));
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            r: Math.random() * 2.4 + 1.6,
+            lime: Math.random() > 0.68
+          });
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x += a.vx;
+          a.y += a.vy;
+
+          if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+          if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+
+          // 마우스 반응형 부드러운 인력
+          const mdx = mouse.x - a.x;
+          const mdy = mouse.y - a.y;
+          const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (mDist < 160 && mDist > 1) {
+            a.x += (mdx / mDist) * 0.35;
+            a.y += (mdy / mDist) * 0.35;
+          }
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 135) {
+              const alpha = (1 - dist / 135) * 0.28;
+              ctx.beginPath();
+              ctx.strokeStyle = (a.lime || b.lime)
+                ? `rgba(200, 245, 88, ${alpha})`
+                : `rgba(156, 163, 175, ${alpha * 0.65})`;
+              ctx.lineWidth = 1;
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fillStyle = a.lime ? '#C8F558' : '#6B7280';
+          ctx.fill();
+        }
+
+        animId = requestAnimationFrame(animateCanvas);
+      }
+
+      window.addEventListener('load', () => {
+        setupCanvas();
+        animateCanvas();
+      });
+      window.addEventListener('resize', () => {
+        cancelAnimationFrame(animId);
+        setupCanvas();
+        animateCanvas();
+      });
+
+      // ==================== 7. 대표님 전용 내장 수정 모드 (CMS) ====================
+      const STORAGE_KEYS = {
+        GH_OWNER: 'eum_cms_gh_owner',
+        GH_REPO: 'eum_cms_gh_repo',
+        GH_BRANCH: 'eum_cms_gh_branch',
+        GH_TOKEN: 'eum_cms_gh_token',
+        LOCAL_PIN: 'eum_cms_local_pin'
+      };
+
+      const adminAuthModal = document.getElementById('adminAuthModal');
+      const openAdminModalBtn = document.getElementById('openAdminModalBtn');
+      const closeAdminModalBtn = document.getElementById('closeAdminModalBtn');
+      const adminFloatingBar = document.getElementById('adminFloatingBar');
+
+      const tabGithubBtn = document.getElementById('tabGithubBtn');
+      const tabLocalBtn = document.getElementById('tabLocalBtn');
+      const panelGithub = document.getElementById('panelGithub');
+      const panelLocal = document.getElementById('panelLocal');
+
+      const ghOwnerInput = document.getElementById('ghOwner');
+      const ghRepoInput = document.getElementById('ghRepo');
+      const ghBranchInput = document.getElementById('ghBranch');
+      const ghTokenInput = document.getElementById('ghToken');
+      const ghAuthStatus = document.getElementById('ghAuthStatus');
+      const connectGithubBtn = document.getElementById('connectGithubBtn');
+
+      const localPinInput = document.getElementById('localPinInput');
+      const newLocalPinInput = document.getElementById('newLocalPinInput');
+      const localAuthStatus = document.getElementById('localAuthStatus');
+      const unlockLocalBtn = document.getElementById('unlockLocalBtn');
+
+      const publishGithubBtn = document.getElementById('publishGithubBtn');
+      const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
+      const exitEditModeBtn = document.getElementById('exitEditModeBtn');
+      const publishStatusLine = document.getElementById('publishStatusLine');
+
+      let isEditMode = false;
+
+      // 저장된 설정값 불러오기
+      function loadSavedCredentials() {
+        ghOwnerInput.value = localStorage.getItem(STORAGE_KEYS.GH_OWNER) || '';
+        ghRepoInput.value = localStorage.getItem(STORAGE_KEYS.GH_REPO) || '';
+        ghBranchInput.value = localStorage.getItem(STORAGE_KEYS.GH_BRANCH) || 'main';
+        ghTokenInput.value = localStorage.getItem(STORAGE_KEYS.GH_TOKEN) || '';
+      }
+
+      function openAdminModal() {
+        loadSavedCredentials();
+        ghAuthStatus.classList.add('hidden');
+        localAuthStatus.classList.add('hidden');
+        adminAuthModal.classList.remove('hidden');
+        adminAuthModal.classList.add('flex');
+      }
+
+      function closeAdminModal() {
+        adminAuthModal.classList.add('hidden');
+        adminAuthModal.classList.remove('flex');
+      }
+
+      openAdminModalBtn.addEventListener('click', openAdminModal);
+      closeAdminModalBtn.addEventListener('click', closeAdminModal);
+
+      // 단축키 Ctrl+Shift+E / Cmd+Shift+E 지원
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+          e.preventDefault();
+          if (isEditMode) {
+            disableEditMode();
+          } else {
+            openAdminModal();
+          }
+        }
+      });
+
+      // 탭 전환
+      tabGithubBtn.addEventListener('click', () => {
+        tabGithubBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-limeAccent text-charcoal transition-all';
+        tabLocalBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-semibold text-mutedGray hover:text-offWhite transition-all';
+        panelGithub.classList.remove('hidden');
+        panelLocal.classList.add('hidden');
+      });
+
+      tabLocalBtn.addEventListener('click', () => {
+        tabLocalBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-limeAccent text-charcoal transition-all';
+        tabGithubBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-semibold text-mutedGray hover:text-offWhite transition-all';
+        panelLocal.classList.remove('hidden');
+        panelGithub.classList.add('hidden');
+      });
+
+      // 수정 모드 활성화 / 비활성화
+      function enableEditMode() {
+        isEditMode = true;
+        document.body.classList.add('edit-mode-active');
+        document.querySelectorAll('[data-editable="true"]').forEach(el => {
+          el.setAttribute('contenteditable', 'true');
+        });
+        adminFloatingBar.classList.remove('hidden');
+        publishStatusLine.classList.add('hidden');
+        closeAdminModal();
+        showToast('✏️ 수정 모드가 켜졌습니다. 원하는 글자를 클릭해 고치세요.');
+      }
+
+      function disableEditMode() {
+        isEditMode = false;
+        document.body.classList.remove('edit-mode-active');
+        document.querySelectorAll('[data-editable="true"]').forEach(el => {
+          el.removeAttribute('contenteditable');
+        });
+        adminFloatingBar.classList.add('hidden');
+        showToast('수정 모드를 종료했습니다.');
+      }
+
+      exitEditModeBtn.addEventListener('click', disableEditMode);
+
+      // 링크 내부의 editable 요소를 수정할 때 페이지 이동 방지
+      document.addEventListener('click', (e) => {
+        if (!isEditMode) return;
+        const editableTarget = e.target.closest('[data-editable="true"]');
+        if (editableTarget) {
+          const parentAnchor = editableTarget.closest('a');
+          if (parentAnchor) {
+            e.preventDefault();
+          }
+        }
+      });
+
+      // 탭 1 인증: GitHub 저장소 연결 확인
+      connectGithubBtn.addEventListener('click', async () => {
+        const owner = ghOwnerInput.value.trim();
+        const repo = ghRepoInput.value.trim();
+        const branch = ghBranchInput.value.trim() || 'main';
+        const token = ghTokenInput.value.trim();
+
+        if (!owner || !repo || !token) {
+          ghAuthStatus.textContent = '⚠️ 사용자명, 저장소 이름, 토큰을 모두 입력해 주세요.';
+          ghAuthStatus.classList.remove('hidden');
+          return;
+        }
+
+        ghAuthStatus.textContent = '🔄 GitHub 저장소 연결을 확인하는 중...';
+        ghAuthStatus.classList.remove('hidden');
+
+        try {
+          const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json'
+            }
+          });
+          if (!res.ok) {
+            throw new Error(`연결 실패 (HTTP ${res.status}) - 저장소명 또는 토큰 권한을 확인하세요.`);
+          }
+          localStorage.setItem(STORAGE_KEYS.GH_OWNER, owner);
+          localStorage.setItem(STORAGE_KEYS.GH_REPO, repo);
+          localStorage.setItem(STORAGE_KEYS.GH_BRANCH, branch);
+          localStorage.setItem(STORAGE_KEYS.GH_TOKEN, token);
+          enableEditMode();
+        } catch (err) {
+          ghAuthStatus.textContent = '❌ ' + err.message;
+        }
+      });
+
+      // 탭 2 인증: 로컬 PIN 확인
+      unlockLocalBtn.addEventListener('click', () => {
+        const savedPin = localStorage.getItem(STORAGE_KEYS.LOCAL_PIN) || '0000';
+        const enteredPin = localPinInput.value.trim();
+        const newPin = newLocalPinInput.value.trim();
+
+        if (enteredPin !== savedPin) {
+          localAuthStatus.textContent = '❌ 비밀번호가 일치하지 않습니다. (초기 비밀번호는 0000입니다)';
+          localAuthStatus.classList.remove('hidden');
+          return;
+        }
+
+        if (newPin.length >= 4) {
+          localStorage.setItem(STORAGE_KEYS.LOCAL_PIN, newPin);
+          showToast('✓ 새 관리자 비밀번호가 저장되었습니다.');
+        }
+
+        localPinInput.value = '';
+        newLocalPinInput.value = '';
+        enableEditMode();
+      });
+
+      // 깨끗한 단일 HTML 직렬화 (관리자 UI 상태 및 임시 속성 제거)
+      function buildCleanHtmlDocument() {
+        const cloneDoc = document.documentElement.cloneNode(true);
+
+        // body에서 수정 모드 클래스 제거
+        const cloneBody = cloneDoc.querySelector('body');
+        if (cloneBody) {
+          cloneBody.classList.remove('edit-mode-active');
+        }
+
+        // 모든 contenteditable 속성 제거
+        cloneDoc.querySelectorAll('[contenteditable]').forEach(el => {
+          el.removeAttribute('contenteditable');
+        });
+
+        // 캔버스 크기 속성 초기화
+        const cloneCanvas = cloneDoc.querySelector('#heroPolymerCanvas');
+        if (cloneCanvas) {
+          cloneCanvas.removeAttribute('width');
+          cloneCanvas.removeAttribute('height');
+        }
+
+        // 모달 및 플로팅 툴바 숨김 상태로 초기화
+        const cloneAdminModal = cloneDoc.querySelector('#adminAuthModal');
+        if (cloneAdminModal) {
+          cloneAdminModal.classList.add('hidden');
+          cloneAdminModal.classList.remove('flex');
+        }
+        const cloneComposerModal = cloneDoc.querySelector('#composerModal');
+        if (cloneComposerModal) {
+          cloneComposerModal.classList.add('hidden');
+          cloneComposerModal.classList.remove('flex');
+        }
+        const cloneBar = cloneDoc.querySelector('#adminFloatingBar');
+        if (cloneBar) {
+          cloneBar.classList.add('hidden');
+        }
+
+        // 모든 입력 필드의 민감한 값 비우기
+        cloneDoc.querySelectorAll('input, textarea').forEach(inp => {
+          if (inp.id === 'ghBranch') {
+            inp.setAttribute('value', 'main');
+          } else {
+            inp.removeAttribute('value');
+            if (inp.tagName.toLowerCase() === 'textarea') inp.textContent = '';
+          }
+        });
+
+        return '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+      }
+
+      // 한글 UTF-8 문자열을 안전하게 Base64로 인코딩
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        for (let i = 0; i < bytes.byteLength; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      // 기능 A: 수정된 index.html 파일로 즉시 다운로드
+      downloadHtmlBtn.addEventListener('click', () => {
+        const cleanHtml = buildCleanHtmlDocument();
+        const blob = new Blob([cleanHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('💾 수정된 index.html 파일이 다운로드되었습니다.');
+      });
+
+      // 기능 B: GitHub API로 직접 커밋하여 실제 홈페이지에 즉시 반영
+      publishGithubBtn.addEventListener('click', async () => {
+        const owner = localStorage.getItem(STORAGE_KEYS.GH_OWNER);
+        const repo = localStorage.getItem(STORAGE_KEYS.GH_REPO);
+        const branch = localStorage.getItem(STORAGE_KEYS.GH_BRANCH) || 'main';
+        const token = localStorage.getItem(STORAGE_KEYS.GH_TOKEN);
+
+        if (!owner || !repo || !token) {
+          publishStatusLine.textContent = '⚠️ GitHub 연동 정보가 없습니다. 관리자 모드 창에서 [1. 실시간 웹 반영] 정보를 먼저 연결해 주세요.';
+          publishStatusLine.classList.remove('hidden');
+          return;
+        }
+
+        publishStatusLine.textContent = '☁️ GitHub에 저장 중... 잠시만 기다려 주세요.';
+        publishStatusLine.classList.remove('hidden');
+        publishGithubBtn.disabled = true;
+
+        try {
+          const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/index.html`;
+
+          // 1) 기존 index.html의 SHA 조회
+          let fileSha = null;
+          const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json'
+            }
+          });
+
+          if (getRes.ok) {
+            const fileData = await getRes.json();
+            fileSha = fileData.sha;
+          } else if (getRes.status !== 404) {
+            throw new Error(`기존 파일 조회 실패 (HTTP ${getRes.status})`);
+          }
+
+          // 2) 수정된 HTML을 Base64로 인코딩하여 커밋(PUT)
+          const cleanHtml = buildCleanHtmlDocument();
+          const encodedContent = utf8ToBase64(cleanHtml);
+
+          const payload = {
+            message: 'Update index.html via EUM GREENTECH Owner CMS',
+            content: encodedContent,
+            branch: branch
+          };
+          if (fileSha) payload.sha = fileSha;
+
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!putRes.ok) {
+            const errJson = await putRes.json().catch(() => ({}));
+            throw new Error(errJson.message || `저장 실패 (HTTP ${putRes.status})`);
+          }
+
+          publishStatusLine.textContent = '✅ 반영 완료! 약 20~30초 후 모든 방문자에게 적용됩니다.';
+          showToast('✅ 실제 홈페이지에 성공적으로 반영되었습니다!');
+        } catch (err) {
+          publishStatusLine.textContent = '❌ 저장 중 오류가 발생했습니다: ' + err.message;
+        } finally {
+          publishGithubBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
