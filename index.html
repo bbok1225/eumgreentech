@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>주식회사 이음그린텍 | EUM GREENTECH - 친환경 복합 신소재 R&amp;D</title>
-  <meta name="description" content="전북 기반 친환경 고분자 복합 신소재 R&amp;D 및 순환 소재 기업, 주식회사 이음그린텍입니다." />
+  <title>주식회사 에코원 | ECO ONE - 친환경 복합 신소재 &amp; 재생 원료 R&amp;D</title>
+  <meta name="description" content="전북 기반 친환경 고분자 복합 신소재 R&D 및 플라스틱 재활용 원료 생산 전문 기업, 주식회사 에코원(ECO ONE Co., Ltd.)입니다." />
 
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Pretendard & Space Grotesk & JetBrains Mono Fonts -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,368 +52,797 @@
     .editorial-card {
       background-color: #FFFFFF;
       border: 1px solid #E2E8E4;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .editorial-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: #9CC7B3;
-      box-shadow: 0 12px 28px -12px rgba(20, 26, 23, 0.08);
+      box-shadow: 0 14px 30px -12px rgba(20, 26, 23, 0.09);
     }
 
+    /* 관리자 수정 모드 시각 안내 */
     body.edit-mode-active [data-editable="true"] {
-      outline: 1.5px dashed rgba(31, 111, 80, 0.55);
+      outline: 1.5px dashed rgba(31, 111, 80, 0.6);
       outline-offset: 3px;
       border-radius: 6px;
       cursor: text;
+      transition: background-color 0.15s ease;
+    }
+    body.edit-mode-active [data-editable="true"]:hover {
+      background-color: #EEF4EE;
     }
     body.edit-mode-active [data-editable="true"]:focus {
       outline: 2px solid #1F6F50;
-      background-color: #EEF4EE;
+      background-color: #E3F1EA;
+    }
+
+    body.edit-mode-active [data-image-slot] {
+      outline: 2px dashed #1F6F50;
+      outline-offset: 3px;
+      cursor: pointer;
+    }
+    body.edit-mode-active .slot-upload-badge {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+
+    /* 2줄 말줄임 */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
   </style>
 </head>
 <body class="bg-paper text-ink antialiased selection:bg-teaLight selection:text-teaGreen">
 
-  <!-- 상단 헤더 -->
+  <!-- ==================== 1. 상단 고정 헤더 ==================== -->
   <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-lineSoft">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-teaLight border border-teaGreen/20 flex items-center justify-center text-teaGreen font-display font-bold text-sm">
-          EG
+      <!-- 브랜드 로고 -->
+      <a href="#top" id="brandHomeLink" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-teaGreen text-white flex items-center justify-center font-display font-bold text-sm tracking-tight shadow-sm">
+          EO
         </div>
         <div class="flex flex-col">
-          <span data-editable="true" class="text-base sm:text-lg font-bold tracking-tight text-ink leading-none">주식회사 이음그린텍</span>
-          <span data-editable="true" class="font-mono text-[10px] tracking-[0.18em] text-subInk mt-1">EUM GREENTECH · JEONBUK</span>
+          <span data-editable="true" class="text-base sm:text-lg font-bold tracking-tight text-ink leading-none">주식회사 에코원</span>
+          <span data-editable="true" class="font-mono text-[10px] tracking-[0.18em] text-subInk mt-1">ECO ONE · JEONBUK</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-subInk">
-        <a href="#story" class="hover:text-ink transition-colors">스토리 &amp; 인사말</a>
+      <!-- 메인 내비게이션 -->
+      <nav id="mainHeaderNav" class="hidden md:flex items-center gap-7 text-sm font-medium text-subInk">
+        <a href="#story" class="hover:text-ink transition-colors">경영진 &amp; 인사말</a>
+        <a href="#process" class="hover:text-ink transition-colors">원료 생산 공정</a>
         <a href="#pipeline" class="hover:text-ink transition-colors">R&amp;D 소재</a>
-        <a href="#trade-board" class="hover:text-ink transition-colors">무역·순환 지표</a>
-        <a href="#journal" class="hover:text-ink transition-colors">소식 &amp; 글쓰기</a>
-        <a href="#contact" class="hover:text-ink transition-colors">문의</a>
+        <a href="#trade-board" class="hover:text-ink transition-colors">원자재 시세·무역</a>
+        <a href="#journal" class="hover:text-ink transition-colors">에코원 소식</a>
       </nav>
 
+      <!-- 우측 문의 버튼 & 모바일 토글 -->
       <div class="flex items-center gap-2">
-        <button type="button" id="quickWriteBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-teaGreen text-white text-xs sm:text-sm font-semibold hover:bg-teaHover transition-colors">
-          <span>+ 새 글 작성</span>
+        <button type="button" id="backFromArchiveHeaderBtn" class="hidden px-4 py-2 rounded-full bg-softMint text-teaGreen text-xs sm:text-sm font-bold hover:bg-teaLight transition-colors">
+          ← 메인 홈으로
         </button>
-        <button id="mobileMenuBtn" type="button" aria-label="메뉴 열기" class="md:hidden p-2 rounded-xl border border-lineSoft text-subInk">
-          ☰
+        <a href="#contact" id="headerContactCta" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-teaGreen text-white text-xs sm:text-sm font-semibold hover:bg-teaHover transition-colors">
+          <span data-editable="true">제휴·원료 문의</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="메뉴 열기" class="md:hidden p-2 rounded-xl border border-lineSoft text-subInk hover:text-ink">
+          <svg width="20" height="20" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
       </div>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-lineSoft px-6 py-3 space-y-2 text-sm">
-      <a href="#story" class="block py-1.5 text-subInk mobile-link">스토리 &amp; 인사말</a>
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-lineSoft px-6 py-3.5 space-y-2 text-sm">
+      <a href="#story" class="block py-1.5 text-subInk mobile-link">경영진 &amp; 인사말</a>
+      <a href="#process" class="block py-1.5 text-subInk mobile-link">원료 생산 공정</a>
       <a href="#pipeline" class="block py-1.5 text-subInk mobile-link">R&amp;D 소재</a>
-      <a href="#trade-board" class="block py-1.5 text-subInk mobile-link">무역·순환 지표</a>
-      <a href="#journal" class="block py-1.5 text-subInk mobile-link">소식 &amp; 글쓰기</a>
-      <a href="#contact" class="block py-1.5 text-teaGreen font-semibold mobile-link">문의</a>
+      <a href="#trade-board" class="block py-1.5 text-subInk mobile-link">원자재 시세·무역</a>
+      <a href="#journal" class="block py-1.5 text-subInk mobile-link">에코원 소식</a>
+      <a href="#contact" class="block py-1.5 text-teaGreen font-semibold mobile-link">제휴·원료 문의</a>
     </div>
   </header>
 
-  <!-- 히어로 -->
-  <section id="top" class="py-16 sm:py-24 border-b border-lineSoft bg-gradient-to-b from-surface to-paper">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-8 space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teaLight text-teaGreen text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-teaGreen"></span>
-          <span data-editable="true">전북 기반 친환경 고분자 복합 신소재 R&amp;D</span>
-        </div>
+  <!-- ==================== 메인 원페이지 컨테이너 ==================== -->
+  <main id="mainLandingView">
 
-        <h1 data-editable="true" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.2] text-ink">
-          30년 현장의 감각으로<br />
-          가벼운 내일의 소재를 만듭니다
-        </h1>
-
-        <p data-editable="true" class="text-base sm:text-lg text-subInk leading-relaxed max-w-2xl">
-          주식회사 이음그린텍은 재생 플라스틱 칩과 산업·농생명 부산물을 결합해 실제 제조 현장에 쓰이는 복합 신소재를 연구합니다. 전북 지역을 기반으로 현장의 신뢰와 연구 역량을 잇습니다.
-        </p>
-
-        <div class="pt-2 flex flex-wrap gap-3">
-          <a href="#trade-board" class="px-5 py-3 rounded-xl bg-teaGreen text-white text-sm font-semibold hover:bg-teaHover transition-colors">
-            플라스틱·자재 무역 지표 보기
-          </a>
-          <a href="#journal" class="px-5 py-3 rounded-xl bg-surface border border-lineSoft text-ink text-sm font-semibold hover:border-teaGreen transition-colors">
-            현장 노트·글 목록 보기
-          </a>
-        </div>
-      </div>
-
-      <div class="lg:col-span-4 editorial-card rounded-3xl p-6 space-y-4">
-        <div class="text-xs font-mono text-teaGreen font-semibold">SNAPSHOT</div>
-        <div class="border-b border-lineSoft pb-3">
-          <div data-editable="true" class="text-2xl font-bold text-ink">30+ 년</div>
-          <div data-editable="true" class="text-xs text-subInk mt-0.5">재생 칩 및 파이프·필름·자재 현장 경험</div>
-        </div>
-        <div class="border-b border-lineSoft pb-3">
-          <div data-editable="true" class="text-2xl font-bold text-ink">전북 거점</div>
-          <div data-editable="true" class="text-xs text-subInk mt-0.5">전북도내 산업·연구·제조 네트워크 연계</div>
-        </div>
-        <div>
-          <div data-editable="true" class="text-2xl font-bold text-ink">PCR · 바이오복합</div>
-          <div data-editable="true" class="text-xs text-subInk mt-0.5">물성 보완 컴파운딩 및 데이터 표준화</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 경영진 & 전북 출신 인사말 -->
-  <section id="story" class="py-16 sm:py-24 border-b border-lineSoft">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-      <div class="max-w-2xl space-y-2">
-        <span class="font-mono text-xs tracking-widest text-teaGreen font-semibold">LEADERSHIP &amp; GREETING</span>
-        <h2 data-editable="true" class="text-2xl sm:text-4xl font-bold tracking-tight">전북에서 나고 자란 현장의 두 사람</h2>
-        <p data-editable="true" class="text-sm sm:text-base text-subInk">
-          같은 고향에서 나고 자라며 30년 넘게 산업 현장을 지켜온 경영진이 책임과 실력으로 이음그린텍을 이끕니다.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="editorial-card rounded-3xl p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <span data-editable="true" class="px-3 py-1 rounded-full bg-teaLight text-teaGreen text-xs font-bold">대표이사 · CEO</span>
-            <span class="font-mono text-xs text-subInk">30+ YRS FIELD</span>
+    <!-- 2. 히어로 섹션 -->
+    <section id="top" class="py-16 sm:py-24 border-b border-lineSoft bg-gradient-to-b from-surface via-surface to-paper">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teaLight text-teaGreen text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-teaGreen"></span>
+            <span data-editable="true">ECO ONE · 전북 기반 플라스틱 자원순환 &amp; 복합 신소재 R&amp;D</span>
           </div>
-          <h3 data-editable="true" class="text-xl font-bold text-ink">대표이사 성함 입력</h3>
-          <p data-editable="true" class="text-sm text-subInk leading-relaxed">
-            플라스틱 재활용 칩 가공 및 산업용 파이프·필름·공업용 자재 납품 현장을 30년 이상 이끌어 왔습니다. 원료의 색과 물성을 판별하는 현장 안목을 바탕으로 신소재 기획과 대외 협력을 총괄합니다.
-          </p>
-        </div>
 
-        <div class="editorial-card rounded-3xl p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <span data-editable="true" class="px-3 py-1 rounded-full bg-softMint text-ink text-xs font-bold">공동대표 · 기술·운영</span>
-            <span class="font-mono text-xs text-subInk">OPERATIONS &amp; R&amp;D</span>
+          <h1 data-editable="true" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.2] text-ink">
+            30년 현장의 정직한 기술로<br />
+            순환 자원의 새로운 기준을 엽니다
+          </h1>
+
+          <p data-editable="true" class="text-base sm:text-lg text-subInk leading-relaxed max-w-2xl">
+            주식회사 에코원은 선별·파쇄·세척부터 고기능 컴파운딩 펠릿 생산까지 플라스틱 재활용 전 공정의 현장 노하우를 보유한 소재 전문 기업입니다. 전북을 거점으로 산학연 R&amp;D와 고부가가치 친환경 복합소재 시장을 선도합니다.
+          </p>
+
+          <div class="pt-1 flex flex-wrap gap-3">
+            <a href="#process" class="px-5 py-3 rounded-xl bg-teaGreen text-white text-sm font-semibold hover:bg-teaHover transition-colors">
+              원료 생산 공정 보기
+            </a>
+            <a href="#trade-board" class="px-5 py-3 rounded-xl bg-surface border border-lineSoft text-ink text-sm font-semibold hover:border-teaGreen transition-colors">
+              원자재·재생원료 시세판
+            </a>
           </div>
-          <h3 data-editable="true" class="text-xl font-bold text-ink">공동대표 성함 입력</h3>
-          <p data-editable="true" class="text-sm text-subInk leading-relaxed">
-            전북권 제조 및 운영 현장의 경험을 바탕으로 공정 안정화, 시제품 테스트 연계, 품질 관리와 사업 운영 전반을 함께 챙깁니다.
-          </p>
-        </div>
-      </div>
-
-      <div class="editorial-card rounded-3xl p-6 sm:p-8 bg-softMint/60 space-y-3">
-        <div class="text-xs font-mono font-semibold text-teaGreen">GREETING FROM JEONBUK</div>
-        <h3 data-editable="true" class="text-lg sm:text-xl font-bold text-ink">전북에서 시작해 현장의 신뢰로 답하겠습니다</h3>
-        <p data-editable="true" class="text-sm sm:text-base text-subInk leading-relaxed">
-          “저희 두 사람은 모두 전북에서 태어나고 자라며 땀과 약속의 가치를 배웠습니다. 긴 시간 현장을 거치며 쌓은 경험 위에 새로운 친환경 소재 기술을 더해, 전북도내 제조·연구 파트너와 함께 성장하는 정직한 기업이 되겠습니다.”
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- R&D 분야 -->
-  <section id="pipeline" class="py-16 sm:py-24 border-b border-lineSoft">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-      <div class="max-w-2xl space-y-2">
-        <span class="font-mono text-xs tracking-widest text-teaGreen font-semibold">R&amp;D FOCUS</span>
-        <h2 data-editable="true" class="text-2xl sm:text-4xl font-bold tracking-tight">주요 연구개발 방향</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="editorial-card rounded-3xl p-6 space-y-3">
-          <span class="font-mono text-xs text-teaGreen font-bold">01 · COMPOUNDING</span>
-          <h3 data-editable="true" class="text-lg font-bold text-ink">고기능 재생 복합소재</h3>
-          <p data-editable="true" class="text-sm text-subInk leading-relaxed">
-            재생 칩의 강도·내열성·가공성을 보완하는 배합 연구로 파이프 및 공업용 자재 적용성을 높입니다.
-          </p>
         </div>
 
-        <div class="editorial-card rounded-3xl p-6 space-y-3">
-          <span class="font-mono text-xs text-teaGreen font-bold">02 · BIO-BLEND</span>
-          <h3 data-editable="true" class="text-lg font-bold text-ink">농생명 부산물 융합 자재</h3>
-          <p data-editable="true" class="text-sm text-subInk leading-relaxed">
-            지역 농식품 부산물과 재생 폴리머를 결합해 탄소 저감형 건축·물류 자재 가능성을 검증합니다.
-          </p>
-        </div>
-
-        <div class="editorial-card rounded-3xl p-6 space-y-3">
-          <span class="font-mono text-xs text-teaGreen font-bold">03 · QUALITY DATA</span>
-          <h3 data-editable="true" class="text-lg font-bold text-ink">원료 물성 표준화</h3>
-          <p data-editable="true" class="text-sm text-subInk leading-relaxed">
-            불순물·수분·용융지수(MI) 등 현장 판별 기준을 데이터화해 수요처 공정 적합성을 높입니다.
-          </p>
+        <!-- 우측 핵심 지표 요약 카드 -->
+        <div class="lg:col-span-4 editorial-card rounded-3xl p-6 sm:p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-teaGreen font-bold tracking-wider">ECO ONE OVERVIEW</span>
+            <span class="text-[11px] font-mono text-subInk bg-softMint px-2.5 py-0.5 rounded-full">JEONBUK</span>
+          </div>
+          <div class="border-b border-lineSoft pb-3.5">
+            <div data-editable="true" class="text-2xl font-display font-bold text-ink">30+ YEARS</div>
+            <div data-editable="true" class="text-xs text-subInk mt-0.5">재생 펠릿 생산 및 산업용 파이프·필름·자재 납품 경력</div>
+          </div>
+          <div class="border-b border-lineSoft pb-3.5">
+            <div data-editable="true" class="text-2xl font-display font-bold text-ink">4-STEP LINE</div>
+            <div data-editable="true" class="text-xs text-subInk mt-0.5">선별·파쇄 → 고순도 세척 → 용융 압출 → 펠릿 품질 검증</div>
+          </div>
+          <div>
+            <div data-editable="true" class="text-2xl font-display font-bold text-ink">PCR · BIO R&amp;D</div>
+            <div data-editable="true" class="text-xs text-subInk mt-0.5">전북 산학연 협력 기반 고기능 복합 신소재 개발</div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- API 연동형 플라스틱·자재 무역 & 순환 현황 보드 -->
-  <section id="trade-board" class="py-16 sm:py-24 border-b border-lineSoft bg-surface">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div class="space-y-2 max-w-2xl">
-          <span class="font-mono text-xs tracking-widest text-teaGreen font-semibold">TRADE &amp; CIRCULAR DATA</span>
-          <h2 data-editable="true" class="text-2xl sm:text-4xl font-bold tracking-tight">플라스틱·자재 무역 및 순환 지표</h2>
+    <!-- 3. 경영진 소개(4:3 사진 슬롯) & 전북 출신 인사말 -->
+    <section id="story" class="py-16 sm:py-24 border-b border-lineSoft">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        <div class="max-w-2xl space-y-2">
+          <span class="font-mono text-xs tracking-widest text-teaGreen font-semibold">LEADERSHIP &amp; GREETING</span>
+          <h2 data-editable="true" class="text-2xl sm:text-4xl font-bold tracking-tight">전북에서 나고 자란 현장의 두 전문가</h2>
           <p data-editable="true" class="text-sm sm:text-base text-subInk">
-            관세청 수출입통계·환경 자원순환 API를 연결하면 최신 지표가 반영되며, API 키 연결 전에는 참고용 샘플 지표를 보여줍니다.
+            평생 같은 고향의 현장을 지키며 쌓아온 신뢰와 기술력으로 주식회사 에코원을 이끕니다.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="openApiConfigBtn" class="px-4 py-2 rounded-xl border border-lineSoft bg-paper hover:border-teaGreen text-xs font-semibold text-ink">
-            ⚙ API 연결 설정
-          </button>
-          <button type="button" id="refreshTradeBtn" class="px-4 py-2 rounded-xl bg-teaGreen hover:bg-teaHover text-white text-xs font-semibold">
-            ↻ 지표 새로고침
-          </button>
+        <!-- 경영진 2인 4:3 인물 카드 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 대표이사 카드 -->
+          <div class="editorial-card rounded-3xl p-6 sm:p-7 flex flex-col gap-5">
+            <div data-image-slot="ceo" class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-softMint border border-lineSoft">
+              <img id="slotImg_ceo" src="" alt="대표이사 프로필 사진" class="hidden w-full h-full object-cover object-top" />
+              <div id="slotPlaceholder_ceo" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-softMint to-teaLight/50">
+                <div class="w-16 h-16 rounded-full bg-surface border border-teaGreen/20 flex items-center justify-center text-teaGreen mb-3 shadow-sm">
+                  <svg width="32" height="32" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-teaGreen tracking-wider">CEO PORTRAIT · 4:3</span>
+                <p class="text-xs text-subInk mt-1">대표이사 프로필 사진 영역</p>
+              </div>
+              <div class="slot-upload-badge opacity-0 pointer-events-none transition-opacity absolute inset-0 bg-ink/55 backdrop-blur-[1px] flex flex-col items-center justify-center p-4 text-center">
+                <span class="px-4 py-2 rounded-full bg-teaGreen text-white text-xs font-bold shadow">📷 클릭하여 대표이사 사진 등록</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span data-editable="true" class="px-3 py-1 rounded-full bg-teaGreen text-white text-xs font-bold">대표이사 · CEO</span>
+                <span data-editable="true" class="font-mono text-xs text-subInk">JEONBUK · 30+ YRS</span>
+              </div>
+              <h3 data-editable="true" class="text-xl font-bold text-ink">유 재 례</h3>
+              <p data-editable="true" class="text-sm text-subInk leading-relaxed">
+                30여 년간 플라스틱 재생 칩 가공 및 산업용 파이프·필름·공업용 자재 B2B 납품 현장을 총괄해 왔습니다. 원료의 물성과 결을 정확히 판별하는 현장 전문성을 바탕으로 에코원의 신소재 R&amp;D와 대외 협력을 이끕니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- 공동대표 카드 -->
+          <div class="editorial-card rounded-3xl p-6 sm:p-7 flex flex-col gap-5">
+            <div data-image-slot="coceo" class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-softMint border border-lineSoft">
+              <img id="slotImg_coceo" src="" alt="공동대표 프로필 사진" class="hidden w-full h-full object-cover object-top" />
+              <div id="slotPlaceholder_coceo" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-softMint to-teaLight/50">
+                <div class="w-16 h-16 rounded-full bg-surface border border-teaGreen/20 flex items-center justify-center text-teaGreen mb-3 shadow-sm">
+                  <svg width="32" height="32" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-teaGreen tracking-wider">CO-CEO PORTRAIT · 4:3</span>
+                <p class="text-xs text-subInk mt-1">공동대표 프로필 사진 영역</p>
+              </div>
+              <div class="slot-upload-badge opacity-0 pointer-events-none transition-opacity absolute inset-0 bg-ink/55 backdrop-blur-[1px] flex flex-col items-center justify-center p-4 text-center">
+                <span class="px-4 py-2 rounded-full bg-teaGreen text-white text-xs font-bold shadow">📷 클릭하여 공동대표 사진 등록</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span data-editable="true" class="px-3 py-1 rounded-full bg-teaLight text-teaGreen text-xs font-bold">공동대표 · 기술·운영 총괄</span>
+                <span data-editable="true" class="font-mono text-xs text-subInk">PRODUCTION &amp; R&amp;D</span>
+              </div>
+              <h3 data-editable="true" class="text-xl font-bold text-ink">김 준 철</h3>
+              <p data-editable="true" class="text-sm text-subInk leading-relaxed">
+                전북 제조 현장의 생산 설비 및 공정 운영 노하우를 바탕으로 파쇄·세척·압출 컴파운딩 라인의 공정 안정화와 시제품 양산 검증, 품질 표준화 체계를 총괄합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 전북 출신 공동 인사말 박스 -->
+        <div class="editorial-card rounded-3xl p-7 sm:p-9 bg-softMint/70 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-lineSoft pb-4">
+            <div>
+              <span class="font-mono text-xs font-bold text-teaGreen">GREETING FROM FOUNDERS</span>
+              <h3 data-editable="true" class="text-lg sm:text-2xl font-bold text-ink mt-1">전북의 현장에서 배운 정직함으로, 자원순환 신소재의 내일을 잇겠습니다</h3>
+            </div>
+            <span data-editable="true" class="font-mono text-xs px-3 py-1 rounded-full bg-surface border border-lineSoft text-subInk">전북특별자치도 거점</span>
+          </div>
+          <p data-editable="true" class="text-sm sm:text-base text-subInk leading-relaxed">
+            안녕하십니까. 주식회사 에코원 홈페이지를 찾아주신 연구기관, 수요기업, 그리고 모든 파트너 여러분께 깊이 감사드립니다. 저희 두 사람은 모두 전라북도에서 나고 자라며 30여 년간 플라스틱 재활용 원료 생산과 산업 자재 납품 현장을 지켜왔습니다. 현장에서 몸으로 익힌 원료 선별과 공정 관리 노하우에 첨단 고분자 컴파운딩 연구를 더해, 대한민국 제조 현장이 믿고 쓰는 친환경 복합 신소재 기업으로 보답하겠습니다.
+          </p>
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+            <span data-editable="true" class="text-teaGreen font-semibold">원료의 가치를 다시 세우고, 산업과 환경을 정직하게 잇겠습니다.</span>
+            <span data-editable="true" class="font-bold text-ink">주식회사 에코원 경영진 일동 배상</span>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div id="tradeDataSourceBadge" class="text-xs text-subInk bg-softMint px-4 py-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2">
-        <span>표시 기준: <strong id="tradeSourceLabel" class="text-teaGreen">참고용 샘플 데이터 (공공데이터포털 관세청·자원순환 API 연동 가능)</strong></span>
-        <span id="tradeUpdatedAt" class="font-mono text-[11px]">기준: 2026년 최신 집계 샘플</span>
-      </div>
-
-      <div id="tradeCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
-    </div>
-  </section>
-
-  <!-- 글 작성 & 자동화 초안 등록이 가능한 게시판(저널) -->
-  <section id="journal" class="py-16 sm:py-24 border-b border-lineSoft">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div class="space-y-2 max-w-2xl">
-          <span class="font-mono text-xs tracking-widest text-teaGreen font-semibold">NOTES &amp; AUTOMATION READY</span>
-          <h2 data-editable="true" class="text-2xl sm:text-4xl font-bold tracking-tight">현장 노트 및 소식</h2>
+    <!-- 4. 플라스틱 재활용 원료 생산 공정 (영상 + 4단계 공정 이미지) -->
+    <section id="process" class="py-16 sm:py-24 border-b border-lineSoft bg-surface">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        <div class="max-w-2xl space-y-2">
+          <span class="font-mono text-xs tracking-widest text-teaGreen font-semibold">RECYCLING PRODUCTION PROCESS</span>
+          <h2 data-editable="true" class="text-2xl sm:text-4xl font-bold tracking-tight">플라스틱 재활용 원료 생산 공정</h2>
           <p data-editable="true" class="text-sm sm:text-base text-subInk">
-            직접 글을 쓰거나, 외부 자동화 도구에서 만든 JSON 데이터를 붙여넣어 한 번에 글로 등록할 수 있습니다.
+            수거된 폐플라스틱이 고순도 재생 펠릿(Chip)으로 재탄생하기까지의 4단계 표준 생산 라인입니다.
           </p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="openAutoImportBtn" class="px-4 py-2.5 rounded-xl border border-lineSoft bg-surface hover:border-teaGreen text-xs font-semibold text-ink">
-            ⚡ 자동화 JSON 글 넣기
+
+        <!-- 공정 영상 쇼케이스 (실제 유튜브/MP4 연결 또는 인터랙티브 라인 시뮬레이션 영상) -->
+        <div class="editorial-card rounded-3xl overflow-hidden bg-paper">
+          <div class="p-4 sm:p-5 border-b border-lineSoft bg-surface flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-teaGreen animate-pulse"></span>
+              <span data-editable="true" class="text-sm sm:text-base font-bold text-ink">에코원 펠릿 생산 라인 공정 영상 (4-Stage Line)</span>
+            </div>
+            <div id="simVideoControls" class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-stage="0" class="stage-btn px-2.5 py-1 rounded-lg bg-teaGreen text-white text-xs font-semibold">1. 선별·파쇄</button>
+              <button type="button" data-stage="1" class="stage-btn px-2.5 py-1 rounded-lg bg-softMint text-subInk text-xs font-semibold hover:text-ink">2. 세척·분리</button>
+              <button type="button" data-stage="2" class="stage-btn px-2.5 py-1 rounded-lg bg-softMint text-subInk text-xs font-semibold hover:text-ink">3. 용융·압출</button>
+              <button type="button" data-stage="3" class="stage-btn px-2.5 py-1 rounded-lg bg-softMint text-subInk text-xs font-semibold hover:text-ink">4. 펠릿 성형</button>
+              <button type="button" id="toggleProcessPlayBtn" class="ml-1 px-3 py-1 rounded-lg border border-lineSoft bg-surface text-xs font-bold text-ink hover:border-teaGreen">
+                ⏸ 일시정지
+              </button>
+            </div>
+          </div>
+
+          <!-- 영상 컨테이너 -->
+          <div class="relative w-full aspect-[16/9] max-h-[440px] bg-[#101714]">
+            <canvas id="processSimCanvas" class="w-full h-full block"></canvas>
+            <div id="externalProcessVideoWrap" class="hidden w-full h-full"></div>
+          </div>
+        </div>
+
+        <!-- 4단계 공정 상세 이미지 카드 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- 공정 01 -->
+          <div class="editorial-card rounded-3xl p-4 flex flex-col gap-3.5">
+            <div data-image-slot="proc1" class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-softMint border border-lineSoft">
+              <img id="slotImg_proc1" src="" alt="1단계 선별 및 파쇄 공정" class="hidden w-full h-full object-cover" />
+              <div id="slotPlaceholder_proc1" class="w-full h-full flex items-center justify-center p-3 bg-gradient-to-br from-softMint to-teaLight">
+                <svg viewBox="0 0 240 150" class="w-full h-full">
+                  <rect x="20" y="30" width="200" height="90" rx="14" fill="#FFFFFF" stroke="#9CC7B3" stroke-width="2" />
+                  <polygon points="55,60 85,60 70,88" fill="#1F6F50" opacity="0.85" />
+                  <circle cx="135" cy="75" r="20" fill="none" stroke="#1F6F50" stroke-width="3" stroke-dasharray="8 4" />
+                  <circle cx="172" cy="75" r="14" fill="none" stroke="#1F6F50" stroke-width="3" stroke-dasharray="6 3" />
+                  <text x="120" y="136" text-anchor="middle" fill="#1F6F50" font-size="11" font-weight="bold">STEP 01 · SORTING &amp; SHREDDING</text>
+                </svg>
+              </div>
+              <div class="slot-upload-badge opacity-0 pointer-events-none transition-opacity absolute inset-0 bg-ink/55 flex items-center justify-center p-2 text-center">
+                <span class="px-3 py-1.5 rounded-full bg-teaGreen text-white text-[11px] font-bold">📷 공정 1 사진 등록</span>
+              </div>
+            </div>
+            <div class="space-y-1.5 px-1">
+              <span class="font-mono text-[11px] font-bold text-teaGreen">STEP 01</span>
+              <h3 data-editable="true" class="text-base font-bold text-ink">재질별 정밀 선별 및 파쇄</h3>
+              <p data-editable="true" class="text-xs text-subInk leading-relaxed">
+                PE·PP 등 수지 종류와 색상별로 이물질을 1차 분리한 뒤 균일한 플레이크 크기로 분쇄합니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- 공정 02 -->
+          <div class="editorial-card rounded-3xl p-4 flex flex-col gap-3.5">
+            <div data-image-slot="proc2" class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-softMint border border-lineSoft">
+              <img id="slotImg_proc2" src="" alt="2단계 세척 및 비중 분리 공정" class="hidden w-full h-full object-cover" />
+              <div id="slotPlaceholder_proc2" class="w-full h-full flex items-center justify-center p-3 bg-gradient-to-br from-softMint to-teaLight">
+                <svg viewBox="0 0 240 150" class="w-full h-full">
+                  <rect x="20" y="30" width="200" height="90" rx="14" fill="#FFFFFF" stroke="#9CC7B3" stroke-width="2" />
+                  <path d="M40 78 Q80 65 120 78 T200 78 L200 108 L40 108 Z" fill="#E3F1EA" />
+                  <circle cx="80" cy="64" r="6" fill="#1F6F50" />
+                  <circle cx="120" cy="60" r="7" fill="#1F6F50" />
+                  <circle cx="160" cy="65" r="5" fill="#1F6F50" />
+                  <text x="120" y="136" text-anchor="middle" fill="#1F6F50" font-size="11" font-weight="bold">STEP 02 · WASHING &amp; SEPARATION</text>
+                </svg>
+              </div>
+              <div class="slot-upload-badge opacity-0 pointer-events-none transition-opacity absolute inset-0 bg-ink/55 flex items-center justify-center p-2 text-center">
+                <span class="px-3 py-1.5 rounded-full bg-teaGreen text-white text-[11px] font-bold">📷 공정 2 사진 등록</span>
+              </div>
+            </div>
+            <div class="space-y-1.5 px-1">
+              <span class="font-mono text-[11px] font-bold text-teaGreen">STEP 02</span>
+              <h3 data-editable="true" class="text-base font-bold text-ink">고순도 세척 · 비중 분리 · 탈수</h3>
+              <p data-editable="true" class="text-xs text-subInk leading-relaxed">
+                마찰 세척과 비중 차이 분리를 통해 라벨·분진·잔류 오염물을 제거하고 수분율을 낮춥니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- 공정 03 -->
+          <div class="editorial-card rounded-3xl p-4 flex flex-col gap-3.5">
+            <div data-image-slot="proc3" class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-softMint border border-lineSoft">
+              <img id="slotImg_proc3" src="" alt="3단계 용융 압출 컴파운딩 공정" class="hidden w-full h-full object-cover" />
+              <div id="slotPlaceholder_proc3" class="w-full h-full flex items-center justify-center p-3 bg-gradient-to-br from-softMint to-teaLight">
+                <svg viewBox="0 0 240 150" class="w-full h-full">
+                  <rect x="20" y="30" width="200" height="90" rx="14" fill="#FFFFFF" stroke="#9CC7B3" stroke-width="2" />
+                  <rect x="45" y="62" width="125" height="26" rx="6" fill="#1F6F50" />
+                  <line x1="65" y1="62" x2="78" y2="88" stroke="#FFFFFF" stroke-width="2.5" />
+                  <line x1="95" y1="62" x2="108" y2="88" stroke="#FFFFFF" stroke-width="2.5" />
+                  <line x1="125" y1="62" x2="138" y2="88" stroke="#FFFFFF" stroke-width="2.5" />
+                  <polygon points="170,66 196,75 170,84" fill="#16553D" />
+                  <text x="120" y="136" text-anchor="middle" fill="#1F6F50" font-size="11" font-weight="bold">STEP 03 · MELT EXTRUSION</text>
+                </svg>
+              </div>
+              <div class="slot-upload-badge opacity-0 pointer-events-none transition-opacity absolute inset-0 bg-ink/55 flex items-center justify-center p-2 text-center">
+                <span class="px-3 py-1.5 rounded-full bg-teaGreen text-white text-[11px] font-bold">📷 공정 3 사진 등록</span>
+              </div>
+            </div>
+            <div class="space-y-1.5 px-1">
+              <span class="font-mono text-[11px] font-bold text-teaGreen">STEP 03</span>
+              <h3 data-editable="true" class="text-base font-bold text-ink">용융 여과 및 컴파운딩 압출</h3>
+              <p data-editable="true" class="text-xs text-subInk leading-relaxed">
+                정밀 스크린 필터로 미세 불순물을 걸러내고 보강 첨가제를 배합해 용융지수(MI)를 맞춥니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- 공정 04 -->
+          <div class="editorial-card rounded-3xl p-4 flex flex-col gap-3.5">
+            <div data-image-slot="proc4" class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-softMint border border-lineSoft">
+              <img id="slotImg_proc4" src="" alt="4단계 펠릿 커팅 및 출하 공정" class="hidden w-full h-full object-cover" />
+              <div id="slotPlaceholder_proc4" class="w-full h-full flex items-center justify-center p-3 bg-gradient-to-br from-softMint to-teaLight">
+                <svg viewBox="0 0 240 150" class="w-full h-full">
+                  <rect x="20" y="30" width="200" height="90" rx="14" fill="#FFFFFF" stroke="#9CC7B3" stroke-width="2" />
+                  <ellipse cx="75" cy="75" rx="12" ry="7" fill="#1F6F50" />
+                  <ellipse cx="108" cy="65" rx="12" ry="7" fill="#4E9A7A" />
+                  <ellipse cx="112" cy="87" rx="12" ry="7" fill="#1F6F50" />
+                  <ellipse cx="145" cy="74" rx="12" ry="7" fill="#82BFA4" />
+                  <ellipse cx="174" cy="83" rx="12" ry="7" fill="#1F6F50" />
+                  <text x="120" y="136" text-anchor="middle" fill="#1F6F50" font-size="11" font-weight="bold">STEP 04 · PELLETIZING &amp; QC</text>
+                </svg>
+              </div>
+              <div class="slot-upload-badge opacity-0 pointer-events-none transition-opacity absolute inset-0 bg-ink/55 flex items-center justify-center p-2 text-center">
+                <span class="px-3 py-1.5 rounded-full bg-teaGreen text-white text-[11px] font-bold">📷 공정 4 사진 등록</span>
+              </div>
+            </div>
+            <div class="space-y-1.5 px-1">
+              <span class="font-mono text-[11px] font-bold text-teaGreen">STEP 04</span>
+              <h3 data-editable="true" class="text-base font-bold text-ink">펠릿 커팅 및 물성 출하 검사</h3>
+              <p data-editable="true" class="text-xs text-subInk leading-relaxed">
+                쌀알 크기의 균일한 재생 칩(펠릿)으로 절단·냉각 후 인장강도와 수분 검사를 거쳐 출하합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 핵심 R&D 파이프라인 -->
+    <section id="pipeline" class="py-16 sm:py-24 border-b border-lineSoft">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        <div class="max-w-2xl space-y-2">
+          <span class="font-mono text-xs tracking-widest text-teaGreen font-semibold">CORE R&amp;D PIPELINE</span>
+          <h2 data-editable="true" class="text-2xl sm:text-4xl font-bold tracking-tight">3대 친환경 신소재 연구 분야</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="editorial-card rounded-3xl p-6 sm:p-7 space-y-3">
+            <span class="font-mono text-xs text-teaGreen font-bold">R&amp;D 01 · HIGH-STRENGTH PCR</span>
+            <h3 data-editable="true" class="text-lg font-bold text-ink">고기능 업사이클링 복합소재</h3>
+            <p data-editable="true" class="text-sm text-subInk leading-relaxed">
+              재생 r-HDPE·r-PP 칩에 보강 첨가제를 정밀 배합해 산업용 배관 파이프 및 사출 자재에 바로 적용 가능한 신재급 물성을 구현합니다.
+            </p>
+          </div>
+
+          <div class="editorial-card rounded-3xl p-6 sm:p-7 space-y-3">
+            <span class="font-mono text-xs text-teaGreen font-bold">R&amp;D 02 · BIO-COMPOSITE</span>
+            <h3 data-editable="true" class="text-lg font-bold text-ink">전북 농생명 부산물 융합 복합재</h3>
+            <p data-editable="true" class="text-sm text-subInk leading-relaxed">
+              전북 지역의 농식품 가공 부산물(왕겨·곡물 껍질 등)과 재생 수지를 결합해 플라스틱 사용량과 탄소 배출을 낮춘 자재를 개발합니다.
+            </p>
+          </div>
+
+          <div class="editorial-card rounded-3xl p-6 sm:p-7 space-y-3">
+            <span class="font-mono text-xs text-teaGreen font-bold">R&amp;D 03 · QUALITY STANDARD</span>
+            <h3 data-editable="true" class="text-lg font-bold text-ink">재생 원료 물성 표준 데이터</h3>
+            <p data-editable="true" class="text-sm text-subInk leading-relaxed">
+              수분율·회분·용융흐름지수(MI) 기준을 정량 데이터로 체계화하여 수요기업 공정에 오차 없이 투입할 수 있는 품질 기준을 제공합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 주식창 스타일 고철·비철·재생원료 시세판 & 무역 지표 -->
+    <section id="trade-board" class="py-16 sm:py-24 border-b border-lineSoft bg-surface">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <span class="font-mono text-xs tracking-widest text-teaGreen font-semibold">COMMODITY &amp; TRADE TICKER</span>
+            <h2 data-editable="true" class="text-2xl sm:text-4xl font-bold tracking-tight">고철 · 비철 · 재생원료 시세 현황판</h2>
+            <p data-editable="true" class="text-sm sm:text-base text-subInk">
+              주요 금속 스크랩 및 플라스틱 재생 원료의 기준 단가와 전일 대비 변동 흐름을 한눈에 확인하실 수 있습니다.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="tickerClock" class="font-mono text-subInk bg-paper px-3 py-2 rounded-xl border border-lineSoft">시세 기준 확인 중</span>
+            <button type="button" id="refreshTickerBtn" class="px-3.5 py-2 rounded-xl bg-softMint text-teaGreen font-semibold hover:bg-teaLight transition-colors">
+              ↻ 새로고침
+            </button>
+          </div>
+        </div>
+
+        <!-- 전광판 테이블 -->
+        <div class="overflow-x-auto rounded-3xl border border-lineSoft bg-paper shadow-sm">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-lineSoft bg-softMint/80 text-xs text-subInk">
+                <th class="py-3.5 px-5 font-semibold">분류</th>
+                <th class="py-3.5 px-5 font-semibold">품목명</th>
+                <th class="py-3.5 px-5 font-semibold text-right">기준 단가</th>
+                <th class="py-3.5 px-5 font-semibold text-right">전일 대비</th>
+                <th class="py-3.5 px-5 font-semibold text-right">등락률</th>
+                <th class="py-3.5 px-5 font-semibold text-right">단위</th>
+              </tr>
+            </thead>
+            <tbody id="commodityTableBody" class="divide-y divide-lineSoft bg-surface"></tbody>
+          </table>
+        </div>
+
+        <!-- 하단 3대 무역·순환 요약 카드 -->
+        <div id="tradeCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- 7. 인스타그램 스타일 3열 소식 피드 (최대 9개 노출 + 더보기 페이지 전환) -->
+    <section id="journal" class="py-16 sm:py-24 border-b border-lineSoft">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <span class="font-mono text-xs tracking-widest text-teaGreen font-semibold">ECO ONE JOURNAL · GALLERY</span>
+            <h2 data-editable="true" class="text-2xl sm:text-4xl font-bold tracking-tight">에코원 현장 소식 &amp; 연구 노트</h2>
+            <p data-editable="true" class="text-sm sm:text-base text-subInk">
+              원료 생산 현장 기록, 시제품 테스트, 자원순환 및 무역 동향을 전합니다. (최신 9건 표시)
+            </p>
+          </div>
+          <button type="button" id="headerOpenArchiveBtn" class="self-start sm:self-auto px-4 py-2 rounded-xl border border-lineSoft bg-surface hover:border-teaGreen text-xs sm:text-sm font-semibold text-ink transition-colors">
+            전체 소식 보기 (<span id="totalPostCountBadge">0</span>) →
           </button>
-          <button type="button" id="openPostModalBtn" class="px-4 py-2.5 rounded-xl bg-teaGreen hover:bg-teaHover text-white text-xs font-semibold">
-            + 새 글 쓰기
+        </div>
+
+        <!-- 3열 정사각형 인스타그램 그리드 (최대 9개) -->
+        <div id="homePostsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- 9개 초과 시 노출되는 소식 더보기 버튼 -->
+        <div id="moreNewsWrap" class="pt-4 flex justify-center">
+          <button type="button" id="openMoreNewsBtn" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-teaGreen hover:bg-teaHover text-white text-sm font-bold shadow-sm transition-all">
+            <span>소식 더보기 (전체 소식 페이지)</span>
+            <svg width="16" height="16" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
           </button>
         </div>
       </div>
+    </section>
 
-      <div id="postsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </div>
-  </section>
+  </main>
 
-  <!-- 문의 & 푸터 -->
-  <footer id="contact" class="py-14 bg-surface">
+  <!-- ==================== 별도 전체 소식 아카이브 페이지 ('더보기' 클릭 시 전환) ==================== -->
+  <section id="newsArchiveView" class="hidden py-14 sm:py-20 min-h-[75vh] border-b border-lineSoft bg-paper">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
-      <div class="editorial-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <!-- 상단 타이틀 & 돌아가기 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-lineSoft pb-6">
         <div class="space-y-1.5">
-          <div class="text-xs font-mono text-teaGreen font-semibold">PARTNERSHIP &amp; CONTACT</div>
-          <h3 data-editable="true" class="text-xl sm:text-2xl font-bold text-ink">산학연 협력 및 원료·자재 문의</h3>
-          <p class="text-sm text-subInk">이메일: <strong id="contactEmailText" data-editable="true" class="text-ink font-mono">jaere0107@naver.com</strong></p>
+          <span class="font-mono text-xs font-bold text-teaGreen tracking-widest">ECO ONE NEWS ARCHIVE</span>
+          <h1 class="text-2xl sm:text-4xl font-bold text-ink">주식회사 에코원 전체 소식</h1>
+          <p class="text-sm text-subInk">현장 소식, 원료 생산 노트, 원자재·무역 분석 자료 전체 목록입니다.</p>
         </div>
-        <button type="button" id="copyEmailBtn" class="px-5 py-3 rounded-xl bg-teaGreen hover:bg-teaHover text-white text-sm font-semibold shrink-0">
-          이메일 복사
+        <button type="button" id="backToHomeTopBtn" class="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-surface border border-lineSoft hover:border-teaGreen text-xs sm:text-sm font-bold text-ink">
+          ← 메인 홈페이지로 돌아가기
         </button>
       </div>
 
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-subInk pt-4 border-t border-lineSoft">
+      <!-- 카테고리 필터 & 검색바 -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div id="archiveFilterBar" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="ALL" class="archive-filter-btn px-3.5 py-1.5 rounded-full bg-teaGreen text-white text-xs font-bold">전체</button>
+          <button type="button" data-filter="현장 소식" class="archive-filter-btn px-3.5 py-1.5 rounded-full bg-surface border border-lineSoft text-subInk text-xs font-semibold hover:text-ink">현장 소식</button>
+          <button type="button" data-filter="R&D 노트" class="archive-filter-btn px-3.5 py-1.5 rounded-full bg-surface border border-lineSoft text-subInk text-xs font-semibold hover:text-ink">R&amp;D 노트</button>
+          <button type="button" data-filter="원자재·무역" class="archive-filter-btn px-3.5 py-1.5 rounded-full bg-surface border border-lineSoft text-subInk text-xs font-semibold hover:text-ink">원자재·무역</button>
+          <button type="button" data-filter="공지·제휴" class="archive-filter-btn px-3.5 py-1.5 rounded-full bg-surface border border-lineSoft text-subInk text-xs font-semibold hover:text-ink">공지·제휴</button>
+        </div>
+
+        <div class="w-full md:w-72">
+          <input type="text" id="archiveSearchInput" placeholder="제목 또는 내용 검색..." class="w-full px-4 py-2 rounded-xl bg-surface border border-lineSoft text-sm text-ink focus:outline-none focus:border-teaGreen" />
+        </div>
+      </div>
+
+      <!-- 전체 소식 3열 인스타그램 그리드 -->
+      <div id="archivePostsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <div class="pt-6 flex justify-center">
+        <button type="button" id="backToHomeBottomBtn" class="px-6 py-3 rounded-2xl bg-surface border border-lineSoft hover:border-teaGreen text-sm font-bold text-ink">
+          ← 메인 화면으로 돌아가기
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. 문의 & 푸터 (관리자 로그인 버튼만 조용히 배치) ==================== -->
+  <footer id="contact" class="py-14 bg-surface">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
+      <div class="editorial-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 bg-paper/60">
+        <div class="space-y-1.5">
+          <div class="text-xs font-mono text-teaGreen font-semibold">PARTNERSHIP &amp; MATERIAL INQUIRY</div>
+          <h3 data-editable="true" class="text-xl sm:text-2xl font-bold text-ink">재생 원료 납품 및 산학연 R&amp;D 제휴 문의</h3>
+          <p class="text-sm text-subInk">
+            공식 대표 이메일: <strong id="contactEmailText" data-editable="true" class="text-ink font-mono">jaere0107@naver.com</strong>
+          </p>
+        </div>
+        <button type="button" id="copyEmailBtn" class="px-5 py-3 rounded-xl bg-teaGreen hover:bg-teaHover text-white text-sm font-semibold shrink-0 transition-colors">
+          이메일 주소 복사
+        </button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-xs text-subInk pt-4 border-t border-lineSoft">
         <div class="space-y-1">
           <div class="font-bold text-ink text-sm">
-            <span data-editable="true">주식회사 이음그린텍</span> · <span data-editable="true" class="font-normal text-subInk">전북특별자치도</span>
+            <span data-editable="true">주식회사 에코원</span>
+            <span class="text-lineSoft mx-1.5">|</span>
+            <span data-editable="true" class="font-normal text-subInk">대표이사 유재례</span>
           </div>
-          <div data-editable="true">© 2026 EUM GREENTECH Co., Ltd. All rights reserved.</div>
+          <div>
+            <span data-editable="true">소재지: 전북특별자치도</span>
+            <span class="text-lineSoft mx-1.5">|</span>
+            <span data-editable="true">사업분야: 플라스틱 재활용 원료 생산 및 친환경 복합 신소재 R&amp;D</span>
+          </div>
+          <div data-editable="true" class="font-mono text-[11px] pt-1">© 2026 ECO ONE Co., Ltd. All rights reserved.</div>
         </div>
-        <button type="button" id="toggleEditModeBtn" class="px-3.5 py-2 rounded-lg border border-lineSoft bg-paper hover:border-teaGreen text-xs font-semibold text-ink self-start sm:self-auto">
-          문구 직접 수정 모드
+
+        <!-- 방문자에게 거슬리지 않는 하단 우측 관리자 로그인 버튼 -->
+        <button type="button" id="openAdminLoginBtn" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-lineSoft bg-paper hover:border-teaGreen text-[11px] text-subInk hover:text-teaGreen transition-colors">
+          <span>🔒 관리자 로그인</span>
         </button>
       </div>
     </div>
   </footer>
 
-  <!-- 토스트 -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-ink text-white text-xs sm:text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-200 shadow-lg"></div>
+  <!-- 숨겨진 공통 이미지 업로드 인풋 (프로필/공정 이미지 교체용) -->
+  <input type="file" id="slotImageInput" accept="image/*" class="hidden" />
 
-  <!-- 글 작성 모달 -->
-  <div id="postModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50">
-    <div class="w-full max-w-lg rounded-3xl bg-surface border border-lineSoft p-6 sm:p-7 space-y-4 shadow-xl">
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-ink text-white text-xs sm:text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-200 shadow-xl"></div>
+
+  <!-- ==================== 모달 1: 관리자 로그인 PIN 모달 ==================== -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+    <div class="w-full max-w-sm rounded-3xl bg-surface border border-lineSoft p-6 sm:p-7 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-ink">새 글 작성</h3>
-        <button type="button" id="closePostModalBtn" class="p-1.5 rounded-lg text-subInk hover:bg-softMint">✕</button>
+        <div>
+          <span class="font-mono text-[11px] font-bold text-teaGreen">ECO ONE OWNER CMS</span>
+          <h3 class="text-lg font-bold text-ink">관리자 로그인</h3>
+        </div>
+        <button type="button" id="closeAdminLoginBtn" class="p-1.5 rounded-lg text-subInk hover:bg-softMint">✕</button>
       </div>
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs text-subInk mb-1">말머리 / 분류</label>
-          <select id="postTag" class="w-full px-3.5 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm">
-            <option value="R&D 메모">R&amp;D 메모</option>
-            <option value="무역·원료 동향">무역·원료 동향</option>
-            <option value="전북 현장 소식">전북 현장 소식</option>
-            <option value="자동화 요약">자동화 요약</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-subInk mb-1">제목</label>
-          <input type="text" id="postTitle" placeholder="예: 12월 플라스틱·자재 순환 동향 정리" class="w-full px-3.5 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs text-subInk mb-1">본문 내용</label>
-          <textarea id="postBody" rows="5" placeholder="현장 메모나 공유할 내용을 적어주세요." class="w-full px-3.5 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm"></textarea>
-        </div>
+      <p class="text-xs text-subInk leading-relaxed">
+        관리자 비밀번호를 입력하시면 글 작성, 사진 등록, 문구 수정 및 API·공정 영상 설정 메뉴가 열립니다. (초기 비밀번호: <strong class="text-ink">0000</strong>)
+      </p>
+      <div>
+        <input type="password" id="adminPinInput" placeholder="비밀번호 입력 (0000)" class="w-full px-4 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm focus:outline-none focus:border-teaGreen" />
       </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button type="button" id="cancelPostBtn" class="px-4 py-2.5 rounded-xl border border-lineSoft text-xs font-semibold text-subInk">취소</button>
-        <button type="button" id="savePostBtn" class="px-5 py-2.5 rounded-xl bg-teaGreen text-white text-xs font-semibold hover:bg-teaHover">글 등록하기</button>
+      <div id="adminLoginError" class="hidden text-xs text-red-600 font-medium">비밀번호가 일치하지 않습니다.</div>
+      <button type="button" id="submitAdminLoginBtn" class="w-full py-3 rounded-xl bg-teaGreen hover:bg-teaHover text-white text-sm font-bold transition-colors">
+        로그인
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 2: 게시글 상세 보기 모달 (인스타그램 스타일) ==================== -->
+  <div id="postDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+    <div class="w-full max-w-3xl rounded-3xl bg-surface border border-lineSoft overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12 max-h-[90vh]">
+      <!-- 좌측 정사각형 이미지 영역 -->
+      <div class="md:col-span-7 bg-softMint flex items-center justify-center aspect-square md:aspect-auto">
+        <img id="detailPostImg" src="" alt="소식 이미지" class="w-full h-full object-cover" />
+      </div>
+      <!-- 우측 본문 영역 -->
+      <div class="md:col-span-5 p-6 flex flex-col justify-between overflow-y-auto space-y-5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-lineSoft pb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-teaGreen text-white text-[11px] font-bold flex items-center justify-center">EO</span>
+              <span class="text-xs font-bold text-ink">주식회사 에코원</span>
+            </div>
+            <button type="button" id="closePostDetailBtn" class="p-1.5 rounded-lg text-subInk hover:bg-softMint">✕</button>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-1">
+            <span id="detailPostTag" class="px-2.5 py-0.5 rounded-full bg-teaLight text-teaGreen font-semibold">현장 소식</span>
+            <span id="detailPostDate" class="font-mono text-subInk">2026-12-13</span>
+          </div>
+
+          <h3 id="detailPostTitle" class="text-lg font-bold text-ink leading-snug">제목</h3>
+          <p id="detailPostBody" class="text-sm text-subInk leading-relaxed whitespace-pre-line">본문</p>
+        </div>
+
+        <div id="detailAdminActions" class="hidden pt-3 border-t border-lineSoft flex justify-end">
+          <button type="button" id="deleteDetailPostBtn" class="px-3.5 py-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 text-xs font-bold">
+            🗑 이 게시글 삭제
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 자동화 JSON 가져오기 모달 -->
-  <div id="autoImportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50">
-    <div class="w-full max-w-lg rounded-3xl bg-surface border border-lineSoft p-6 sm:p-7 space-y-4 shadow-xl">
+  <!-- ==================== 모달 3: 새 글 쓰기 모달 (이미지 첨부 지원) ==================== -->
+  <div id="newPostModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60">
+    <div class="w-full max-w-lg rounded-3xl bg-surface border border-lineSoft p-6 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-ink">자동화 데이터(JSON)로 글 등록</h3>
+        <h3 class="text-lg font-bold text-ink">새 소식 작성 (이미지 첨부)</h3>
+        <button type="button" id="closeNewPostBtn" class="p-1.5 rounded-lg text-subInk hover:bg-softMint">✕</button>
+      </div>
+
+      <div class="space-y-3.5">
+        <!-- 이미지 첨부 영역 -->
+        <div>
+          <label class="block text-xs font-semibold text-subInk mb-1.5">대표 사진 첨부 (인스타그램 1:1 피드 노출)</label>
+          <div class="flex items-center gap-4">
+            <div class="w-24 h-24 rounded-2xl bg-softMint border border-lineSoft overflow-hidden shrink-0 flex items-center justify-center">
+              <img id="newPostImgPreview" src="" alt="미리보기" class="hidden w-full h-full object-cover" />
+              <span id="newPostImgEmptyText" class="text-[11px] text-subInk text-center px-2">미리보기</span>
+            </div>
+            <div class="space-y-2">
+              <input type="file" id="newPostImageFile" accept="image/*" class="block w-full text-xs text-subInk file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-teaLight file:text-teaGreen hover:file:bg-teaGreen hover:file:text-white cursor-pointer" />
+              <p class="text-[11px] text-subInk">사진을 선택하지 않으면 에코원 기본 그래픽 썸네일이 자동 적용됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-subInk mb-1">카테고리</label>
+            <select id="newPostTag" class="w-full px-3.5 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm">
+              <option value="현장 소식">현장 소식</option>
+              <option value="R&D 노트">R&amp;D 노트</option>
+              <option value="원자재·무역">원자재·무역</option>
+              <option value="공지·제휴">공지·제휴</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-subInk mb-1">작성일</label>
+            <input type="date" id="newPostDate" class="w-full px-3.5 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-subInk mb-1">제목</label>
+          <input type="text" id="newPostTitle" placeholder="예: 고순도 r-HDPE 재생 펠릿 1차 생산 로트 점검" class="w-full px-3.5 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-subInk mb-1">내용</label>
+          <textarea id="newPostBody" rows="4" placeholder="소식 내용을 입력해 주세요." class="w-full px-3.5 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm"></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="cancelNewPostBtn" class="px-4 py-2.5 rounded-xl border border-lineSoft text-xs font-semibold text-subInk">취소</button>
+        <button type="button" id="saveNewPostBtn" class="px-5 py-2.5 rounded-xl bg-teaGreen hover:bg-teaHover text-white text-xs font-bold">등록하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 4: 자동화 JSON 일괄 등록 모달 ==================== -->
+  <div id="autoImportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60">
+    <div class="w-full max-w-lg rounded-3xl bg-surface border border-lineSoft p-6 sm:p-7 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-ink">자동화 데이터(JSON) 일괄 등록</h3>
         <button type="button" id="closeAutoImportBtn" class="p-1.5 rounded-lg text-subInk hover:bg-softMint">✕</button>
       </div>
       <p class="text-xs text-subInk leading-relaxed">
-        외부 스크립트나 AI가 만든 <code class="font-mono text-teaGreen">{"tag":"...","title":"...","body":"..."}</code> 형식의 글(단일 객체 또는 배열)을 붙여넣으면 한 번에 등록됩니다.
+        API 수집 스크립트나 외부 자동화 도구에서 생성한 JSON 배열을 붙여넣으면 여러 건의 소식을 한 번에 등록할 수 있습니다.
       </p>
       <textarea id="autoJsonInput" rows="6" class="w-full px-3.5 py-2.5 rounded-xl border border-lineSoft bg-paper font-mono text-xs"></textarea>
-      <div class="flex justify-between items-center pt-2">
-        <button type="button" id="fillSampleJsonBtn" class="text-xs text-teaGreen font-semibold underline">샘플 JSON 채우기</button>
+      <div class="flex justify-between items-center pt-1">
+        <button type="button" id="fillSampleJsonBtn" class="text-xs text-teaGreen font-bold underline">샘플 JSON 채우기</button>
         <div class="flex gap-2">
           <button type="button" id="cancelAutoImportBtn" class="px-4 py-2 rounded-xl border border-lineSoft text-xs font-semibold text-subInk">닫기</button>
-          <button type="button" id="runAutoImportBtn" class="px-4 py-2 rounded-xl bg-teaGreen text-white text-xs font-semibold hover:bg-teaHover">일괄 등록</button>
+          <button type="button" id="runAutoImportBtn" class="px-4 py-2 rounded-xl bg-teaGreen text-white text-xs font-bold hover:bg-teaHover">일괄 등록</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- API 설정 모달 -->
-  <div id="apiConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50">
-    <div class="w-full max-w-lg rounded-3xl bg-surface border border-lineSoft p-6 sm:p-7 space-y-4 shadow-xl">
+  <!-- ==================== 모달 5: API 시세 및 공정 영상 설정 모달 ==================== -->
+  <div id="apiVideoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60">
+    <div class="w-full max-w-lg rounded-3xl bg-surface border border-lineSoft p-6 sm:p-7 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-ink">무역·순환 API 엔드포인트 설정</h3>
-        <button type="button" id="closeApiConfigBtn" class="p-1.5 rounded-lg text-subInk hover:bg-softMint">✕</button>
+        <h3 class="text-lg font-bold text-ink">API 시세 및 생산 공정 영상 설정</h3>
+        <button type="button" id="closeApiVideoBtn" class="p-1.5 rounded-lg text-subInk hover:bg-softMint">✕</button>
       </div>
-      <p class="text-xs text-subInk leading-relaxed">
-        공공데이터포털 등에서 발급받은 JSON 응답 엔드포인트 주소를 넣으면 [지표 새로고침] 시 불러오기를 시도합니다. 비워두면 안전한 기본 지표 카드를 표시합니다.
-      </p>
-      <div class="space-y-3">
+      <div class="space-y-3.5">
         <div>
-          <label class="block text-xs text-subInk mb-1">무역·수출입 데이터 JSON URL (선택)</label>
-          <input type="url" id="tradeApiUrlInput" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm" />
+          <label class="block text-xs font-semibold text-subInk mb-1">원자재·무역 시세 JSON API 주소 (선택)</label>
+          <input type="url" id="commodityApiInput" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm" />
+          <p class="text-[11px] text-subInk mt-1">비워두면 기본 시세표가 표시됩니다.</p>
         </div>
         <div>
-          <label class="block text-xs text-subInk mb-1">재활용·순환 지표 JSON URL (선택)</label>
-          <input type="url" id="recycleApiUrlInput" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm" />
+          <label class="block text-xs font-semibold text-subInk mb-1">생산 공정 실제 영상 URL (유튜브 또는 MP4, 선택)</label>
+          <input type="url" id="processVideoUrlInput" placeholder="예: https://www.youtube.com/watch?v=... 또는 .mp4 주소" class="w-full px-3.5 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm" />
+          <p class="text-[11px] text-subInk mt-1">비워두면 4단계 펠릿 생산 라인 인터랙티브 시뮬레이션 영상이 재생됩니다.</p>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button type="button" id="saveApiConfigBtn" class="px-5 py-2.5 rounded-xl bg-teaGreen text-white text-xs font-semibold hover:bg-teaHover">설정 저장</button>
+        <button type="button" id="saveApiVideoBtn" class="px-5 py-2.5 rounded-xl bg-teaGreen text-white text-xs font-bold hover:bg-teaHover">설정 저장 및 적용</button>
       </div>
     </div>
   </div>
 
+  <!-- ==================== 관리자 전용 플로팅 하단 툴바 (로그인 시에만 노출) ==================== -->
+  <div id="adminControlBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-4xl rounded-2xl bg-ink text-white px-4 py-3 shadow-2xl border border-teaGreen">
+    <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-full bg-teaGreen text-white text-[11px] font-bold">관리자 모드</span>
+        <span class="hidden sm:inline text-xs text-gray-300">에코원 운영 도구</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="toggleEditModeBtn" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition-colors">
+          ✏️ 문구·사진 수정 모드
+        </button>
+        <button type="button" id="adminWritePostBtn" class="px-3 py-1.5 rounded-xl bg-teaGreen hover:bg-teaHover text-xs font-bold transition-colors">
+          + 새 글 쓰기
+        </button>
+        <button type="button" id="adminAutoJsonBtn" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition-colors">
+          ⚡ 자동화 JSON 등록
+        </button>
+        <button type="button" id="adminApiVideoBtn" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition-colors">
+          ⚙ API·영상 설정
+        </button>
+        <button type="button" id="adminLogoutBtn" class="px-3 py-1.5 rounded-xl bg-red-500/80 hover:bg-red-500 text-xs font-bold transition-colors">
+          로그아웃
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JavaScript ==================== -->
   <script>
     (function () {
-      const POSTS_KEY = 'eum_greentech_posts_v1';
-      const API_KEY_TRADE = 'eum_trade_api_url';
-      const API_KEY_RECYCLE = 'eum_recycle_api_url';
+      const KEYS = {
+        POSTS: 'ecoone_posts_v1',
+        SLOTS: 'ecoone_image_slots_v1',
+        TEXTS: 'ecoone_editable_texts_v1',
+        PIN: 'ecoone_admin_pin_v1',
+        COMMODITY_API: 'ecoone_commodity_api_v1',
+        PROCESS_VIDEO: 'ecoone_process_video_v1'
+      };
 
+      // 토스트 알림
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
       function showToast(msg) {
@@ -422,12 +854,120 @@
         }, 2800);
       }
 
-      // 모바일 메뉴
+      // 기본 그래픽 SVG 썸네일 생성기 (이미지 미첨부 글용)
+      function makeFallbackThumb(tag, index) {
+        const palettes = [
+          ['#E3F1EA', '#1F6F50', '#4E9A7A'],
+          ['#EEF4EE', '#16553D', '#7AB89D'],
+          ['#E6F0EC', '#245F49', '#67A68C']
+        ];
+        const p = palettes[index % palettes.length];
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="${p[0]}"/>
+          <circle cx="310" cy="95" r="85" fill="${p[2]}" opacity="0.22"/>
+          <circle cx="95" cy="310" r="110" fill="${p[1]}" opacity="0.12"/>
+          <rect x="44" y="44" width="312" height="312" rx="28" fill="#FFFFFF" opacity="0.88"/>
+          <circle cx="145" cy="185" r="14" fill="${p[1]}"/>
+          <circle cx="195" cy="165" r="18" fill="${p[2]}"/>
+          <circle cx="245" cy="190" r="13" fill="${p[1]}"/>
+          <ellipse cx="175" cy="222" rx="22" ry="12" fill="${p[1]}" opacity="0.85"/>
+          <ellipse cx="225" cy="220" rx="18" ry="10" fill="${p[2]}"/>
+          <text x="200" y="282" text-anchor="middle" fill="${p[1]}" font-family="sans-serif" font-size="16" font-weight="bold">ECO ONE · ${tag}</text>
+          <text x="200" y="308" text-anchor="middle" fill="#526059" font-family="monospace" font-size="12">POLYMER &amp; RECYCLING</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      // 초기 10개 샘플 게시글 (메인 9개 노출 + 10번째부터 '더보기' 페이지 확인용)
+      const initialSamplePosts = [
+        {
+          id: 'eco-10',
+          tag: '현장 소식',
+          title: '주식회사 에코원 전북 거점 사무실 및 샘플 쇼룸 준비',
+          body: '전북특별자치도 거점 사무실에 고순도 재생 플라스틱 펠릿(r-HDPE, r-PP) 샘플 진열대와 R&D 협의 공간을 세팅하고 있습니다. 방문하시는 산학연·수요기업 관계자분들께 원료 물성을 직접 보여드릴 수 있도록 준비 중입니다.',
+          date: '2026-12-13',
+          image: makeFallbackThumb('현장 소식', 0)
+        },
+        {
+          id: 'eco-9',
+          tag: 'R&D 노트',
+          title: '재생 r-HDPE 용융지수(MI) 편차 저감을 위한 1차 배합 테스트',
+          body: '산업용 파이프 압출 공정에서 요구하는 균일한 용융 흐름성을 확보하기 위해 선별 원료의 로트별 MI 측정 및 상용화제 배합 비율 실험을 진행했습니다.',
+          date: '2026-12-11',
+          image: makeFallbackThumb('R&D 노트', 1)
+        },
+        {
+          id: 'eco-8',
+          tag: '원자재·무역',
+          title: '12월 비철·고철 및 플라스틱 재생 펠릿 수급 동향 요약',
+          body: '연말 제조업 가동률 변화에 따른 철스크랩·전기동 단가 흐름과 국내외 재생 폴리올레핀(PE/PP) 수지 거래 동향을 정리했습니다.',
+          date: '2026-12-09',
+          image: makeFallbackThumb('원자재·무역', 2)
+        },
+        {
+          id: 'eco-7',
+          tag: '현장 소식',
+          title: '고순도 비중 분리 세척 라인 이물질 제거 효율 점검',
+          body: '라벨과 잔류 분진을 최소화하기 위한 마찰 세척 및 비중 분리 수조의 체류 시간 조건을 점검하여 펠릿 투명도와 인장강도를 한층 높였습니다.',
+          date: '2026-12-06',
+          image: makeFallbackThumb('현장 소식', 0)
+        },
+        {
+          id: 'eco-6',
+          tag: 'R&D 노트',
+          title: '전북 농생명 부산물(왕겨 분말) 융합 친환경 복합재 기초 물성',
+          body: '전북 지역에서 발생하는 식물성 부산물을 재생 폴리머와 혼합하여 건축·조경용 데크 자재로 성형했을 때의 수분 흡수율과 굴곡 강도를 검토했습니다.',
+          date: '2026-12-03',
+          image: makeFallbackThumb('R&D 노트', 1)
+        },
+        {
+          id: 'eco-5',
+          tag: '공지·제휴',
+          title: '전북권 대학 고분자·신소재 연구실 산학협력 네트워크 협의',
+          body: '정부 R&D 과제 공동 기획과 공인 시험성적서 기반 물성 검증을 위해 전북도내 연구기관 및 대학 연구실과 협력 논의를 이어가고 있습니다.',
+          date: '2026-11-29',
+          image: makeFallbackThumb('공지·제휴', 2)
+        },
+        {
+          id: 'eco-4',
+          tag: '원자재·무역',
+          title: '글로벌 ESG 규제 강화에 따른 PCR 재생원료 의무사용 추이',
+          body: '국내외 포장재 및 산업 자재 분야의 재생원료(PCR) 함량 기준 확대에 따라 고품질 재생 칩의 안정적 공급망 확보가 핵심 경쟁력으로 부상하고 있습니다.',
+          date: '2026-11-25',
+          image: makeFallbackThumb('원자재·무역', 0)
+        },
+        {
+          id: 'eco-3',
+          tag: '현장 소식',
+          title: '산업용 배관·필름 제조사 맞춤형 재생 칩 컬러·물성 매칭',
+          body: '30년 현장 경험을 바탕으로 거래처 성형 설비 온도와 사출 조건에 맞춘 맞춤형 블랙·내추럴 재생 펠릿 샘플을 출하했습니다.',
+          date: '2026-11-20',
+          image: makeFallbackThumb('현장 소식', 1)
+        },
+        {
+          id: 'eco-2',
+          tag: 'R&D 노트',
+          title: '압출 스크린 체인저 메쉬 규격별 미세 불순물 여과 비교',
+          body: '용융 압출 단계에서 다층 스크린 필터를 적용해 미세 탄화물과 이물질을 걸러낸 결과 펠릿 표면 균질도가 크게 개선되었습니다.',
+          date: '2026-11-15',
+          image: makeFallbackThumb('R&D 노트', 2)
+        },
+        {
+          id: 'eco-1',
+          tag: '공지·제휴',
+          title: '주식회사 에코원 공식 홈페이지 오픈 안내',
+          body: '30년 플라스틱 재활용 현장 경험을 기반으로 새로운 친환경 복합 신소재 R&D에 도전하는 주식회사 에코원의 공식 홈페이지를 열었습니다.',
+          date: '2026-11-10',
+          image: makeFallbackThumb('공지·제휴', 0)
+        }
+      ];
+
+      // 모바일 메뉴 토글
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
       const mobileMenu = document.getElementById('mobileMenu');
       mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-      document.querySelectorAll('.mobile-link').forEach((a) => {
-        a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
       });
 
       // 이메일 복사
@@ -442,151 +982,486 @@
         showToast('이메일(' + email + ')이 복사되었습니다.');
       });
 
-      // 문구 직접 수정 모드
-      let isEditingText = false;
-      const toggleEditModeBtn = document.getElementById('toggleEditModeBtn');
-      toggleEditModeBtn.addEventListener('click', () => {
-        isEditingText = !isEditingText;
-        document.body.classList.toggle('edit-mode-active', isEditingText);
-        document.querySelectorAll('[data-editable="true"]').forEach((el) => {
-          if (isEditingText) el.setAttribute('contenteditable', 'true');
-          else el.removeAttribute('contenteditable');
+      // ==================== 저장된 문구 및 이미지 슬롯 복원 ====================
+      function restoreSavedTexts() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEYS.TEXTS) || '{}');
+          document.querySelectorAll('[data-editable="true"]').forEach((el, idx) => {
+            const key = 'txt_' + idx;
+            if (saved[key]) el.innerHTML = saved[key];
+          });
+        } catch (e) {}
+      }
+
+      function persistAllTexts() {
+        const map = {};
+        document.querySelectorAll('[data-editable="true"]').forEach((el, idx) => {
+          map['txt_' + idx] = el.innerHTML;
         });
-        toggleEditModeBtn.textContent = isEditingText ? '문구 수정 완료' : '문구 직접 수정 모드';
-        showToast(isEditingText ? '초록 점선 글자를 클릭해 바로 고치실 수 있습니다.' : '문구 수정 모드를 마쳤습니다.');
+        localStorage.setItem(KEYS.TEXTS, JSON.stringify(map));
+      }
+
+      function restoreImageSlots() {
+        try {
+          const slots = JSON.parse(localStorage.getItem(KEYS.SLOTS) || '{}');
+          Object.keys(slots).forEach((slotName) => {
+            const imgEl = document.getElementById('slotImg_' + slotName);
+            const phEl = document.getElementById('slotPlaceholder_' + slotName);
+            if (imgEl && slots[slotName]) {
+              imgEl.src = slots[slotName];
+              imgEl.classList.remove('hidden');
+              if (phEl) phEl.classList.add('hidden');
+            }
+          });
+        } catch (e) {}
+      }
+
+      restoreSavedTexts();
+      restoreImageSlots();
+
+      // ==================== 이미지 리사이즈 헬퍼 ====================
+      function compressImageFile(file, maxDim, quality) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // ==================== 관리자 인증 및 수정 모드 ====================
+      let isAdminLoggedIn = false;
+      let isEditMode = false;
+
+      const adminLoginModal = document.getElementById('adminLoginModal');
+      const adminPinInput = document.getElementById('adminPinInput');
+      const adminLoginError = document.getElementById('adminLoginError');
+      const adminControlBar = document.getElementById('adminControlBar');
+      const toggleEditModeBtn = document.getElementById('toggleEditModeBtn');
+
+      document.getElementById('openAdminLoginBtn').addEventListener('click', () => {
+        if (isAdminLoggedIn) {
+          adminControlBar.classList.remove('hidden');
+          showToast('이미 관리자 모드로 로그인되어 있습니다.');
+          return;
+        }
+        adminPinInput.value = '';
+        adminLoginError.classList.add('hidden');
+        adminLoginModal.classList.remove('hidden');
+        adminLoginModal.classList.add('flex');
+        setTimeout(() => adminPinInput.focus(), 50);
       });
 
-      // 무역·순환 지표 카드 렌더링
-      const fallbackIndicators = [
+      document.getElementById('closeAdminLoginBtn').addEventListener('click', () => {
+        adminLoginModal.classList.add('hidden');
+        adminLoginModal.classList.remove('flex');
+      });
+
+      function performAdminLogin() {
+        const savedPin = localStorage.getItem(KEYS.PIN) || '0000';
+        if (adminPinInput.value.trim() === savedPin) {
+          isAdminLoggedIn = true;
+          adminLoginModal.classList.add('hidden');
+          adminLoginModal.classList.remove('flex');
+          adminControlBar.classList.remove('hidden');
+          document.body.classList.add('pb-24');
+          showToast('관리자 모드로 로그인되었습니다.');
+        } else {
+          adminLoginError.classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('submitAdminLoginBtn').addEventListener('click', performAdminLogin);
+      adminPinInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') performAdminLogin();
+      });
+
+      function setEditMode(active) {
+        isEditMode = active;
+        document.body.classList.toggle('edit-mode-active', active);
+        document.querySelectorAll('[data-editable="true"]').forEach((el) => {
+          if (active) el.setAttribute('contenteditable', 'true');
+          else el.removeAttribute('contenteditable');
+        });
+        toggleEditModeBtn.textContent = active ? '✅ 수정 완료 및 저장' : '✏️ 문구·사진 수정 모드';
+        if (!active) {
+          persistAllTexts();
+          showToast('수정된 문구와 사진이 저장되었습니다.');
+        } else {
+          showToast('점선 글자를 클릭해 고치거나, 사진 영역을 눌러 이미지를 등록하세요.');
+        }
+      }
+
+      toggleEditModeBtn.addEventListener('click', () => setEditMode(!isEditMode));
+
+      document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+        if (isEditMode) setEditMode(false);
+        isAdminLoggedIn = false;
+        adminControlBar.classList.add('hidden');
+        document.body.classList.remove('pb-24');
+        showToast('관리자 로그아웃되었습니다.');
+      });
+
+      // 수정 모드 중 링크 이동 방지
+      document.addEventListener('click', (e) => {
+        if (!isEditMode) return;
+        const editable = e.target.closest('[data-editable="true"]');
+        if (editable && editable.closest('a')) {
+          e.preventDefault();
+        }
+      });
+
+      // 프로필 및 공정 이미지 슬롯 클릭 업로드
+      const slotImageInput = document.getElementById('slotImageInput');
+      let activeSlotName = null;
+
+      document.querySelectorAll('[data-image-slot]').forEach((slotEl) => {
+        slotEl.addEventListener('click', () => {
+          if (!isEditMode) return;
+          activeSlotName = slotEl.getAttribute('data-image-slot');
+          slotImageInput.value = '';
+          slotImageInput.click();
+        });
+      });
+
+      slotImageInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !activeSlotName) return;
+        try {
+          const compressed = await compressImageFile(file, 900, 0.85);
+          const slots = JSON.parse(localStorage.getItem(KEYS.SLOTS) || '{}');
+          slots[activeSlotName] = compressed;
+          localStorage.setItem(KEYS.SLOTS, JSON.stringify(slots));
+
+          const imgEl = document.getElementById('slotImg_' + activeSlotName);
+          const phEl = document.getElementById('slotPlaceholder_' + activeSlotName);
+          if (imgEl) {
+            imgEl.src = compressed;
+            imgEl.classList.remove('hidden');
+          }
+          if (phEl) phEl.classList.add('hidden');
+          showToast('사진이 등록되었습니다.');
+        } catch (err) {
+          showToast('이미지 처리 중 오류가 발생했습니다.');
+        }
+      });
+
+      // ==================== 4단계 플라스틱 재활용 공정 영상 시뮬레이션 & 외부 영상 ====================
+      const processCanvas = document.getElementById('processSimCanvas');
+      const pCtx = processCanvas.getContext('2d');
+      const externalVideoWrap = document.getElementById('externalProcessVideoWrap');
+      const simVideoControls = document.getElementById('simVideoControls');
+      let currentStage = 0;
+      let isProcessPlaying = true;
+      let simTick = 0;
+      let stageAutoCounter = 0;
+
+      const stageMeta = [
         {
-          category: '플라스틱 원료·수지',
-          title: 'PE · PP · 재생 펠릿 동향',
-          summary: '관세청 HS 39류 및 재생 원료 수급 흐름을 점검하는 기준 카드입니다. 실제 API URL 연결 시 외부 응답으로 갱신됩니다.',
-          badge: 'HS 39류 기준'
+          code: 'STAGE 01 / 04',
+          title: '재질별 정밀 선별 및 파쇄 라인 (Sorting & Shredding)',
+          desc: '수거된 PE·PP 원료를 광학·수선별로 분리한 뒤 로터리 파쇄기에서 균일한 플레이크 크기로 분쇄합니다.'
         },
         {
-          category: '산업·건축 자재',
-          title: '파이프·필름·공업용 자재',
-          summary: '배관·포장·물류 자재 부문의 원가 변동과 친환경 재생 원료 적용 수요를 기록하는 지표 카드입니다.',
-          badge: 'B2B 자재'
+          code: 'STAGE 02 / 04',
+          title: '고순도 마찰 세척 및 비중 분리 라인 (Washing & Float-Sink)',
+          desc: '다단 세척조와 비중 분리 수조를 통과시켜 이물질·라벨을 제거하고 고속 탈수기로 수분율을 1% 이하로 낮춥니다.'
         },
         {
-          category: '자원순환·재활용',
-          title: '폐기물 재활용·순환경제 현황',
-          summary: '환경부·한국환경공단 자원순환 통계 및 재활용 허가·순환이용 추이를 정리하는 카드입니다.',
-          badge: '순환경제'
+          code: 'STAGE 03 / 04',
+          title: '용융 여과 및 고기능 컴파운딩 압출 (Melt Extrusion)',
+          desc: '실린더 가열 배럴과 스크린 체인저를 거쳐 미세 불순물을 여과하고 보강 첨가제를 균질 혼련합니다.'
+        },
+        {
+          code: 'STAGE 04 / 04',
+          title: '펠릿 커팅 · 냉각 및 물성 검사 (Pelletizing & QC)',
+          desc: '압출 스트랜드를 쌀알 크기의 재생 펠릿으로 정밀 커팅·건조한 뒤 용융지수(MI)와 인장강도를 검사해 포장합니다.'
         }
       ];
 
-      const tradeCardsGrid = document.getElementById('tradeCardsGrid');
-      const tradeSourceLabel = document.getElementById('tradeSourceLabel');
-      const tradeUpdatedAt = document.getElementById('tradeUpdatedAt');
+      function updateStageButtons() {
+        document.querySelectorAll('.stage-btn').forEach((btn) => {
+          const st = Number(btn.getAttribute('data-stage'));
+          if (st === currentStage) {
+            btn.className = 'stage-btn px-2.5 py-1 rounded-lg bg-teaGreen text-white text-xs font-semibold';
+          } else {
+            btn.className = 'stage-btn px-2.5 py-1 rounded-lg bg-softMint text-subInk text-xs font-semibold hover:text-ink';
+          }
+        });
+      }
 
-      function renderIndicators(items, sourceText, timeText) {
-        tradeSourceLabel.textContent = sourceText;
-        tradeUpdatedAt.textContent = timeText;
-        tradeCardsGrid.innerHTML = items.map((item) => `
-          <article class="editorial-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-semibold text-teaGreen">${escapeHtml(item.category || '지표')}</span>
-                <span class="font-mono text-subInk bg-softMint px-2.5 py-0.5 rounded-full">${escapeHtml(item.badge || 'DATA')}</span>
-              </div>
-              <h3 class="text-lg font-bold text-ink">${escapeHtml(item.title || '항목')}</h3>
-              <p class="text-sm text-subInk leading-relaxed">${escapeHtml(item.summary || '')}</p>
-            </div>
+      document.querySelectorAll('.stage-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentStage = Number(btn.getAttribute('data-stage'));
+          stageAutoCounter = 0;
+          updateStageButtons();
+        });
+      });
+
+      const toggleProcessPlayBtn = document.getElementById('toggleProcessPlayBtn');
+      toggleProcessPlayBtn.addEventListener('click', () => {
+        isProcessPlaying = !isProcessPlaying;
+        toggleProcessPlayBtn.textContent = isProcessPlaying ? '⏸ 일시정지' : '▶ 재생';
+      });
+
+      function resizeProcessCanvas() {
+        if (!processCanvas.parentElement) return;
+        const rect = processCanvas.parentElement.getBoundingClientRect();
+        processCanvas.width = Math.max(320, rect.width);
+        processCanvas.height = Math.max(220, rect.height);
+      }
+
+      function drawProcessFrame() {
+        if (!externalVideoWrap.classList.contains('hidden')) {
+          requestAnimationFrame(drawProcessFrame);
+          return;
+        }
+        const w = processCanvas.width;
+        const h = processCanvas.height;
+
+        if (isProcessPlaying) {
+          simTick += 1.4;
+          stageAutoCounter++;
+          if (stageAutoCounter > 320) {
+            stageAutoCounter = 0;
+            currentStage = (currentStage + 1) % 4;
+            updateStageButtons();
+          }
+        }
+
+        // 배경
+        pCtx.fillStyle = '#111916';
+        pCtx.fillRect(0, 0, w, h);
+
+        // 미세 엔지니어링 그리드
+        pCtx.strokeStyle = 'rgba(255,255,255,0.04)';
+        pCtx.lineWidth = 1;
+        for (let gx = 0; gx < w; gx += 36) {
+          pCtx.beginPath(); pCtx.moveTo(gx, 0); pCtx.lineTo(gx, h); pCtx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += 36) {
+          pCtx.beginPath(); pCtx.moveTo(0, gy); pCtx.lineTo(w, gy); pCtx.stroke();
+        }
+
+        // 컨베이어 메인 라인
+        const beltY = h * 0.56;
+        pCtx.strokeStyle = '#2A3F36';
+        pCtx.lineWidth = 8;
+        pCtx.beginPath();
+        pCtx.moveTo(w * 0.08, beltY);
+        pCtx.lineTo(w * 0.92, beltY);
+        pCtx.stroke();
+
+        // 4개 공정 스테이션 노드
+        const stationX = [w * 0.18, w * 0.40, w * 0.62, w * 0.84];
+        const stationNames = ['01 파쇄기', '02 세척조', '03 압출기', '04 펠릿커터'];
+
+        stationX.forEach((sx, idx) => {
+          const active = idx === currentStage;
+          pCtx.fillStyle = active ? '#1F6F50' : '#1A2621';
+          pCtx.strokeStyle = active ? '#8FD6B8' : '#354D43';
+          pCtx.lineWidth = active ? 2.5 : 1.5;
+          const bw = Math.min(115, w * 0.17);
+          const bh = 62;
+          pCtx.beginPath();
+          pCtx.roundRect(sx - bw / 2, beltY - bh - 12, bw, bh, 12);
+          pCtx.fill();
+          pCtx.stroke();
+
+          pCtx.fillStyle = active ? '#FFFFFF' : '#9EB3A9';
+          pCtx.font = 'bold 12px Pretendard, sans-serif';
+          pCtx.textAlign = 'center';
+          pCtx.fillText(stationNames[idx], sx, beltY - bh / 2 - 8);
+        });
+
+        // 컨베이어 위 이동하는 원료 입자 애니메이션
+        for (let i = 0; i < 18; i++) {
+          const px = w * 0.08 + ((simTick * 1.6 + i * 48) % (w * 0.84));
+          const progress = (px - w * 0.08) / (w * 0.84);
+          pCtx.beginPath();
+          if (progress < 0.28) {
+            // 파쇄 전/중 거친 플레이크
+            pCtx.fillStyle = '#739E8C';
+            pCtx.rect(px - 6, beltY - 12, 12, 8);
+          } else if (progress < 0.55) {
+            // 세척된 깨끗한 플레이크
+            pCtx.fillStyle = '#B8E6D2';
+            pCtx.rect(px - 4, beltY - 10, 8, 6);
+          } else if (progress < 0.78) {
+            // 용융 압출 스트랜드
+            pCtx.fillStyle = '#4ADE80';
+            pCtx.roundRect(px - 10, beltY - 8, 20, 4, 2);
+          } else {
+            // 최종 완성된 쌀알 모양 펠릿
+            pCtx.fillStyle = '#E3F1EA';
+            pCtx.ellipse(px, beltY - 7, 5, 3, 0, 0, Math.PI * 2);
+          }
+          pCtx.fill();
+        }
+
+        // 상단 현재 단계 설명 오버레이
+        const info = stageMeta[currentStage];
+        pCtx.fillStyle = '#6EE7B7';
+        pCtx.font = 'bold 12px JetBrains Mono, monospace';
+        pCtx.textAlign = 'left';
+        pCtx.fillText(info.code, w * 0.06, 36);
+
+        pCtx.fillStyle = '#FFFFFF';
+        pCtx.font = 'bold 17px Pretendard, sans-serif';
+        pCtx.fillText(info.title, w * 0.06, 62);
+
+        pCtx.fillStyle = '#B4C7BE';
+        pCtx.font = '13px Pretendard, sans-serif';
+        pCtx.fillText(info.desc.slice(0, Math.floor(w / 11)), w * 0.06, h - 24);
+
+        requestAnimationFrame(drawProcessFrame);
+      }
+
+      function applyProcessVideoSetting() {
+        const videoUrl = (localStorage.getItem(KEYS.PROCESS_VIDEO) || '').trim();
+        if (!videoUrl) {
+          externalVideoWrap.classList.add('hidden');
+          externalVideoWrap.innerHTML = '';
+          processCanvas.classList.remove('hidden');
+          simVideoControls.classList.remove('hidden');
+          return;
+        }
+        processCanvas.classList.add('hidden');
+        simVideoControls.classList.add('hidden');
+        externalVideoWrap.classList.remove('hidden');
+
+        // 유튜브 링크 변환
+        const ytMatch = videoUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        if (ytMatch) {
+          externalVideoWrap.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytMatch[1]}?rel=0" title="에코원 공정 영상" frameborder="0" allowfullscreen></iframe>`;
+        } else {
+          externalVideoWrap.innerHTML = `<video class="w-full h-full object-cover" src="${videoUrl}" controls playsinline></video>`;
+        }
+      }
+
+      window.addEventListener('resize', resizeProcessCanvas);
+      resizeProcessCanvas();
+      applyProcessVideoSetting();
+      requestAnimationFrame(drawProcessFrame);
+
+      // ==================== 고철·비철·재생원료 주식창 시세판 & 무역 지표 ====================
+      const defaultCommodityRows = [
+        { group: '고철', name: '철스크랩 (중량A)', price: 438000, diff: 4000, unit: '원 / 톤' },
+        { group: '비철', name: '전기동 (구리)', price: 13540000, diff: 160000, unit: '원 / 톤' },
+        { group: '비철', name: '알루미늄 (합금괴)', price: 3710000, diff: -20000, unit: '원 / 톤' },
+        { group: '플라스틱', name: '재생 r-HDPE 펠릿 (블랙/압출용)', price: 1290, diff: 20, unit: '원 / kg' },
+        { group: '플라스틱', name: '재생 r-PP 펠릿 (사출/자재용)', price: 1210, diff: 10, unit: '원 / kg' }
+      ];
+
+      const tradeSummaryCards = [
+        {
+          tag: 'HS 39류 · 고분자 수지',
+          title: '플라스틱 원료·재생 펠릿 교역 동향',
+          desc: '국내외 재활용 수지 수요 확대와 신재 단가 변동에 따른 B2B 원료 소싱 지표를 추적합니다.'
+        },
+        {
+          tag: 'NON-FERROUS & SCRAP',
+          title: '고철·비철 순환자원 단가 연동',
+          desc: '산업 현장의 금속 스크랩과 복합 자재 원가 흐름을 함께 점검해 원료 매입 전략에 반영합니다.'
+        },
+        {
+          tag: 'CIRCULAR ECONOMY',
+          title: '전북 제조·순환경제 실증 연계',
+          desc: '파이프·필름·물류 자재 수요처의 재생 원료 전환 수요에 맞춘 맞춤형 컴파운딩을 지원합니다.'
+        }
+      ];
+
+      const commodityTableBody = document.getElementById('commodityTableBody');
+      const tickerClock = document.getElementById('tickerClock');
+      const tradeCardsGrid = document.getElementById('tradeCardsGrid');
+
+      function renderCommodityTable(rows, isLive) {
+        commodityTableBody.innerHTML = rows.map((item) => {
+          const prev = item.price - item.diff;
+          const pct = prev ? ((item.diff / prev) * 100).toFixed(2) : '0.00';
+          const isUp = item.diff > 0;
+          const isDown = item.diff < 0;
+          const colorCls = isUp ? 'text-red-600' : (isDown ? 'text-blue-600' : 'text-subInk');
+          const sign = isUp ? '▲ ' : (isDown ? '▼ ' : '- ');
+
+          return `
+            <tr class="hover:bg-softMint/40 transition-colors">
+              <td class="py-3.5 px-5 text-xs font-bold text-teaGreen">${escapeHtml(item.group)}</td>
+              <td class="py-3.5 px-5 font-bold text-ink">${escapeHtml(item.name)}</td>
+              <td class="py-3.5 px-5 text-right font-mono font-bold text-ink">${Number(item.price).toLocaleString()}</td>
+              <td class="py-3.5 px-5 text-right font-mono font-semibold ${colorCls}">${sign}${Math.abs(item.diff).toLocaleString()}</td>
+              <td class="py-3.5 px-5 text-right font-mono font-semibold ${colorCls}">${isUp ? '+' : ''}${pct}%</td>
+              <td class="py-3.5 px-5 text-right text-xs text-subInk">${escapeHtml(item.unit)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const timeStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+        tickerClock.textContent = (isLive ? 'API 연동 · ' : '기준 시세 · ') + timeStr;
+      }
+
+      function renderTradeSummaryCards() {
+        tradeCardsGrid.innerHTML = tradeSummaryCards.map((c) => `
+          <article class="editorial-card rounded-3xl p-6 space-y-2.5 bg-paper/50">
+            <span class="font-mono text-xs font-bold text-teaGreen">${escapeHtml(c.tag)}</span>
+            <h3 class="text-base font-bold text-ink">${escapeHtml(c.title)}</h3>
+            <p class="text-xs sm:text-sm text-subInk leading-relaxed">${escapeHtml(c.desc)}</p>
           </article>
         `).join('');
       }
 
-      async function loadIndicators() {
-        const tradeUrl = localStorage.getItem(API_KEY_TRADE) || '';
-        const recycleUrl = localStorage.getItem(API_KEY_RECYCLE) || '';
-        if (!tradeUrl && !recycleUrl) {
-          renderIndicators(fallbackIndicators, '기본 안내 지표 (API URL 미연결)', '기준: 2026년 참고 구성');
+      async function loadCommodityData() {
+        const apiUrl = (localStorage.getItem(KEYS.COMMODITY_API) || '').trim();
+        if (!apiUrl) {
+          renderCommodityTable(defaultCommodityRows, false);
           return;
         }
         try {
-          const nextItems = [...fallbackIndicators];
-          if (tradeUrl) {
-            const res = await fetch(tradeUrl);
-            if (res.ok) {
-              const data = await res.json();
-              nextItems[0] = {
-                category: '무역 API 연동',
-                title: data.title || '수출입 통계 업데이트',
-                summary: data.summary || JSON.stringify(data).slice(0, 140),
-                badge: 'LIVE API'
-              };
-            }
+          const res = await fetch(apiUrl);
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            renderCommodityTable(data, true);
+            showToast('시세 API 데이터를 갱신했습니다.');
+          } else {
+            renderCommodityTable(defaultCommodityRows, false);
           }
-          if (recycleUrl) {
-            const res = await fetch(recycleUrl);
-            if (res.ok) {
-              const data = await res.json();
-              nextItems[2] = {
-                category: '순환 API 연동',
-                title: data.title || '자원순환 통계 업데이트',
-                summary: data.summary || JSON.stringify(data).slice(0, 140),
-                badge: 'LIVE API'
-              };
-            }
-          }
-          renderIndicators(nextItems, '연결된 외부 API 응답 반영됨', '조회: ' + new Date().toLocaleString('ko-KR'));
-          showToast('지표 데이터를 갱신했습니다.');
         } catch (e) {
-          renderIndicators(fallbackIndicators, '외부 API 응답 대기 중 (기본 지표 표시)', '조회 실패 시 기본값 유지');
-          showToast('외부 API 주소를 불러오지 못해 기본 지표를 표시합니다.');
+          renderCommodityTable(defaultCommodityRows, false);
         }
       }
 
-      // API 설정 모달
-      const apiConfigModal = document.getElementById('apiConfigModal');
-      document.getElementById('openApiConfigBtn').addEventListener('click', () => {
-        document.getElementById('tradeApiUrlInput').value = localStorage.getItem(API_KEY_TRADE) || '';
-        document.getElementById('recycleApiUrlInput').value = localStorage.getItem(API_KEY_RECYCLE) || '';
-        apiConfigModal.classList.remove('hidden');
-        apiConfigModal.classList.add('flex');
+      document.getElementById('refreshTickerBtn').addEventListener('click', () => {
+        loadCommodityData();
+        showToast('시세 현황판을 새로고침했습니다.');
       });
-      document.getElementById('closeApiConfigBtn').addEventListener('click', () => {
-        apiConfigModal.classList.add('hidden');
-        apiConfigModal.classList.remove('flex');
-      });
-      document.getElementById('saveApiConfigBtn').addEventListener('click', () => {
-        localStorage.setItem(API_KEY_TRADE, document.getElementById('tradeApiUrlInput').value.trim());
-        localStorage.setItem(API_KEY_RECYCLE, document.getElementById('recycleApiUrlInput').value.trim());
-        apiConfigModal.classList.add('hidden');
-        apiConfigModal.classList.remove('flex');
-        loadIndicators();
-      });
-      document.getElementById('refreshTradeBtn').addEventListener('click', loadIndicators);
 
-      // 게시글 관리 (수동 + 자동화 JSON 등록 지원)
-      const defaultPosts = [
-        {
-          id: 'init-1',
-          tag: '전북 현장 소식',
-          title: '주식회사 이음그린텍 · 전북 기반 신소재 구상',
-          body: '30년 플라스틱 재활용·납품 경험을 바탕으로 고기능 복합 신소재 R&D와 순환 자재 협력을 준비하고 있습니다.',
-          date: '2026-12-13'
-        }
-      ];
+      renderTradeSummaryCards();
+      loadCommodityData();
 
-      function getPosts() {
-        try {
-          const raw = localStorage.getItem(POSTS_KEY);
-          if (!raw) return defaultPosts;
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) && parsed.length ? parsed : defaultPosts;
-        } catch (e) {
-          return defaultPosts;
-        }
-      }
-
-      function savePosts(list) {
-        localStorage.setItem(POSTS_KEY, JSON.stringify(list));
-      }
-
+      // ==================== 인스타그램 스타일 소식 피드 (9개 제한 + 별도 소식 페이지) ====================
       function escapeHtml(str) {
         return String(str || '')
           .replace(/&/g, '&amp;')
@@ -595,78 +1470,257 @@
           .replace(/"/g, '&quot;');
       }
 
-      const postsContainer = document.getElementById('postsContainer');
-      function renderPosts() {
-        const posts = getPosts();
-        postsContainer.innerHTML = posts.map((post) => `
-          <article class="editorial-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="px-2.5 py-0.5 rounded-full bg-teaLight text-teaGreen font-semibold">${escapeHtml(post.tag)}</span>
-                <span class="font-mono text-subInk">${escapeHtml(post.date)}</span>
-              </div>
-              <h3 class="text-lg font-bold text-ink leading-snug">${escapeHtml(post.title)}</h3>
-              <p class="text-sm text-subInk leading-relaxed whitespace-pre-line">${escapeHtml(post.body)}</p>
+      function getPosts() {
+        try {
+          const raw = localStorage.getItem(KEYS.POSTS);
+          if (!raw) {
+            localStorage.setItem(KEYS.POSTS, JSON.stringify(initialSamplePosts));
+            return initialSamplePosts;
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : initialSamplePosts;
+        } catch (e) {
+          return initialSamplePosts;
+        }
+      }
+
+      function savePosts(list) {
+        localStorage.setItem(KEYS.POSTS, JSON.stringify(list));
+      }
+
+      function buildPostCardHtml(post, idx) {
+        const imgSrc = post.image || makeFallbackThumb(post.tag || '소식', idx);
+        return `
+          <article data-post-id="${escapeHtml(post.id)}" class="insta-post-card editorial-card rounded-3xl overflow-hidden cursor-pointer flex flex-col">
+            <div class="relative w-full aspect-square bg-softMint overflow-hidden border-b border-lineSoft">
+              <img src="${imgSrc}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-xs text-[11px] font-bold text-teaGreen shadow-xs">
+                ${escapeHtml(post.tag)}
+              </span>
             </div>
-            <div class="pt-3 border-t border-lineSoft flex justify-end">
-              <button type="button" data-delete-id="${escapeHtml(post.id)}" class="delete-post-btn text-xs text-subInk hover:text-red-600">삭제</button>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-2.5">
+              <div class="space-y-1.5">
+                <div class="font-mono text-[11px] text-subInk">${escapeHtml(post.date)}</div>
+                <h3 class="text-base font-bold text-ink leading-snug line-clamp-2">${escapeHtml(post.title)}</h3>
+                <p class="text-xs text-subInk leading-relaxed line-clamp-2">${escapeHtml(post.body)}</p>
+              </div>
+              <div class="pt-2 text-[11px] font-semibold text-teaGreen">자세히 보기 →</div>
             </div>
           </article>
-        `).join('');
+        `;
+      }
 
-        postsContainer.querySelectorAll('.delete-post-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-delete-id');
-            const next = getPosts().filter((p) => p.id !== targetId);
-            savePosts(next);
-            renderPosts();
-            showToast('글이 삭제되었습니다.');
-          });
+      const homePostsGrid = document.getElementById('homePostsGrid');
+      const moreNewsWrap = document.getElementById('moreNewsWrap');
+      const totalPostCountBadge = document.getElementById('totalPostCountBadge');
+
+      let activeArchiveFilter = 'ALL';
+      let activeArchiveQuery = '';
+
+      function renderAllPostViews() {
+        const allPosts = getPosts();
+        totalPostCountBadge.textContent = allPosts.length;
+
+        // 메인 원페이지에는 최대 9개까지만 노출
+        const topNine = allPosts.slice(0, 9);
+        homePostsGrid.innerHTML = topNine.map((p, i) => buildPostCardHtml(p, i)).join('');
+
+        // 9개 초과 시 '소식 더보기' 버튼 강조 표시
+        if (allPosts.length > 9) {
+          moreNewsWrap.classList.remove('hidden');
+        } else {
+          moreNewsWrap.classList.add('hidden');
+        }
+
+        // 전체 소식 아카이브 그리드 렌더링
+        const filtered = allPosts.filter((p) => {
+          const matchCat = activeArchiveFilter === 'ALL' || p.tag === activeArchiveFilter;
+          const q = activeArchiveQuery.toLowerCase();
+          const matchText = !q || (p.title && p.title.toLowerCase().includes(q)) || (p.body && p.body.toLowerCase().includes(q));
+          return matchCat && matchText;
         });
+
+        const archivePostsGrid = document.getElementById('archivePostsGrid');
+        if (filtered.length === 0) {
+          archivePostsGrid.innerHTML = `<div class="col-span-full py-16 text-center text-sm text-subInk">조건에 해당하는 소식이 없습니다.</div>`;
+        } else {
+          archivePostsGrid.innerHTML = filtered.map((p, i) => buildPostCardHtml(p, i)).join('');
+        }
       }
 
-      // 새 글 작성 모달
-      const postModal = document.getElementById('postModal');
-      function openPostModal() {
-        document.getElementById('postTitle').value = '';
-        document.getElementById('postBody').value = '';
-        postModal.classList.remove('hidden');
-        postModal.classList.add('flex');
-      }
-      function closePostModal() {
-        postModal.classList.add('hidden');
-        postModal.classList.remove('flex');
-      }
-      document.getElementById('openPostModalBtn').addEventListener('click', openPostModal);
-      document.getElementById('quickWriteBtn').addEventListener('click', openPostModal);
-      document.getElementById('closePostModalBtn').addEventListener('click', closePostModal);
-      document.getElementById('cancelPostBtn').addEventListener('click', closePostModal);
+      renderAllPostViews();
 
-      document.getElementById('savePostBtn').addEventListener('click', () => {
-        const title = document.getElementById('postTitle').value.trim();
-        const body = document.getElementById('postBody').value.trim();
-        const tag = document.getElementById('postTag').value;
+      // ==================== 메인 뷰 ↔ 전체 소식 아카이브 페이지 전환 ====================
+      const mainLandingView = document.getElementById('mainLandingView');
+      const newsArchiveView = document.getElementById('newsArchiveView');
+      const mainHeaderNav = document.getElementById('mainHeaderNav');
+      const backFromArchiveHeaderBtn = document.getElementById('backFromArchiveHeaderBtn');
+
+      function openNewsArchivePage() {
+        mainLandingView.classList.add('hidden');
+        newsArchiveView.classList.remove('hidden');
+        mainHeaderNav.classList.add('md:hidden');
+        mainHeaderNav.classList.remove('md:flex');
+        backFromArchiveHeaderBtn.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function closeNewsArchivePage() {
+        newsArchiveView.classList.add('hidden');
+        mainLandingView.classList.remove('hidden');
+        mainHeaderNav.classList.remove('md:hidden');
+        mainHeaderNav.classList.add('md:flex');
+        backFromArchiveHeaderBtn.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('openMoreNewsBtn').addEventListener('click', openNewsArchivePage);
+      document.getElementById('headerOpenArchiveBtn').addEventListener('click', openNewsArchivePage);
+      document.getElementById('backToHomeTopBtn').addEventListener('click', closeNewsArchivePage);
+      document.getElementById('backToHomeBottomBtn').addEventListener('click', closeNewsArchivePage);
+      backFromArchiveHeaderBtn.addEventListener('click', closeNewsArchivePage);
+      document.getElementById('brandHomeLink').addEventListener('click', () => {
+        if (!newsArchiveView.classList.contains('hidden')) closeNewsArchivePage();
+      });
+
+      // 아카이브 카테고리 필터 & 검색
+      document.querySelectorAll('.archive-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeArchiveFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.archive-filter-btn').forEach((b) => {
+            if (b === btn) {
+              b.className = 'archive-filter-btn px-3.5 py-1.5 rounded-full bg-teaGreen text-white text-xs font-bold';
+            } else {
+              b.className = 'archive-filter-btn px-3.5 py-1.5 rounded-full bg-surface border border-lineSoft text-subInk text-xs font-semibold hover:text-ink';
+            }
+          });
+          renderAllPostViews();
+        });
+      });
+
+      document.getElementById('archiveSearchInput').addEventListener('input', (e) => {
+        activeArchiveQuery = e.target.value.trim();
+        renderAllPostViews();
+      });
+
+      // ==================== 게시글 상세 모달 ====================
+      const postDetailModal = document.getElementById('postDetailModal');
+      const detailAdminActions = document.getElementById('detailAdminActions');
+      let currentDetailPostId = null;
+
+      document.addEventListener('click', (e) => {
+        const card = e.target.closest('.insta-post-card');
+        if (!card) return;
+        const postId = card.getAttribute('data-post-id');
+        const all = getPosts();
+        const foundIdx = all.findIndex((p) => p.id === postId);
+        if (foundIdx === -1) return;
+        const post = all[foundIdx];
+        currentDetailPostId = post.id;
+
+        document.getElementById('detailPostImg').src = post.image || makeFallbackThumb(post.tag, foundIdx);
+        document.getElementById('detailPostTag').textContent = post.tag;
+        document.getElementById('detailPostDate').textContent = post.date;
+        document.getElementById('detailPostTitle').textContent = post.title;
+        document.getElementById('detailPostBody').textContent = post.body;
+
+        if (isAdminLoggedIn) {
+          detailAdminActions.classList.remove('hidden');
+        } else {
+          detailAdminActions.classList.add('hidden');
+        }
+
+        postDetailModal.classList.remove('hidden');
+        postDetailModal.classList.add('flex');
+      });
+
+      document.getElementById('closePostDetailBtn').addEventListener('click', () => {
+        postDetailModal.classList.add('hidden');
+        postDetailModal.classList.remove('flex');
+      });
+
+      document.getElementById('deleteDetailPostBtn').addEventListener('click', () => {
+        if (!currentDetailPostId) return;
+        const next = getPosts().filter((p) => p.id !== currentDetailPostId);
+        savePosts(next);
+        renderAllPostViews();
+        postDetailModal.classList.add('hidden');
+        postDetailModal.classList.remove('flex');
+        showToast('게시글이 삭제되었습니다.');
+      });
+
+      // ==================== 관리자 전용: 새 글 쓰기 (이미지 첨부 포함) ====================
+      const newPostModal = document.getElementById('newPostModal');
+      const newPostImageFile = document.getElementById('newPostImageFile');
+      const newPostImgPreview = document.getElementById('newPostImgPreview');
+      const newPostImgEmptyText = document.getElementById('newPostImgEmptyText');
+      let pendingNewPostImage = '';
+
+      document.getElementById('adminWritePostBtn').addEventListener('click', () => {
+        pendingNewPostImage = '';
+        newPostImageFile.value = '';
+        newPostImgPreview.src = '';
+        newPostImgPreview.classList.add('hidden');
+        newPostImgEmptyText.classList.remove('hidden');
+        document.getElementById('newPostTitle').value = '';
+        document.getElementById('newPostBody').value = '';
+        document.getElementById('newPostDate').value = new Date().toISOString().slice(0, 10);
+        newPostModal.classList.remove('hidden');
+        newPostModal.classList.add('flex');
+      });
+
+      function closeNewPostModal() {
+        newPostModal.classList.add('hidden');
+        newPostModal.classList.remove('flex');
+      }
+      document.getElementById('closeNewPostBtn').addEventListener('click', closeNewPostModal);
+      document.getElementById('cancelNewPostBtn').addEventListener('click', closeNewPostModal);
+
+      newPostImageFile.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          pendingNewPostImage = await compressImageFile(file, 800, 0.78);
+          newPostImgPreview.src = pendingNewPostImage;
+          newPostImgPreview.classList.remove('hidden');
+          newPostImgEmptyText.classList.add('hidden');
+        } catch (err) {
+          showToast('이미지 불러오기에 실패했습니다.');
+        }
+      });
+
+      document.getElementById('saveNewPostBtn').addEventListener('click', () => {
+        const title = document.getElementById('newPostTitle').value.trim();
+        const body = document.getElementById('newPostBody').value.trim();
+        const tag = document.getElementById('newPostTag').value;
+        const date = document.getElementById('newPostDate').value || new Date().toISOString().slice(0, 10);
+
         if (!title || !body) {
-          showToast('제목과 본문을 모두 입력해 주세요.');
+          showToast('제목과 내용을 모두 입력해 주세요.');
           return;
         }
-        const next = [{
-          id: 'post-' + Date.now(),
+
+        const current = getPosts();
+        const newItem = {
+          id: 'eco-' + Date.now(),
           tag,
           title,
           body,
-          date: new Date().toISOString().slice(0, 10)
-        }, ...getPosts()];
-        savePosts(next);
-        renderPosts();
-        closePostModal();
-        showToast('새 글이 등록되었습니다.');
+          date,
+          image: pendingNewPostImage || makeFallbackThumb(tag, current.length)
+        };
+
+        savePosts([newItem, ...current]);
+        renderAllPostViews();
+        closeNewPostModal();
+        showToast('새 소식이 등록되었습니다.');
       });
 
-      // 자동화 JSON 등록 모달
+      // ==================== 관리자 전용: 자동화 JSON 일괄 등록 ====================
       const autoImportModal = document.getElementById('autoImportModal');
       const autoJsonInput = document.getElementById('autoJsonInput');
-      document.getElementById('openAutoImportBtn').addEventListener('click', () => {
+
+      document.getElementById('adminAutoJsonBtn').addEventListener('click', () => {
         autoImportModal.classList.remove('hidden');
         autoImportModal.classList.add('flex');
       });
@@ -681,9 +1735,9 @@
       document.getElementById('fillSampleJsonBtn').addEventListener('click', () => {
         autoJsonInput.value = JSON.stringify([
           {
-            tag: '무역·원료 동향',
-            title: '고분자·자재 수급 체크 메모',
-            body: '주요 원료 단가 및 재활용 물성 기준을 점검한 자동화 초안입니다.'
+            tag: '원자재·무역',
+            title: '주간 재생 플라스틱 및 비철 원료 시황 브리핑',
+            body: '고순도 r-HDPE 및 r-PP 원료 단가 추이와 산업용 파이프·자재 수요 동향을 정리한 자동화 데이터입니다.'
           }
         ], null, 2);
       });
@@ -693,47 +1747,51 @@
           const arr = Array.isArray(parsed) ? parsed : [parsed];
           const valid = arr.filter((item) => item && item.title && item.body);
           if (!valid.length) {
-            showToast('title과 body가 포함된 JSON을 입력해 주세요.');
+            showToast('title과 body가 포함된 JSON 형식을 입력해 주세요.');
             return;
           }
           const today = new Date().toISOString().slice(0, 10);
+          const existing = getPosts();
           const created = valid.map((item, idx) => ({
             id: 'auto-' + Date.now() + '-' + idx,
-            tag: item.tag || '자동화 요약',
+            tag: item.tag || '원자재·무역',
             title: item.title,
             body: item.body,
-            date: item.date || today
+            date: item.date || today,
+            image: item.image || makeFallbackThumb(item.tag || '원자재·무역', existing.length + idx)
           }));
-          savePosts([...created, ...getPosts()]);
-          renderPosts();
+          savePosts([...created, ...existing]);
+          renderAllPostViews();
+          autoJsonInput.value = '';
           autoImportModal.classList.add('hidden');
           autoImportModal.classList.remove('flex');
-          autoJsonInput.value = '';
-          showToast(created.length + '건의 글이 등록되었습니다.');
+          showToast(created.length + '건의 소식이 일괄 등록되었습니다.');
         } catch (e) {
-          showToast('JSON 형식을 확인해 주세요.');
+          showToast('올바른 JSON 형식이 아닙니다.');
         }
       });
 
-      // 외부 스크립트에서 호출할 수 있는 전역 헬퍼 노출
-      window.EumGreenTechCMS = {
-        addPost: function (postObj) {
-          if (!postObj || !postObj.title || !postObj.body) return false;
-          const next = [{
-            id: 'api-' + Date.now(),
-            tag: postObj.tag || '자동화 요약',
-            title: postObj.title,
-            body: postObj.body,
-            date: postObj.date || new Date().toISOString().slice(0, 10)
-          }, ...getPosts()];
-          savePosts(next);
-          renderPosts();
-          return true;
-        }
-      };
-
-      loadIndicators();
-      renderPosts();
+      // ==================== 관리자 전용: API 및 공정 영상 설정 ====================
+      const apiVideoModal = document.getElementById('apiVideoModal');
+      document.getElementById('adminApiVideoBtn').addEventListener('click', () => {
+        document.getElementById('commodityApiInput').value = localStorage.getItem(KEYS.COMMODITY_API) || '';
+        document.getElementById('processVideoUrlInput').value = localStorage.getItem(KEYS.PROCESS_VIDEO) || '';
+        apiVideoModal.classList.remove('hidden');
+        apiVideoModal.classList.add('flex');
+      });
+      document.getElementById('closeApiVideoBtn').addEventListener('click', () => {
+        apiVideoModal.classList.add('hidden');
+        apiVideoModal.classList.remove('flex');
+      });
+      document.getElementById('saveApiVideoBtn').addEventListener('click', () => {
+        localStorage.setItem(KEYS.COMMODITY_API, document.getElementById('commodityApiInput').value.trim());
+        localStorage.setItem(KEYS.PROCESS_VIDEO, document.getElementById('processVideoUrlInput').value.trim());
+        apiVideoModal.classList.add('hidden');
+        apiVideoModal.classList.remove('flex');
+        loadCommodityData();
+        applyProcessVideoSetting();
+        showToast('API 및 공정 영상 설정이 저장되었습니다.');
+      });
     })();
   </script>
 </body>
