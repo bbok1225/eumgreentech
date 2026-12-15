@@ -497,7 +497,7 @@
 
   <input type="file" id="slotImageInput" accept="image/*" class="hidden">
   <input type="file" id="batchPostImagesInput" accept="image/*" multiple="" class="hidden">
-  <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-ink text-white text-xs sm:text-sm font-medium transition-opacity duration-200 shadow-xl">관리자 로그인 완료</div>
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-ink text-white text-xs sm:text-sm font-medium transition-opacity duration-200 shadow-xl">관리자 로그인 완료</div>
 
   <!-- 모달들 -->
   <div id="adminLoginModal" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/55 backdrop-blur-sm hidden">
@@ -606,7 +606,7 @@
       function setSetting(k, v) { localStorage.setItem(k, v); }
 
       var toastEl = document.getElementById('toast'), toastTimer = null;
-      function showToast(msg) { toastEl.textContent = msg; toastEl.classList.remove('opacity-0', 'pointer-events-none'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.add('opacity-0', 'pointer-events-none'); }, 2800); }
+      function showToast(msg) { toastEl.textContent = msg; toastEl.classList.remove('hidden', 'opacity-0', 'pointer-events-none'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.add('hidden', 'opacity-0', 'pointer-events-none'); }, 2800); }
       function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
       function makeFallbackThumb(tag, idx) {
         var pal = [['#E3F1EA', '#1F6F50', '#4E9A7A'], ['#EEF4EE', '#16553D', '#7AB89D'], ['#E6F0EC', '#245F49', '#67A68C']][idx % 3];
@@ -832,6 +832,7 @@
         ['#addHistoryBtn', '#addCareerBtn', '#adminControlBar'].forEach(function (s) { var el = doc.querySelector(s); if (el) el.classList.add('hidden'); });
         ['#adminLoginModal', '#changePinModal', '#postDetailModal', '#newPostModal', '#apiVideoModal'].forEach(function (s) { var m = doc.querySelector(s); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } });
         var ar = doc.querySelector('#newsArchiveView'), mn = doc.querySelector('#mainLandingView');
+        var tst = doc.querySelector('#toast'); if (tst) { tst.textContent = ''; tst.classList.add('hidden', 'opacity-0', 'pointer-events-none'); }
         if (ar) ar.classList.add('hidden'); if (mn) mn.classList.remove('hidden');
         doc.querySelectorAll('input').forEach(function (inp) { inp.removeAttribute('value'); });
 
