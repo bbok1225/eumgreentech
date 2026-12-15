@@ -625,6 +625,12 @@
       var KEYS = { POSTS: 'ecoone_v4_posts', SLOTS: 'ecoone_v2_slots', TEXTS: 'ecoone_v4_texts', HISTORY: 'ecoone_v4_history', CAREERS: 'ecoone_v4_careers', PIN: 'ecoone_v2_pin', COMMODITY_API: 'ecoone_v2_commodity_api', PROCESS_VIDEO: 'ecoone_v2_process_video' };
       function readEmbeddedState() { try { var el = document.getElementById('ecoone-site-state'); return (el && el.textContent.trim()) ? JSON.parse(el.textContent) : {}; } catch (e) { return {}; } }
       var embedded = readEmbeddedState();
+      var BUILD_VER = Number(embedded.version || 0);
+      var LOCAL_VER = Number(localStorage.getItem('ecoone_build_ver') || 0);
+      if (BUILD_VER > LOCAL_VER) {
+        Object.keys(KEYS).forEach(function (k) { localStorage.removeItem(KEYS[k]); });
+        localStorage.setItem('ecoone_build_ver', String(BUILD_VER));
+      }
       function getSetting(k, fb) { var v = localStorage.getItem(k); return v !== null ? v : (embedded[k] !== undefined ? embedded[k] : fb); }
       function setSetting(k, v) { localStorage.setItem(k, v); }
 
@@ -839,6 +845,8 @@
         payload[KEYS.PIN] = String(getSetting(KEYS.PIN, '0316'));
         payload[KEYS.COMMODITY_API] = String(getSetting(KEYS.COMMODITY_API, ''));
         payload[KEYS.PROCESS_VIDEO] = String(getSetting(KEYS.PROCESS_VIDEO, ''));
+        payload.version = Date.now();
+        localStorage.setItem('ecoone_build_ver', String(payload.version));
 
         var doc = document.documentElement.cloneNode(true);
         doc.querySelectorAll('script[src^="chrome-extension://"], script[data-dynamic-id]').forEach(function (s) { s.remove(); });
@@ -946,7 +954,7 @@
       document.getElementById('refreshTickerBtn').addEventListener('click', function () { loadTicker(); showToast('시세 새로고침 완료'); });
       loadTicker();
 
-      function getPosts() { try { var r = getSetting(KEYS.POSTS, ''); if (!r) { setSetting(KEYS.POSTS, JSON.stringify(initialSamplePosts)); return initialSamplePosts; } var p = JSON.parse(r); return Array.isArray(p) ? p : initialSamplePosts; } catch (e) { return initialSamplePosts; } }
+      function getPosts() { try { var r = getSetting(KEYS.POSTS, ''); if (!r) return initialSamplePosts; var p = JSON.parse(r); return Array.isArray(p) ? p : initialSamplePosts; } catch (e) { return initialSamplePosts; } }
       function savePosts(l) { setSetting(KEYS.POSTS, JSON.stringify(l)); }
       function buildCard(p, i) {
         return '<article data-post-id="' + escapeHtml(p.id) + '" class="insta-post-card editorial-card rounded-3xl overflow-hidden cursor-pointer flex flex-col"><div class="relative w-full aspect-square bg-softMint overflow-hidden border-b border-lineSoft"><img src="' + (p.image || makeFallbackThumb(p.tag || '소식', i)) + '" alt="' + escapeHtml(p.title) + '" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" /><span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface/95 text-[11px] font-bold text-teaGreen shadow-sm">' + escapeHtml(p.tag) + '</span></div><div class="p-5 flex-1 flex flex-col justify-between space-y-2.5"><div class="space-y-1.5"><div class="font-mono text-[11px] text-subInk">' + escapeHtml(p.date) + '</div><h3 class="text-base font-bold leading-snug line-clamp-2">' + escapeHtml(p.title) + '</h3><p class="text-xs text-subInk leading-relaxed line-clamp-2">' + escapeHtml(p.body) + '</p></div><div class="pt-2 text-[11px] font-semibold text-teaGreen">자세히 보기 →</div></div></article>';
