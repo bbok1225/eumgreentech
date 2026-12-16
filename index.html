@@ -20,13 +20,15 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config={theme:{extend:{colors:{paper:'#F7F9F7',surface:'#FFFFFF',softMint:'#EEF4EE',teaGreen:'#1F6F50',teaHover:'#16553D',teaLight:'#E3F1EA',ink:'#141A17',subInk:'#526059',lineSoft:'#E2E8E4',carbon:'#0B120F'},fontFamily:{sans:['Pretendard','-apple-system','sans-serif'],display:['Space Grotesk','Pretendard','sans-serif'],mono:['JetBrains Mono','monospace']}}}};
+    tailwind.config={theme:{extend:{colors:{paper:'#F7F9F7',surface:'#FFFFFF',softMint:'#EEF4EE',teaGreen:'#1F6F50',teaHover:'#16553D',teaLight:'#E3F1EA',ink:'#141A17',subInk:'#526059',lineSoft:'#E2E8E4',carbon:'#090F0C'},fontFamily:{sans:['Pretendard','-apple-system','sans-serif'],display:['Space Grotesk','Pretendard','sans-serif'],mono:['JetBrains Mono','monospace']}}}};
   </script>
   <style>
     html,body{background:#F7F9F7;color:#141A17;font-family:'Pretendard',sans-serif;overflow-x:clip;word-break:keep-all}
     .editorial-card{background:#FFF;border:1px solid #E2E8E4;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease}
     .editorial-card:hover{transform:translateY(-3px);border-color:#9CC7B3;box-shadow:0 16px 34px -14px rgba(20,26,23,.1)}
     .act-panel{transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
+    .grab-stage{cursor:grab;touch-action:pan-y}
+    .grab-stage:active{cursor:grabbing}
     body.edit-mode-active [data-editable="true"]{outline:1.5px dashed rgba(31,111,80,.7);outline-offset:3px;border-radius:6px;cursor:text}
     body.edit-mode-active [data-editable="true"]:hover{background:rgba(238,244,238,.25)}
     body.edit-mode-active [data-editable="true"]:focus{outline:2px solid #389E73;background:rgba(31,111,80,.15)}
@@ -37,7 +39,7 @@
 </head>
 <body class="bg-paper text-ink antialiased selection:bg-teaLight selection:text-teaGreen">
 
-  <script id="ecoone-site-state" type="application/json">{"version":1,"ecoone_v2_pin":"0316","ecoone_v2_process_video":"","ecoone_v2_slots":"{}"}</script>
+  <script id="ecoone-site-state" type="application/json">{"version":2,"ecoone_v2_pin":"0316","ecoone_v2_process_video":"","ecoone_v2_slots":"{}"}</script>
 
   <!-- 1. 상단 고정 헤더 -->
   <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-lineSoft">
@@ -88,7 +90,7 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <button type="button" id="backFromArchiveHeaderBtn" class="hidden px-3.5 py-2 rounded-full bg-softMint text-teaGreen text-xs sm:text-sm font-bold hover:bg-teaLight whitespace-nowrap">← 홈으로</button>
-        <a href="#contact" id="headerContactBtn" class="inline-flex items-center px-3.5 sm:px-4 py-2 rounded-full bg-teaGreen text-white text-xs sm:text-sm font-semibold hover:bg-teaHover whitespace-nowrap">
+        <a href="#contact" class="inline-flex items-center px-3.5 sm:px-4 py-2 rounded-full bg-teaGreen text-white text-xs sm:text-sm font-semibold hover:bg-teaHover whitespace-nowrap">
           <span data-editable="true" data-edit-key="header_cta">제휴·수출입 문의</span>
         </a>
         <button id="mobileMenuBtn" type="button" aria-label="메뉴 열기" class="md:hidden p-2 rounded-xl border border-lineSoft text-subInk">
@@ -109,34 +111,39 @@
   <!-- ==================== 메인 랜딩 뷰 ==================== -->
   <main id="mainLandingView">
 
-    <!-- 2. 미니멀 히어로 & 3대 핵심 신뢰 지표 -->
-    <section id="top" class="py-16 sm:py-28 border-b border-lineSoft bg-gradient-to-b from-surface via-surface to-paper">
-      <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center space-y-8">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teaLight text-teaGreen text-xs font-bold tracking-wider">
-          <span class="w-2 h-2 rounded-full bg-teaGreen animate-pulse"></span>
-          <span data-editable="true" data-edit-key="hero_badge">ECO ONE · ONE EARTH · ONE FUTURE</span>
+    <!-- 2. 애플 스타일 3D 인터랙티브 로고 오프닝 & 핵심 신뢰 지표 -->
+    <section id="top" class="py-14 sm:py-24 border-b border-lineSoft bg-gradient-to-b from-surface via-surface to-paper">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teaLight text-teaGreen text-xs font-bold tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-teaGreen animate-pulse"></span>
+              <span data-editable="true" data-edit-key="hero_badge">ECO ONE · ONE EARTH · ONE FUTURE</span>
+            </div>
+            <h1 data-editable="true" data-edit-key="hero_title" class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.16] text-ink">
+              플라스틱의 기준을 다시 쓰다.<br />
+              <span class="text-teaGreen">주식회사 에코원</span>
+            </h1>
+            <p data-editable="true" data-edit-key="hero_desc" class="text-base sm:text-lg text-subInk leading-relaxed max-w-xl mx-auto lg:mx-0">
+              30년 현장의 노하우로 빚어낸 고순도 재생 원료와 특허 출원 PA-탄소 복합 엔지니어링 플라스틱. 손으로 직접 돌려보며 에코원의 기술을 확인하세요.
+            </p>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+              <a href="#process-stage" class="px-6 py-3.5 rounded-full bg-ink text-white text-sm font-bold hover:bg-teaGreen transition-colors">4단계 첨단 공정 보기 ↓</a>
+              <button type="button" id="heroNewsBtn" class="px-6 py-3.5 rounded-full bg-surface border border-lineSoft text-ink text-sm font-semibold hover:border-teaGreen transition-colors">원료·제품 갤러리</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative">
+            <div id="hero3dBox" class="grab-stage relative w-full h-[320px] sm:h-[400px] rounded-3xl bg-gradient-to-br from-[#0F1B16] via-[#13251D] to-[#080E0B] border border-teaGreen/30 shadow-2xl overflow-hidden flex items-center justify-center">
+              <canvas id="hero3dCanvas" class="w-full h-full block"></canvas>
+              <div class="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-[11px] font-mono text-emerald-300 whitespace-nowrap">
+                ✋ 마우스·손가락으로 좌우 드래그해 3D 회전해 보세요
+              </div>
+            </div>
+          </div>
         </div>
 
-        <h1 data-editable="true" data-edit-key="hero_title" class="text-3xl sm:text-6xl font-extrabold tracking-tight leading-[1.15] text-ink">
-          플라스틱의 한계를 넘어.<br />
-          <span class="text-teaGreen">탄소·나일론(PA)</span> 신소재로.
-        </h1>
-
-        <p data-editable="true" data-edit-key="hero_desc" class="text-base sm:text-xl text-subInk leading-relaxed max-w-2xl mx-auto">
-          30년 현장의 노하우로 빚어낸 고순도 재생 원료와 특허 출원 PA-탄소 복합소재.<br class="hidden sm:inline" />
-          주식회사 에코원이 글로벌 자원순환의 새로운 기준을 만듭니다.
-        </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <a href="#process-stage" class="px-6 py-3.5 rounded-full bg-ink text-white text-sm sm:text-base font-bold hover:bg-teaGreen transition-colors">
-            아래로 스크롤하여 공정 보기 ↓
-          </a>
-          <button type="button" id="heroNewsBtn" class="px-6 py-3.5 rounded-full bg-surface border border-lineSoft text-ink text-sm sm:text-base font-semibold hover:border-teaGreen transition-colors">
-            원료·제품 갤러리 보기
-          </button>
-        </div>
-
-        <div class="pt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-left">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
           <div class="editorial-card rounded-3xl p-6 space-y-1.5">
             <span data-editable="true" data-edit-key="stat1_k" class="font-mono text-xs font-bold text-teaGreen">EXPERIENCE</span>
             <div data-editable="true" data-edit-key="stat1_v" class="text-2xl sm:text-3xl font-extrabold text-ink">30+년 기술력</div>
@@ -156,14 +163,14 @@
       </div>
     </section>
 
-    <!-- 3. 애플 스타일 Sticky 스크롤텔링 무대 (4단계 공정 + PA-탄소 신소재 쇼케이스) -->
+    <!-- 3. 애플 스타일 Sticky 고정 무대 (실물감 있는 메탈릭 설비 & 3D 펠릿 4단계 공정) -->
     <section id="process-stage" class="relative bg-carbon text-white" style="min-height: 360vh;">
       <div class="sticky top-14 sm:top-16 h-[calc(100vh-3.5rem)] sm:h-[calc(100vh-4rem)] flex flex-col justify-between overflow-hidden">
 
-        <div class="relative z-20 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-5 sm:pt-7 flex flex-wrap items-center justify-between gap-3">
+        <div class="relative z-20 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-4 sm:pt-6 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="font-mono text-[11px] sm:text-xs font-bold tracking-widest text-emerald-300">ECO ONE · 4-STEP ENGINEERING LINE</span>
+            <span class="font-mono text-[11px] sm:text-xs font-bold tracking-widest text-emerald-300">ECO ONE · REALISTIC 4-STAGE PROCESS</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" data-act="0" class="act-jump-btn px-2.5 sm:px-3 py-1 rounded-full bg-emerald-500 text-ink text-[11px] sm:text-xs font-bold transition-all">01 선별·파쇄</button>
@@ -173,41 +180,40 @@
           </div>
         </div>
 
-        <div class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 py-4">
-          <div class="lg:col-span-5 relative min-h-[210px] sm:min-h-[260px] flex items-center">
-            <div data-act-panel="0" class="act-panel absolute inset-0 flex flex-col justify-center space-y-4 opacity-100 translate-y-0">
-              <span data-editable="true" data-edit-key="act0_tag" class="self-start px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-bold">STEP 01 · PRECISION SORTING</span>
-              <h2 data-editable="true" data-edit-key="act0_t" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.18] tracking-tight">불순물은 덜어내고,<br />순도만 남기다.</h2>
-              <p data-editable="true" data-edit-key="act0_d" class="text-sm sm:text-base text-white/75 leading-relaxed">PA·LDPE·HDPE·PP 수지를 물성별로 정밀 선별한 뒤 균일한 플레이크 규격으로 파쇄해 고순도 원료의 시작을 엽니다.</p>
+        <div class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 py-3">
+          <div class="lg:col-span-5 relative min-h-[190px] sm:min-h-[250px] flex items-center">
+            <div data-act-panel="0" class="act-panel absolute inset-0 flex flex-col justify-center space-y-3.5 opacity-100 translate-y-0">
+              <span data-editable="true" data-edit-key="act0_tag" class="self-start px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-bold">STEP 01 · SHREDDING LINE</span>
+              <h2 data-editable="true" data-edit-key="act0_t" class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.18] tracking-tight">불순물은 걸러내고,<br />순수 원료만 파쇄하다.</h2>
+              <p data-editable="true" data-edit-key="act0_d" class="text-sm sm:text-base text-white/75 leading-relaxed">수지 물성별 광학·비중 선별 후 대형 이축 로터리 파쇄기로 균일한 플레이크 규격으로 정밀 분쇄합니다.</p>
             </div>
-            <div data-act-panel="1" class="act-panel absolute inset-0 flex flex-col justify-center space-y-4 opacity-0 translate-y-6 pointer-events-none">
-              <span data-editable="true" data-edit-key="act1_tag" class="self-start px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-bold">STEP 02 · WASHING &amp; DRYING</span>
-              <h2 data-editable="true" data-edit-key="act1_t" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.18] tracking-tight">물과 열의 정밀 제어,<br />99.8%의 깨끗함.</h2>
-              <p data-editable="true" data-edit-key="act1_d" class="text-sm sm:text-base text-white/75 leading-relaxed">다단 마찰 세척과 비중 분리, 저수분 건조 라인을 거쳐 나일론(PA) 및 엔지니어링 수지 가공에 최적인 상태를 완성합니다.</p>
+            <div data-act-panel="1" class="act-panel absolute inset-0 flex flex-col justify-center space-y-3.5 opacity-0 translate-y-6 pointer-events-none">
+              <span data-editable="true" data-edit-key="act1_tag" class="self-start px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-bold">STEP 02 · SINK-FLOAT &amp; DRYING</span>
+              <h2 data-editable="true" data-edit-key="act1_t" class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.18] tracking-tight">다단 세척과 열풍 건조,<br />99.8%의 고순도.</h2>
+              <p data-editable="true" data-edit-key="act1_d" class="text-sm sm:text-base text-white/75 leading-relaxed">고압 마찰 세척조와 비중 분리 수조, 원심 탈수·저수분 건조 타워를 거쳐 수분율과 이물질을 완벽히 제어합니다.</p>
             </div>
-            <div data-act-panel="2" class="act-panel absolute inset-0 flex flex-col justify-center space-y-4 opacity-0 translate-y-6 pointer-events-none">
-              <span data-editable="true" data-edit-key="act2_tag" class="self-start px-3 py-1 rounded-full bg-emerald-400 text-ink font-mono text-xs font-extrabold">STEP 03 · PA-CARBON PATENT</span>
-              <h2 data-editable="true" data-edit-key="act2_t" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.18] tracking-tight">탄소를 품은 나일론,<br />강철에 가까워지다.</h2>
-              <p data-editable="true" data-edit-key="act2_d" class="text-sm sm:text-base text-white/75 leading-relaxed">이축 압출기에서 탄소(C6) 소재를 균질 분산 배합해 경량성과 고강성·내열성을 동시에 구현했습니다. (특허 출원 완료 · 정부 R&amp;D 성공)</p>
+            <div data-act-panel="2" class="act-panel absolute inset-0 flex flex-col justify-center space-y-3.5 opacity-0 translate-y-6 pointer-events-none">
+              <span data-editable="true" data-edit-key="act2_tag" class="self-start px-3 py-1 rounded-full bg-emerald-400 text-ink font-mono text-xs font-extrabold">STEP 03 · PA-CARBON EXTRUDER</span>
+              <h2 data-editable="true" data-edit-key="act2_t" class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.18] tracking-tight">고온 이축 압출로<br />탄소와 나일론을 결합하다.</h2>
+              <p data-editable="true" data-edit-key="act2_d" class="text-sm sm:text-base text-white/75 leading-relaxed">정량 사이드 피더로 투입된 탄소 소재와 나일론(PA) 수지가 280°C 가열 실린더·이축 스크류를 통과하며 고강도 복합 스트랜드로 압출됩니다. (특허 출원)</p>
             </div>
-            <div data-act-panel="3" class="act-panel absolute inset-0 flex flex-col justify-center space-y-4 opacity-0 translate-y-6 pointer-events-none">
-              <span data-editable="true" data-edit-key="act3_tag" class="self-start px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-bold">STEP 04 · PELLETIZING &amp; GLOBAL</span>
-              <h2 data-editable="true" data-edit-key="act3_t" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.18] tracking-tight">균일한 펠릿 하나가<br />세계로 나아갑니다.</h2>
-              <p data-editable="true" data-edit-key="act3_d" class="text-sm sm:text-base text-white/75 leading-relaxed">용융지수(MI)와 인장강도를 전수 검증한 고기능 펠릿을 국내 산업 현장과 해외 여러 나라 바이어 현지화 거점으로 공급합니다.</p>
+            <div data-act-panel="3" class="act-panel absolute inset-0 flex flex-col justify-center space-y-3.5 opacity-0 translate-y-6 pointer-events-none">
+              <span data-editable="true" data-edit-key="act3_tag" class="self-start px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-bold">STEP 04 · PELLETIZER &amp; GLOBAL</span>
+              <h2 data-editable="true" data-edit-key="act3_t" class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.18] tracking-tight">완벽히 커팅된 펠릿,<br />세계 산업 현장으로.</h2>
+              <p data-editable="true" data-edit-key="act3_d" class="text-sm sm:text-base text-white/75 leading-relaxed">수냉식 커팅기로 성형된 균일 규격의 펠릿은 용융지수(MI)·인장강도 검증을 거쳐 국내외 바이어에게 공급됩니다.</p>
             </div>
           </div>
 
-          <div class="lg:col-span-7 relative h-[38vh] sm:h-[52vh] lg:h-[62vh] rounded-3xl border border-white/10 bg-gradient-to-br from-[#121F1A] to-[#080E0B] overflow-hidden shadow-2xl">
+          <div id="processStageBox" class="grab-stage lg:col-span-7 relative h-[40vh] sm:h-[54vh] lg:h-[64vh] rounded-3xl border border-white/15 bg-gradient-to-br from-[#121D18] via-[#0C1410] to-[#060B08] overflow-hidden shadow-2xl">
             <canvas id="appleProcessCanvas" class="w-full h-full block"></canvas>
             <div id="externalProcessVideoWrap" class="hidden w-full h-full"></div>
+            <div class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/50 border border-white/10 text-[10px] font-mono text-white/60">드래그하여 설비 각도 조절</div>
           </div>
         </div>
 
-        <div class="relative z-20 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-5 flex items-center justify-between gap-4">
-          <div class="flex-1 h-1 bg-white/10 rounded-full overflow-hidden">
-            <div id="stageProgressBar" class="h-full bg-emerald-400 rounded-full transition-all duration-100" style="width: 15%"></div>
-          </div>
-          <span class="font-mono text-[11px] text-white/55 shrink-0">SCROLL TO EXPLORE</span>
+        <div class="relative z-20 max-w-6xl w-full mx-auto px-5 sm:px-8 pb-4 flex items-center justify-between gap-4">
+          <div class="flex-1 h-1 bg-white/10 rounded-full overflow-hidden"><div id="stageProgressBar" class="h-full bg-emerald-400 rounded-full transition-all duration-100" style="width: 15%"></div></div>
+          <span class="font-mono text-[11px] text-white/55 shrink-0">SCROLL · DRAG TO EXPLORE</span>
         </div>
       </div>
     </section>
@@ -341,11 +347,7 @@
         <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-teaGreen p-1 shrink-0 bg-surface flex items-center justify-center">
           <svg width="82" height="82" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g class="eo-orbit"><path d="M 108.51 47.90 A 50 50 0 0 1 25.27 95.97" stroke="#1F6F50" stroke-width="6.5" stroke-linecap="round"/><path d="M 11.49 72.10 A 50 50 0 0 1 94.73 24.03" stroke="#389E73" stroke-width="6.5" stroke-linecap="round"/><circle cx="103.30" cy="35.00" r="4.5" fill="#141A17"/><circle cx="16.70" cy="85.00" r="4.0" fill="#1F6F50"/></g>
-            <path d="M 60 95 L 60 76" stroke="#1F6F50" stroke-width="6" stroke-linecap="round"/>
-            <path d="M 60 83 C 38 82 26 68 27 49 C 44 49 53 62 51 77" stroke="#1F6F50" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M 60 83 C 82 82 94 68 93 49 C 76 49 67 62 69 77" stroke="#1F6F50" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M 60 47 C 50 39 50 28 60 21 C 70 28 70 39 60 47 Z" stroke="#1F6F50" stroke-width="5.5" stroke-linejoin="round"/>
-            <polygon points="60.00,68.60 53.42,64.80 53.42,57.20 60.00,53.40 66.58,57.20 66.58,64.80" fill="#141A17"/>
+            <path d="M 60 95 L 60 76" stroke="#1F6F50" stroke-width="6" stroke-linecap="round"/><path d="M 60 83 C 38 82 26 68 27 49 C 44 49 53 62 51 77" stroke="#1F6F50" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 60 83 C 82 82 94 68 93 49 C 76 49 67 62 69 77" stroke="#1F6F50" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 60 47 C 50 39 50 28 60 21 C 70 28 70 39 60 47 Z" stroke="#1F6F50" stroke-width="5.5" stroke-linejoin="round"/><polygon points="60.00,68.60 53.42,64.80 53.42,57.20 60.00,53.40 66.58,57.20 66.58,64.80" fill="#141A17"/>
           </svg>
         </div>
         <div class="flex-1 text-center sm:text-left space-y-3">
@@ -374,7 +376,7 @@
           <button type="button" data-filter="현장 소식" class="archive-filter-btn px-3.5 py-1.5 rounded-full bg-surface border border-lineSoft text-subInk text-xs font-semibold">현장 소식</button>
           <button type="button" data-filter="해외사업·무역" class="archive-filter-btn px-3.5 py-1.5 rounded-full bg-surface border border-lineSoft text-subInk text-xs font-semibold">해외사업·무역</button>
         </div>
-        <input type="text" id="archiveSearchInput" placeholder="제목 또는 내용 검색..." class="w-full md:w-64 px-4 py-2 rounded-xl bg-surface border border-lineSoft text-sm focus:outline-none focus:border-teaGreen" />
+        <input type="search" id="archiveSearchInput" name="eco_news_search_box" autocomplete="off" data-lpignore="true" placeholder="제목 또는 내용 검색..." class="w-full md:w-64 px-4 py-2 rounded-xl bg-surface border border-lineSoft text-sm focus:outline-none focus:border-teaGreen" />
       </div>
 
       <div id="archivePostsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-5"></div>
@@ -432,7 +434,7 @@
   <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
     <div class="w-full max-w-sm rounded-3xl bg-surface border border-lineSoft p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between"><h3 class="text-lg font-bold">관리자 로그인</h3><button type="button" id="closeAdminLoginBtn" class="p-1.5 rounded-lg text-subInk">✕</button></div>
-      <input type="password" id="adminPinInput" placeholder="비밀번호 입력" class="w-full px-4 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm" />
+      <input type="password" id="adminPinInput" autocomplete="new-password" placeholder="비밀번호 입력" class="w-full px-4 py-2.5 rounded-xl border border-lineSoft bg-paper text-sm" />
       <div id="adminLoginError" class="hidden text-xs text-red-600 font-medium">비밀번호가 일치하지 않습니다.</div>
       <button type="button" id="submitAdminLoginBtn" class="w-full py-3 rounded-xl bg-teaGreen text-white text-sm font-bold">로그인</button>
     </div>
@@ -519,7 +521,7 @@
 
   <script>
     (function () {
-      var KEYS = { POSTS: 'ecoone_v5_posts', SLOTS: 'ecoone_v2_slots', TEXTS: 'ecoone_v5_texts', PIN: 'ecoone_v2_pin', PROCESS_VIDEO: 'ecoone_v2_process_video' };
+      var KEYS = { POSTS: 'ecoone_v6_posts', SLOTS: 'ecoone_v2_slots', TEXTS: 'ecoone_v6_texts', PIN: 'ecoone_v2_pin', PROCESS_VIDEO: 'ecoone_v2_process_video' };
       function readEmbedded() { try { var el = document.getElementById('ecoone-site-state'); return (el && el.textContent.trim()) ? JSON.parse(el.textContent) : {}; } catch (e) { return {}; } }
       var embedded = readEmbedded();
       var BUILD_VER = Number(embedded.version || 0), LOCAL_VER = Number(localStorage.getItem('ecoone_build_ver') || 0);
@@ -582,163 +584,259 @@
       }
       restoreSavedTexts(); restoreImageSlots();
 
-      // ==================== 애플 스타일 Sticky 4단계 공정 + PA-탄소 캔버스 엔진 ====================
-      var stageTrack = document.getElementById('process-stage');
-      var canvas = document.getElementById('appleProcessCanvas'), ctx = canvas.getContext('2d');
-      var extWrap = document.getElementById('externalProcessVideoWrap'), progBar = document.getElementById('stageProgressBar');
-      var curProg = 0, targetProg = 0, curAct = 0, idleT = 0;
+      // ==================== 1. 히어로 3D 메탈릭 로고 무대 (드래그 360도 회전) ====================
+      var heroBox = document.getElementById('hero3dBox'), heroCanvas = document.getElementById('hero3dCanvas'), hCtx = heroCanvas.getContext('2d');
+      var hRotY = 0.2, hRotX = 0.12, hVelY = 0.012, hDrag = false, hLastX = 0, hLastY = 0;
 
-      function resizeAppleCanvas() {
-        if (!canvas.parentElement) return;
-        var r = canvas.parentElement.getBoundingClientRect();
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(320, r.width) * dpr;
-        canvas.height = Math.max(240, r.height) * dpr;
+      function sizeCanvas(c, ctx) {
+        if (!c || !c.parentElement) return;
+        var r = c.parentElement.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+        c.width = Math.max(280, r.width) * dpr; c.height = Math.max(240, r.height) * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
+
+      heroBox.addEventListener('pointerdown', function (e) { hDrag = true; hLastX = e.clientX; hLastY = e.clientY; });
+      window.addEventListener('pointermove', function (e) {
+        if (!hDrag) return;
+        var dx = e.clientX - hLastX, dy = e.clientY - hLastY;
+        hVelY = dx * 0.012; hRotY += hVelY;
+        hRotX = Math.max(-0.55, Math.min(0.55, hRotX + dy * 0.008));
+        hLastX = e.clientX; hLastY = e.clientY;
+      });
+      window.addEventListener('pointerup', function () { hDrag = false; });
+
+      function draw3dLogoLayer(ctx, cx, cy, scale, rotY, rotX) {
+        var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        var scaleX = Math.abs(cosY) < 0.08 ? (cosY >= 0 ? 0.08 : -0.08) : cosY;
+        var depthOffset = -sinY * 18, layers = 10;
+
+        ctx.save();
+        var sg = ctx.createRadialGradient(cx, cy + 125, 10, cx, cy + 125, 110);
+        sg.addColorStop(0, 'rgba(56,158,115,0.35)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sg; ctx.fillRect(cx - 120, cy + 80, 240, 90);
+        ctx.restore();
+
+        for (var l = layers; l >= 0; l--) {
+          var t = l / layers, ox = depthOffset * t, oy = rotX * 14 * t, isFront = (l === 0);
+          var gCol = isFront ? '#4ADE80' : ('rgb(' + Math.round(14 + (1 - t) * 18) + ',' + Math.round(52 + (1 - t) * 65) + ',' + Math.round(38 + (1 - t) * 45) + ')');
+          var cCol = isFront ? '#E2E8F0' : '#0B120F';
+
+          ctx.save();
+          ctx.translate(cx + ox, cy + oy);
+          ctx.scale(scale * scaleX, scale * (1 - Math.abs(rotX) * 0.15));
+          ctx.translate(-60, -60);
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+          ctx.lineWidth = 7; ctx.strokeStyle = gCol;
+          ctx.beginPath(); ctx.arc(60, 60, 50, -14 * Math.PI / 180, 134 * Math.PI / 180, false); ctx.stroke();
+          ctx.strokeStyle = isFront ? '#86EFAC' : gCol;
+          ctx.beginPath(); ctx.arc(60, 60, 50, 166 * Math.PI / 180, 314 * Math.PI / 180, false); ctx.stroke();
+
+          ctx.fillStyle = cCol; ctx.beginPath(); ctx.arc(103.3, 35, 4.6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = gCol; ctx.beginPath(); ctx.arc(16.7, 85, 4.2, 0, Math.PI * 2); ctx.fill();
+
+          ctx.lineWidth = 6; ctx.strokeStyle = gCol; ctx.beginPath(); ctx.moveTo(60, 95); ctx.lineTo(60, 76); ctx.stroke();
+          ctx.lineWidth = 5.5;
+          ctx.beginPath(); ctx.moveTo(60, 83); ctx.bezierCurveTo(38, 82, 26, 68, 27, 49); ctx.bezierCurveTo(44, 49, 53, 62, 51, 77); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(60, 83); ctx.bezierCurveTo(82, 82, 94, 68, 93, 49); ctx.bezierCurveTo(76, 49, 67, 62, 69, 77); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(60, 47); ctx.bezierCurveTo(50, 39, 50, 28, 60, 21); ctx.bezierCurveTo(70, 28, 70, 39, 60, 47); ctx.closePath(); ctx.stroke();
+
+          ctx.fillStyle = isFront ? '#FFFFFF' : '#080D0B';
+          ctx.beginPath();
+          for (var i = 0; i < 6; i++) {
+            var a = (90 + i * 60) * Math.PI / 180;
+            if (i === 0) ctx.moveTo(60 + 7.8 * Math.cos(a), 61 + 7.8 * Math.sin(a));
+            else ctx.lineTo(60 + 7.8 * Math.cos(a), 61 + 7.8 * Math.sin(a));
+          }
+          ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function renderHero3D() {
+        if (!hDrag) { hVelY = hVelY * 0.94 + 0.008 * 0.06; hRotY += hVelY; }
+        var w = heroCanvas.clientWidth || 400, h = heroCanvas.clientHeight || 340;
+        hCtx.clearRect(0, 0, w, h);
+        var bgG = hCtx.createRadialGradient(w * 0.5, h * 0.48, 20, w * 0.5, h * 0.48, Math.max(w, h) * 0.65);
+        bgG.addColorStop(0, 'rgba(31,111,80,0.32)'); bgG.addColorStop(1, 'rgba(8,14,11,0)');
+        hCtx.fillStyle = bgG; hCtx.fillRect(0, 0, w, h);
+        draw3dLogoLayer(hCtx, w * 0.5, h * 0.47, Math.min(w, h) / 170, hRotY, hRotX);
+        requestAnimationFrame(renderHero3D);
+      }
+
+      // ==================== 2. 실물감 있는 4단계 산업 설비 & 3D 펠릿 무대 ====================
+      var stageTrack = document.getElementById('process-stage'), stageBox = document.getElementById('processStageBox');
+      var canvas = document.getElementById('appleProcessCanvas'), ctx = canvas.getContext('2d');
+      var extWrap = document.getElementById('externalProcessVideoWrap'), progBar = document.getElementById('stageProgressBar');
+      var curProg = 0, targetProg = 0, curAct = 0, idleT = 0, sDrag = false, sLastX = 0, sTiltX = 0;
+
+      stageBox.addEventListener('pointerdown', function (e) { sDrag = true; sLastX = e.clientX; });
+      window.addEventListener('pointermove', function (e) {
+        if (!sDrag) return;
+        sTiltX = Math.max(-35, Math.min(35, sTiltX + (e.clientX - sLastX) * 0.35));
+        sLastX = e.clientX;
+      });
+      window.addEventListener('pointerup', function () { sDrag = false; });
 
       function updateActUI(act) {
         if (act === curAct) return;
         curAct = act;
         document.querySelectorAll('[data-act-panel]').forEach(function (p) {
           var idx = Number(p.getAttribute('data-act-panel'));
-          if (idx === act) {
-            p.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
-            p.classList.add('opacity-100', 'translate-y-0');
-          } else {
-            p.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
-            p.classList.remove('opacity-100', 'translate-y-0');
-          }
+          if (idx === act) { p.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none'); p.classList.add('opacity-100', 'translate-y-0'); }
+          else { p.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none'); p.classList.remove('opacity-100', 'translate-y-0'); }
         });
         document.querySelectorAll('.act-jump-btn').forEach(function (b) {
           var idx = Number(b.getAttribute('data-act'));
-          b.className = idx === act
-            ? 'act-jump-btn px-2.5 sm:px-3 py-1 rounded-full bg-emerald-500 text-ink text-[11px] sm:text-xs font-bold transition-all'
-            : 'act-jump-btn px-2.5 sm:px-3 py-1 rounded-full bg-white/10 text-white/75 text-[11px] sm:text-xs font-semibold hover:bg-white/20 transition-all';
+          b.className = idx === act ? 'act-jump-btn px-2.5 sm:px-3 py-1 rounded-full bg-emerald-500 text-ink text-[11px] sm:text-xs font-bold transition-all' : 'act-jump-btn px-2.5 sm:px-3 py-1 rounded-full bg-white/10 text-white/75 text-[11px] sm:text-xs font-semibold hover:bg-white/20 transition-all';
         });
       }
 
       document.querySelectorAll('.act-jump-btn').forEach(function (b) {
         b.addEventListener('click', function () {
           var act = Number(b.getAttribute('data-act'));
-          var trackTop = stageTrack.offsetTop;
-          var scrollable = stageTrack.offsetHeight - window.innerHeight;
+          var trackTop = stageTrack.offsetTop, scrollable = stageTrack.offsetHeight - window.innerHeight;
           window.scrollTo({ top: trackTop + scrollable * ((act + 0.12) / 4), behavior: 'smooth' });
         });
       });
 
-      function drawHexagon(cx, cy, r, fill, stroke, rot) {
-        ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot || 0);
-        ctx.beginPath();
-        for (var i = 0; i < 6; i++) {
-          var a = (i * 60 + 30) * Math.PI / 180;
-          if (i === 0) ctx.moveTo(r * Math.cos(a), r * Math.sin(a));
-          else ctx.lineTo(r * Math.cos(a), r * Math.sin(a));
-        }
-        ctx.closePath();
-        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+      function drawMetalRect(x, y, w, h, r, cTop, cMid, cBot) {
+        var g = ctx.createLinearGradient(x, y, x, y + h);
+        g.addColorStop(0, cTop); g.addColorStop(0.45, cMid); g.addColorStop(1, cBot);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill();
+      }
+
+      function draw3dPellet(x, y, ang, rx, ry, cLight, cDark) {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.beginPath(); ctx.ellipse(2, 5, rx, ry * 0.85, 0, 0, Math.PI * 2); ctx.fill();
+        var pg = ctx.createLinearGradient(0, -ry, 0, ry);
+        pg.addColorStop(0, cLight); pg.addColorStop(0.55, cDark); pg.addColorStop(1, '#050806');
+        ctx.fillStyle = pg; ctx.beginPath(); ctx.roundRect(-rx, -ry, rx * 2, ry * 2, ry * 0.8); ctx.fill();
+        ctx.fillStyle = cLight; ctx.beginPath(); ctx.ellipse(rx * 0.72, 0, ry * 0.45, ry * 0.88, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(-rx * 0.15, -ry * 0.42, rx * 0.55, ry * 0.18, 0, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
-      function renderAppleStage() {
-        idleT += 0.018;
+      function renderProcessStage() {
+        idleT += 0.02;
+        if (!sDrag) sTiltX *= 0.94;
         if (stageTrack && extWrap.classList.contains('hidden')) {
           var rect = stageTrack.getBoundingClientRect();
           var maxScroll = Math.max(1, stageTrack.offsetHeight - window.innerHeight);
           targetProg = Math.max(0, Math.min(1, -rect.top / maxScroll));
           curProg += (targetProg - curProg) * 0.12;
           progBar.style.width = Math.max(8, Math.min(100, curProg * 100)) + '%';
+          updateActUI(curProg < 0.25 ? 0 : (curProg < 0.50 ? 1 : (curProg < 0.75 ? 2 : 3)));
 
-          var nextAct = curProg < 0.25 ? 0 : (curProg < 0.50 ? 1 : (curProg < 0.75 ? 2 : 3));
-          updateActUI(nextAct);
-
-          var w = canvas.clientWidth || 600, h = canvas.clientHeight || 400, cx = w * 0.5, cy = h * 0.5;
+          var w = canvas.clientWidth || 600, h = canvas.clientHeight || 400, cx = w * 0.5 + sTiltX, cy = h * 0.5;
           ctx.clearRect(0, 0, w, h);
 
-          var grd = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(w, h) * 0.65);
-          grd.addColorStop(0, curAct === 2 ? 'rgba(56,158,115,0.28)' : 'rgba(31,111,80,0.22)');
-          grd.addColorStop(1, 'rgba(8,14,11,0)');
-          ctx.fillStyle = grd; ctx.fillRect(0, 0, w, h);
-
-          ctx.strokeStyle = 'rgba(255,255,255,0.035)'; ctx.lineWidth = 1;
-          for (var gx = 0; gx < w; gx += 42) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
-          for (var gy = 0; gy < h; gy += 42) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
-
-          var minDim = Math.min(w, h);
+          var flG = ctx.createLinearGradient(0, h * 0.65, 0, h);
+          flG.addColorStop(0, 'rgba(31,111,80,0.08)'); flG.addColorStop(1, 'rgba(0,0,0,0.45)');
+          ctx.fillStyle = flG; ctx.fillRect(0, h * 0.65, w, h * 0.35);
 
           if (curAct === 0) {
-            var localP = curProg / 0.25, rRing = minDim * 0.28;
-            ctx.save(); ctx.translate(cx, cy); ctx.rotate(idleT * 0.8 + localP * 3);
-            ctx.strokeStyle = '#389E73'; ctx.lineWidth = 3;
-            for (var k = 0; k < 8; k++) {
-              var ang = k * Math.PI / 4;
-              ctx.beginPath(); ctx.arc(0, 0, rRing, ang, ang + 0.45); ctx.stroke();
-              ctx.beginPath(); ctx.moveTo((rRing - 16) * Math.cos(ang), (rRing - 16) * Math.sin(ang));
-              ctx.lineTo((rRing + 10) * Math.cos(ang + 0.15), (rRing + 10) * Math.sin(ang + 0.15)); ctx.stroke();
+            var bw = Math.min(340, w * 0.72), bx = cx - bw / 2, by = cy - 30;
+            var hg = ctx.createLinearGradient(cx - 120, by - 110, cx + 120, by - 110);
+            hg.addColorStop(0, '#1E2924'); hg.addColorStop(0.5, '#475E53'); hg.addColorStop(1, '#1A241F');
+            ctx.fillStyle = hg;
+            ctx.beginPath(); ctx.moveTo(cx - 125, by - 105); ctx.lineTo(cx + 125, by - 105); ctx.lineTo(cx + 75, by - 25); ctx.lineTo(cx - 75, by - 25); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = '#6EE7B7'; ctx.lineWidth = 1.5; ctx.stroke();
+
+            drawMetalRect(cx - 95, by - 25, 190, 90, 12, '#33413B', '#1A2420', '#0F1512');
+            [-40, 40].forEach(function (dx, idx) {
+              ctx.save(); ctx.translate(cx + dx, by + 20); ctx.rotate(idx === 0 ? idleT * 1.4 : -idleT * 1.4);
+              var rg = ctx.createRadialGradient(0, 0, 5, 0, 0, 34);
+              rg.addColorStop(0, '#94A3B8'); rg.addColorStop(1, '#334155');
+              ctx.fillStyle = rg;
+              for (var t = 0; t < 6; t++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.roundRect(-8, -34, 16, 68, 4); ctx.fill(); }
+              ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            });
+            drawMetalRect(bx, by + 88, bw, 22, 11, '#475569', '#1E293B', '#0F172A');
+            for (var fl = 0; fl < 16; fl++) {
+              var fx = bx + 20 + ((idleT * 70 + fl * 26) % (bw - 40)), fy = by + 83 + Math.sin(fl * 2) * 3;
+              ctx.save(); ctx.translate(fx, fy); ctx.rotate(fl * 0.7);
+              ctx.fillStyle = fl % 3 === 0 ? '#6EE7B7' : (fl % 3 === 1 ? '#38BDF8' : '#94A3B8');
+              ctx.fillRect(-6, -3, 12, 6); ctx.restore();
             }
-            ctx.restore();
-            for (var i = 0; i < 16; i++) {
-              var py = ((idleT * 55 + i * 34) % (h * 0.85)) + h * 0.08, px = cx + Math.sin(i * 1.7 + idleT) * (minDim * 0.22);
-              ctx.fillStyle = py > cy ? '#6EE7B7' : 'rgba(255,255,255,0.45)';
-              ctx.save(); ctx.translate(px, py); ctx.rotate(idleT + i);
-              var sz = py > cy ? 9 : 14; ctx.fillRect(-sz / 2, -sz / 2, sz, sz * 0.7); ctx.restore();
-            }
-            ctx.fillStyle = '#6EE7B7'; ctx.font = '700 13px monospace'; ctx.textAlign = 'center';
-            ctx.fillText('OPTICAL SORTING & SHREDDING', cx, h - 28);
           } else if (curAct === 1) {
-            var waveY = cy + 10;
-            for (var wv = 0; wv < 3; wv++) {
-              ctx.beginPath(); ctx.strokeStyle = wv === 0 ? 'rgba(110,231,183,0.75)' : 'rgba(56,158,115,0.35)'; ctx.lineWidth = wv === 0 ? 3 : 2;
-              for (var x = w * 0.1; x <= w * 0.9; x += 12) {
-                var y = waveY + Math.sin(x * 0.02 + idleT * 2.5 + wv * 1.3) * (16 + wv * 5) + wv * 18;
-                if (x === w * 0.1) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-              }
-              ctx.stroke();
+            var tkW = Math.min(250, w * 0.48), tkH = 145, tkX = cx - tkW * 0.65, tkY = cy - 60;
+            var wg = ctx.createLinearGradient(tkX, tkY + 25, tkX, tkY + tkH);
+            wg.addColorStop(0, 'rgba(56,189,248,0.45)'); wg.addColorStop(1, 'rgba(16,185,129,0.28)');
+            ctx.fillStyle = wg; ctx.fillRect(tkX + 4, tkY + 30, tkW - 8, tkH - 34);
+            ctx.strokeStyle = '#7DD3FC'; ctx.lineWidth = 2.5; ctx.beginPath();
+            for (var wx = tkX + 4; wx <= tkX + tkW - 4; wx += 8) {
+              var wy = tkY + 30 + Math.sin(wx * 0.06 + idleT * 3) * 4;
+              if (wx === tkX + 4) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
             }
-            for (var b = 0; b < 14; b++) {
-              var bx = cx + Math.cos(b * 2.1 + idleT * 0.7) * (minDim * 0.3), by = waveY - ((idleT * 42 + b * 29) % (h * 0.36));
-              ctx.beginPath(); ctx.arc(bx, by, 4 + (b % 4), 0, Math.PI * 2); ctx.fillStyle = 'rgba(167,243,208,0.65)'; ctx.fill();
+            ctx.stroke();
+            ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 4; ctx.strokeRect(tkX, tkY, tkW, tkH);
+            [0.32, 0.68].forEach(function (rp) {
+              ctx.save(); ctx.translate(tkX + tkW * rp, tkY + 75); ctx.rotate(idleT * 2.2);
+              ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(22, 0); ctx.moveTo(0, -22); ctx.lineTo(0, 22); ctx.stroke();
+              ctx.restore();
+            });
+            for (var p = 0; p < 14; p++) {
+              var px = tkX + 16 + ((idleT * 45 + p * 22) % (tkW - 32)), py = tkY + 65 + Math.sin(idleT * 2 + p) * 28;
+              ctx.fillStyle = '#A7F3D0'; ctx.fillRect(px, py, 8, 5);
             }
-            ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.arc(cx, cy - 18, minDim * 0.22 + Math.sin(idleT * 2) * 6, 0, Math.PI * 2); ctx.stroke();
-            ctx.fillStyle = '#FFFFFF'; ctx.font = '800 28px "Space Grotesk",sans-serif'; ctx.textAlign = 'center'; ctx.fillText('99.8% PURITY', cx, cy - 10);
-            ctx.fillStyle = '#6EE7B7'; ctx.font = '700 13px monospace'; ctx.fillText('MULTI-WASHING & LOW-MOISTURE DRYING', cx, h - 28);
+            var drX = tkX + tkW + 24, drW = Math.min(100, w * 0.2);
+            drawMetalRect(drX, tkY - 25, drW, tkH + 25, 16, '#64748B', '#334155', '#1E293B');
+            ctx.fillStyle = '#34D399'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center'; ctx.fillText('99.8%', drX + drW / 2, tkY + 45);
+            ctx.fillStyle = '#CBD5E1'; ctx.font = '11px Pretendard,sans-serif'; ctx.fillText('DRY TOWER', drX + drW / 2, tkY + 66);
           } else if (curAct === 2) {
-            var barW = w * 0.68, barX = (w - barW) / 2, barH = 54;
-            ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.strokeStyle = '#389E73'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.roundRect(barX, cy - barH / 2, barW, barH, 27); ctx.fill(); ctx.stroke();
-            ctx.save(); ctx.beginPath(); ctx.roundRect(barX + 4, cy - barH / 2 + 4, barW - 8, barH - 8, 24); ctx.clip();
-            ctx.strokeStyle = '#6EE7B7'; ctx.lineWidth = 4;
-            for (var sx = barX - 40; sx < barX + barW + 40; sx += 34) {
-              var sh = (idleT * 60) % 34;
-              ctx.beginPath(); ctx.moveTo(sx + sh, cy - barH / 2); ctx.lineTo(sx + sh + 24, cy + barH / 2); ctx.stroke();
+            var exW = Math.min(370, w * 0.78), exX = cx - exW * 0.52, exY = cy + 5;
+            ctx.fillStyle = '#475569';
+            ctx.beginPath(); ctx.moveTo(exX + 15, exY - 95); ctx.lineTo(exX + 85, exY - 95); ctx.lineTo(exX + 65, exY - 32); ctx.lineTo(exX + 35, exY - 32); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#141A17'; ctx.strokeStyle = '#6EE7B7'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(exX + 105, exY - 82); ctx.lineTo(exX + 165, exY - 82); ctx.lineTo(exX + 150, exY - 32); ctx.lineTo(exX + 120, exY - 32); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#FFF'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('PA', exX + 50, exY - 62); ctx.fillStyle = '#6EE7B7'; ctx.fillText('CARBON', exX + 135, exY - 52);
+
+            drawMetalRect(exX, exY - 32, exW * 0.82, 64, 10, '#64748B', '#334155', '#0F172A');
+            for (var z = 0; z < 4; z++) {
+              var zx = exX + 16 + z * (exW * 0.18);
+              var hg2 = ctx.createLinearGradient(zx, exY - 36, zx, exY + 36);
+              hg2.addColorStop(0, z >= 2 ? '#FB923C' : '#38BDF8'); hg2.addColorStop(1, '#9A3412');
+              ctx.fillStyle = hg2; ctx.fillRect(zx, exY - 35, 16, 70);
+            }
+            ctx.fillStyle = '#090D0B'; ctx.fillRect(exX + 12, exY - 16, exW * 0.74, 32);
+            ctx.save(); ctx.beginPath(); ctx.rect(exX + 12, exY - 16, exW * 0.74, 32); ctx.clip();
+            for (var scx = exX - 20; scx < exX + exW * 0.8; scx += 22) {
+              var sh = (idleT * 55) % 22;
+              drawMetalRect(scx + sh, exY - 14, 12, 28, 3, '#E2E8F0', '#94A3B8', '#475569');
             }
             ctx.restore();
-            for (var hx = 0; hx < 6; hx++) {
-              var a = idleT * 0.9 + hx * (Math.PI / 3), d = minDim * 0.26 * (0.75 + Math.sin(idleT * 2 + hx) * 0.15);
-              drawHexagon(cx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.72, 13, '#141A17', '#6EE7B7', idleT + hx);
+            drawMetalRect(exX + exW * 0.82, exY - 22, 24, 44, 6, '#94A3B8', '#475569', '#1E293B');
+            for (var st = -1; st <= 1; st++) {
+              ctx.strokeStyle = st === 0 ? '#6EE7B7' : '#34D399'; ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.moveTo(exX + exW * 0.82 + 24, exY + st * 9);
+              ctx.quadraticCurveTo(exX + exW * 0.94, exY + st * 12, exX + exW, exY + 35 + st * 7); ctx.stroke();
             }
-            drawHexagon(cx, cy, 24 + Math.sin(idleT * 3) * 2, '#1F6F50', '#A7F3D0', 0);
-            ctx.fillStyle = '#FFFFFF'; ctx.font = '800 13px monospace'; ctx.textAlign = 'center'; ctx.fillText('PA+C', cx, cy + 5);
-            ctx.fillStyle = '#6EE7B7'; ctx.font = '700 13px monospace'; ctx.fillText('TWIN-SCREW PA-CARBON COMPOUNDING (PATENT)', cx, h - 28);
           } else {
-            var rG = minDim * 0.28;
-            ctx.save(); ctx.translate(cx, cy); ctx.rotate(idleT * 0.5);
-            ctx.strokeStyle = '#389E73'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, rG, 0, Math.PI * 1.45); ctx.stroke();
-            ctx.strokeStyle = '#6EE7B7'; ctx.beginPath(); ctx.arc(0, 0, rG * 0.75, Math.PI * 0.5, Math.PI * 1.9); ctx.stroke();
+            ctx.save(); ctx.translate(cx, cy); ctx.rotate(idleT * 0.25);
+            ctx.strokeStyle = 'rgba(56,158,115,0.45)'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(0, 0, Math.min(w, h) * 0.36, 0, Math.PI * 1.6); ctx.stroke();
             ctx.restore();
-            for (var pl = 0; pl < 12; pl++) {
-              var pa = idleT * 0.4 + pl * (Math.PI / 6), pr = (pl % 3 === 0) ? 14 : (minDim * 0.11);
-              ctx.save(); ctx.translate(cx + Math.cos(pa) * pr, cy + Math.sin(pa) * pr * 0.85); ctx.rotate(pa + 0.5);
-              ctx.fillStyle = pl % 2 === 0 ? '#6EE7B7' : '#1F6F50'; ctx.strokeStyle = '#FFF'; ctx.lineWidth = 1;
-              ctx.beginPath(); ctx.ellipse(0, 0, 10, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
-            }
-            ctx.fillStyle = '#FFFFFF'; ctx.font = '700 13px monospace'; ctx.textAlign = 'center';
-            ctx.fillText('GLOBAL PELLET EXPORT & LOCALIZATION', cx, h - 28);
+            var pelletSet = [
+              [-75, -20, 0.3, '#4B5563', '#111827'], [-35, -45, -0.5, '#6EE7B7', '#1F6F50'],
+              [15, -38, 0.8, '#9CA3AF', '#374151'], [65, -18, -0.2, '#4B5563', '#090D0B'],
+              [-55, 22, -0.4, '#34D399', '#16553D'], [-5, 10, 0.2, '#6B7280', '#111827'],
+              [48, 28, 0.6, '#A7F3D0', '#2E8B64'], [0, 52, -0.1, '#4B5563', '#141A17'],
+              [-90, 10, 1.1, '#6EE7B7', '#1F6F50'], [88, 12, -0.8, '#6B7280', '#111827'],
+              [-28, -5, 0.9, '#D1FAE5', '#4E9A7A'], [25, -8, -0.7, '#374151', '#0B120F']
+            ];
+            pelletSet.forEach(function (pl, idx) {
+              draw3dPellet(cx + pl[0], cy + pl[1] + Math.sin(idleT * 1.8 + idx) * 4, pl[2] + Math.sin(idleT + idx) * 0.08, 18, 10, pl[3], pl[4]);
+            });
+            ctx.fillStyle = '#FFFFFF'; ctx.font = '700 12px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('PA-CARBON · HDPE · LDPE · PP GRADE PELLETS', cx, h - 22);
           }
         }
-        requestAnimationFrame(renderAppleStage);
+        requestAnimationFrame(renderProcessStage);
       }
 
       function applyVid() {
@@ -748,10 +846,14 @@
         var yt = v.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
         extWrap.innerHTML = yt ? '<iframe class="w-full h-full" src="https://www.youtube.com/embed/' + yt[1] + '" frameborder="0" allowfullscreen></iframe>' : '<video class="w-full h-full object-cover" src="' + escapeHtml(v) + '" controls playsinline></video>';
       }
-      window.addEventListener('resize', resizeAppleCanvas);
-      resizeAppleCanvas(); applyVid(); requestAnimationFrame(renderAppleStage);
 
-      // ==================== 에코원 소식 (인스타그램 프로필 페이지) ====================
+      function resizeAll() { sizeCanvas(heroCanvas, hCtx); sizeCanvas(canvas, ctx); }
+      window.addEventListener('resize', resizeAll);
+      resizeAll(); applyVid();
+      requestAnimationFrame(renderHero3D);
+      requestAnimationFrame(renderProcessStage);
+
+      // ==================== 3. 에코원 소식 (인스타그램 프로필 + 자동완성 버그 완벽 차단) ====================
       function getPosts() { try { var r = getSetting(KEYS.POSTS, ''); if (!r) return initialPosts; var p = JSON.parse(r); return Array.isArray(p) ? p : initialPosts; } catch (e) { return initialPosts; } }
       function savePosts(l) { setSetting(KEYS.POSTS, JSON.stringify(l)); }
 
@@ -766,7 +868,9 @@
         '</article>';
       }
 
-      var archF = 'ALL', archQ = '';
+      var archF = 'ALL', archQ = '', searchInput = document.getElementById('archiveSearchInput');
+      searchInput.value = '';
+
       function renderNewsFeed() {
         var all = getPosts();
         document.getElementById('navPostBadge').textContent = all.length;
@@ -782,6 +886,11 @@
       var mainV = document.getElementById('mainLandingView'), archV = document.getElementById('newsArchiveView'), navH = document.getElementById('mainHeaderNav'), backB = document.getElementById('backFromArchiveHeaderBtn');
       function openInstaPage() {
         mobileMenu.classList.add('hidden');
+        archF = 'ALL'; archQ = ''; searchInput.value = '';
+        document.querySelectorAll('.archive-filter-btn').forEach(function (x) {
+          x.className = x.getAttribute('data-filter') === 'ALL' ? 'archive-filter-btn px-3.5 py-1.5 rounded-full bg-teaGreen text-white text-xs font-bold' : 'archive-filter-btn px-3.5 py-1.5 rounded-full bg-surface border border-lineSoft text-subInk text-xs font-semibold';
+        });
+        renderNewsFeed();
         mainV.classList.add('hidden'); archV.classList.remove('hidden');
         navH.classList.add('md:hidden'); navH.classList.remove('md:flex');
         backB.classList.remove('hidden');
@@ -791,7 +900,7 @@
         archV.classList.add('hidden'); mainV.classList.remove('hidden');
         navH.classList.remove('md:hidden'); navH.classList.add('md:flex');
         backB.classList.add('hidden');
-        resizeAppleCanvas();
+        resizeAll();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       document.getElementById('navNewsBtn').addEventListener('click', openInstaPage);
@@ -810,9 +919,9 @@
           renderNewsFeed();
         });
       });
-      document.getElementById('archiveSearchInput').addEventListener('input', function (e) { archQ = e.target.value.trim(); renderNewsFeed(); });
+      searchInput.addEventListener('input', function (e) { archQ = e.target.value.trim(); renderNewsFeed(); });
 
-      // ==================== 관리자 기능 ====================
+      // ==================== 4. 관리자 기능 ====================
       var isAdminLoggedIn = false, isEditMode = false;
       function compressImageFile(file, maxDim, q) {
         return new Promise(function (res, rej) {
