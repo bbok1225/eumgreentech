@@ -111,50 +111,56 @@
   <!-- ==================== 메인 랜딩 뷰 ==================== -->
   <main id="mainLandingView">
 
-    <!-- 2. 애플 스타일 3D 인터랙티브 로고 오프닝 & 핵심 신뢰 지표 -->
-    <section id="top" class="py-14 sm:py-24 border-b border-lineSoft bg-gradient-to-b from-surface via-surface to-paper">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teaLight text-teaGreen text-xs font-bold tracking-wider">
-              <span class="w-2 h-2 rounded-full bg-teaGreen animate-pulse"></span>
-              <span data-editable="true" data-edit-key="hero_badge">ECO ONE · ONE EARTH · ONE FUTURE</span>
-            </div>
-            <h1 data-editable="true" data-edit-key="hero_title" class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.16] text-ink">
-              플라스틱의 기준을 다시 쓰다.<br />
-              <span class="text-teaGreen">주식회사 에코원</span>
-            </h1>
-            <p data-editable="true" data-edit-key="hero_desc" class="text-base sm:text-lg text-subInk leading-relaxed max-w-xl mx-auto lg:mx-0">
-              30년 현장의 노하우로 빚어낸 고순도 재생 원료와 특허 출원 PA-탄소 복합 엔지니어링 플라스틱. 손으로 직접 돌려보며 에코원의 기술을 확인하세요.
-            </p>
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-              <a href="#process-stage" class="px-6 py-3.5 rounded-full bg-ink text-white text-sm font-bold hover:bg-teaGreen transition-colors">4단계 첨단 공정 보기 ↓</a>
-              <button type="button" id="heroNewsBtn" class="px-6 py-3.5 rounded-full bg-surface border border-lineSoft text-ink text-sm font-semibold hover:border-teaGreen transition-colors">원료·제품 갤러리</button>
-            </div>
-          </div>
+    <!-- 2. 애플 MacBook Neo 스타일 순백 오프닝 -->
+    <section id="top" class="py-14 sm:py-20 border-b border-lineSoft bg-surface">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center space-y-6">
 
-          <div class="lg:col-span-6 relative">
-            <div id="hero3dBox" class="grab-stage relative w-full h-[320px] sm:h-[400px] rounded-3xl bg-gradient-to-br from-[#0F1B16] via-[#13251D] to-[#080E0B] border border-teaGreen/30 shadow-2xl overflow-hidden flex items-center justify-center">
-              <canvas id="hero3dCanvas" class="w-full h-full block"></canvas>
-              <div class="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-[11px] font-mono text-emerald-300 whitespace-nowrap">
-                ✋ 마우스·손가락으로 좌우 드래그해 3D 회전해 보세요
-              </div>
-            </div>
+        <!-- 상단 담백한 애플 Neo 스타일 타이틀 (로고가 멈추는 순간 부드럽게 등장) -->
+        <div id="heroIntroReveal" class="space-y-4 transition-all duration-700 opacity-0 translate-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-softMint text-teaGreen text-[11px] font-mono font-bold tracking-wider">
+            <span data-editable="true" data-edit-key="hero_badge">ECO ONE · PA-CARBON &amp; RECYCLING</span>
+          </div>
+          <h1 data-editable="true" data-edit-key="hero_title" class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.12] text-ink">
+            반갑습니다, <span class="text-teaGreen">에코원.</span>
+          </h1>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <a href="#process-stage" class="px-6 py-2.5 rounded-full bg-ink text-white text-sm font-bold hover:bg-teaGreen transition-colors">
+              4단계 공정 보기 ↓
+            </a>
+            <button type="button" id="heroNewsBtn" class="px-5 py-2.5 rounded-full bg-paper border border-lineSoft text-ink text-sm font-semibold hover:border-teaGreen transition-colors">
+              원료·제품 갤러리
+            </button>
+          </div>
+          <p data-editable="true" data-edit-key="hero_desc" class="text-xs sm:text-sm text-subInk font-medium">
+            30년 현장 노하우 · 나일론(PA) 탄소복합 특허 · 정부 R&amp;D 다수 성공 · 글로벌 수출입
+          </p>
+        </div>
+
+        <!-- 순백 무대: 검은 박스 없이 허공에 떠서 농구공처럼 회전하다 멈추는 3D 에코원 로고 -->
+        <div class="relative mx-auto max-w-xl">
+          <div id="hero3dBox" class="grab-stage relative w-full h-[270px] sm:h-[330px] flex items-center justify-center">
+            <canvas id="hero3dCanvas" class="w-full h-full block"></canvas>
+          </div>
+          <div class="flex items-center justify-center -mt-2">
+            <button type="button" id="respinHeroBtn" class="px-3.5 py-1 rounded-full bg-paper border border-lineSoft text-[11px] font-mono text-subInk hover:text-teaGreen hover:border-teaGreen transition-colors">
+              ↻ 다시 돌리기 (손으로 밀어 회전 가능)
+            </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-          <div class="editorial-card rounded-3xl p-6 space-y-1.5">
+        <!-- 하단 3대 신뢰 지표 -->
+        <div class="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-left">
+          <div class="editorial-card rounded-3xl p-6 space-y-1.5 bg-paper/50">
             <span data-editable="true" data-edit-key="stat1_k" class="font-mono text-xs font-bold text-teaGreen">EXPERIENCE</span>
             <div data-editable="true" data-edit-key="stat1_v" class="text-2xl sm:text-3xl font-extrabold text-ink">30+년 기술력</div>
             <p data-editable="true" data-edit-key="stat1_d" class="text-xs sm:text-sm text-subInk">압출·배합·재생 현장을 지켜온 검증된 제조 노하우</p>
           </div>
-          <div class="editorial-card rounded-3xl p-6 space-y-1.5">
+          <div class="editorial-card rounded-3xl p-6 space-y-1.5 bg-paper/50">
             <span data-editable="true" data-edit-key="stat2_k" class="font-mono text-xs font-bold text-teaGreen">PATENT &amp; R&amp;D</span>
             <div data-editable="true" data-edit-key="stat2_v" class="text-2xl sm:text-3xl font-extrabold text-ink">특허 출원 · 과제 성공</div>
             <p data-editable="true" data-edit-key="stat2_d" class="text-xs sm:text-sm text-subInk">나일론(PA) 탄소복합 원료 특허 및 다수 정부 R&amp;D 성공</p>
           </div>
-          <div class="editorial-card rounded-3xl p-6 space-y-1.5">
+          <div class="editorial-card rounded-3xl p-6 space-y-1.5 bg-paper/50">
             <span data-editable="true" data-edit-key="stat3_k" class="font-mono text-xs font-bold text-teaGreen">GLOBAL EXPORT</span>
             <div data-editable="true" data-edit-key="stat3_v" class="text-2xl sm:text-3xl font-extrabold text-ink">백만불 수출 역량</div>
             <p data-editable="true" data-edit-key="stat3_d" class="text-xs sm:text-sm text-subInk">수출의 탑 수상 경영진의 다국적 바이어·현지화 네트워크</p>
@@ -584,9 +590,19 @@
       }
       restoreSavedTexts(); restoreImageSlots();
 
-      // ==================== 1. 히어로 3D 메탈릭 로고 무대 (드래그 360도 회전) ====================
+      // ==================== 1. 애플 MacBook Neo 스타일 3D 회전 로고 무대 ====================
       var heroBox = document.getElementById('hero3dBox'), heroCanvas = document.getElementById('hero3dCanvas'), hCtx = heroCanvas.getContext('2d');
-      var hRotY = 0.2, hRotX = 0.12, hVelY = 0.012, hDrag = false, hLastX = 0, hLastY = 0;
+      var heroTextWrap = document.getElementById('heroIntroReveal');
+      var hRotY = -Math.PI * 6, hRotX = 0.08, hVelY = 0.56, hDrag = false, hLastX = 0, hLastY = 0, introSettled = false;
+
+      function revealHeroText() {
+        introSettled = true;
+        if (heroTextWrap) {
+          heroTextWrap.classList.remove('opacity-0', 'translate-y-4');
+          heroTextWrap.classList.add('opacity-100', 'translate-y-0');
+        }
+      }
+      setTimeout(revealHeroText, 1600);
 
       function sizeCanvas(c, ctx) {
         if (!c || !c.parentElement) return;
@@ -599,37 +615,37 @@
       window.addEventListener('pointermove', function (e) {
         if (!hDrag) return;
         var dx = e.clientX - hLastX, dy = e.clientY - hLastY;
-        hVelY = dx * 0.012; hRotY += hVelY;
-        hRotX = Math.max(-0.55, Math.min(0.55, hRotX + dy * 0.008));
+        hVelY = dx * 0.024; hRotY += hVelY;
+        hRotX = Math.max(-0.45, Math.min(0.45, hRotX + dy * 0.008));
         hLastX = e.clientX; hLastY = e.clientY;
       });
       window.addEventListener('pointerup', function () { hDrag = false; });
 
-      function draw3dLogoLayer(ctx, cx, cy, scale, rotY, rotX) {
-        var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-        var scaleX = Math.abs(cosY) < 0.08 ? (cosY >= 0 ? 0.08 : -0.08) : cosY;
-        var depthOffset = -sinY * 18, layers = 10;
+      document.getElementById('respinHeroBtn').addEventListener('click', function () {
+        hVelY = 0.58;
+      });
 
-        ctx.save();
-        var sg = ctx.createRadialGradient(cx, cy + 125, 10, cx, cy + 125, 110);
-        sg.addColorStop(0, 'rgba(56,158,115,0.35)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = sg; ctx.fillRect(cx - 120, cy + 80, 240, 90);
-        ctx.restore();
+      function drawWhiteStudio3dLogo(ctx, cx, cy, scale, rotY, rotX, alphaVal) {
+        var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        var scaleX = Math.abs(cosY) < 0.06 ? (cosY >= 0 ? 0.06 : -0.06) : cosY;
+        var depthOffset = -sinY * 14, layers = 9;
 
         for (var l = layers; l >= 0; l--) {
-          var t = l / layers, ox = depthOffset * t, oy = rotX * 14 * t, isFront = (l === 0);
-          var gCol = isFront ? '#4ADE80' : ('rgb(' + Math.round(14 + (1 - t) * 18) + ',' + Math.round(52 + (1 - t) * 65) + ',' + Math.round(38 + (1 - t) * 45) + ')');
-          var cCol = isFront ? '#E2E8F0' : '#0B120F';
+          var t = l / layers, ox = depthOffset * t, oy = rotX * 10 * t, isFront = (l === 0);
+          var gCol = isFront ? '#1F6F50' : ('rgb(' + Math.round(16 + (1 - t) * 20) + ',' + Math.round(68 + (1 - t) * 45) + ',' + Math.round(48 + (1 - t) * 32) + ')');
+          var gAcc = isFront ? '#389E73' : gCol;
+          var cCol = isFront ? '#141A17' : '#0A100D';
 
           ctx.save();
+          ctx.globalAlpha = alphaVal;
           ctx.translate(cx + ox, cy + oy);
-          ctx.scale(scale * scaleX, scale * (1 - Math.abs(rotX) * 0.15));
+          ctx.scale(scale * scaleX, scale * (1 - Math.abs(rotX) * 0.12));
           ctx.translate(-60, -60);
           ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 
           ctx.lineWidth = 7; ctx.strokeStyle = gCol;
           ctx.beginPath(); ctx.arc(60, 60, 50, -14 * Math.PI / 180, 134 * Math.PI / 180, false); ctx.stroke();
-          ctx.strokeStyle = isFront ? '#86EFAC' : gCol;
+          ctx.strokeStyle = gAcc;
           ctx.beginPath(); ctx.arc(60, 60, 50, 166 * Math.PI / 180, 314 * Math.PI / 180, false); ctx.stroke();
 
           ctx.fillStyle = cCol; ctx.beginPath(); ctx.arc(103.3, 35, 4.6, 0, Math.PI * 2); ctx.fill();
@@ -641,7 +657,7 @@
           ctx.beginPath(); ctx.moveTo(60, 83); ctx.bezierCurveTo(82, 82, 94, 68, 93, 49); ctx.bezierCurveTo(76, 49, 67, 62, 69, 77); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(60, 47); ctx.bezierCurveTo(50, 39, 50, 28, 60, 21); ctx.bezierCurveTo(70, 28, 70, 39, 60, 47); ctx.closePath(); ctx.stroke();
 
-          ctx.fillStyle = isFront ? '#FFFFFF' : '#080D0B';
+          ctx.fillStyle = cCol;
           ctx.beginPath();
           for (var i = 0; i < 6; i++) {
             var a = (90 + i * 60) * Math.PI / 180;
@@ -654,13 +670,33 @@
       }
 
       function renderHero3D() {
-        if (!hDrag) { hVelY = hVelY * 0.94 + 0.008 * 0.06; hRotY += hVelY; }
-        var w = heroCanvas.clientWidth || 400, h = heroCanvas.clientHeight || 340;
+        if (!hDrag) {
+          if (Math.abs(hVelY) > 0.015) {
+            hRotY += hVelY;
+            hVelY *= 0.955;
+          } else {
+            var targetY = Math.round(hRotY / (Math.PI * 2)) * (Math.PI * 2);
+            hRotY += (targetY - hRotY) * 0.14;
+            hRotX += (0.04 - hRotX) * 0.1;
+            hVelY = 0;
+            if (!introSettled && Math.abs(targetY - hRotY) < 0.16) revealHeroText();
+          }
+        }
+        var w = heroCanvas.clientWidth || 500, h = heroCanvas.clientHeight || 300;
         hCtx.clearRect(0, 0, w, h);
-        var bgG = hCtx.createRadialGradient(w * 0.5, h * 0.48, 20, w * 0.5, h * 0.48, Math.max(w, h) * 0.65);
-        bgG.addColorStop(0, 'rgba(31,111,80,0.32)'); bgG.addColorStop(1, 'rgba(8,14,11,0)');
-        hCtx.fillStyle = bgG; hCtx.fillRect(0, 0, w, h);
-        draw3dLogoLayer(hCtx, w * 0.5, h * 0.47, Math.min(w, h) / 170, hRotY, hRotX);
+
+        var sg = hCtx.createRadialGradient(w * 0.5, h * 0.88, 8, w * 0.5, h * 0.88, 95);
+        sg.addColorStop(0, 'rgba(20,26,23,0.16)'); sg.addColorStop(1, 'rgba(20,26,23,0)');
+        hCtx.fillStyle = sg; hCtx.fillRect(w * 0.5 - 110, h * 0.88 - 22, 220, 44);
+
+        var sc = Math.min(w, h) / 145, speed = Math.abs(hVelY);
+        if (speed > 0.04) {
+          var ghosts = Math.min(4, Math.floor(speed * 10));
+          for (var g = ghosts; g >= 1; g--) {
+            drawWhiteStudio3dLogo(hCtx, w * 0.5, h * 0.45, sc, hRotY - hVelY * g * 0.45, hRotX, 0.14 / g);
+          }
+        }
+        drawWhiteStudio3dLogo(hCtx, w * 0.5, h * 0.45, sc, hRotY, hRotX, 1);
         requestAnimationFrame(renderHero3D);
       }
 
