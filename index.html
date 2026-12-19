@@ -673,62 +673,63 @@
         ctx.restore();
       }
 
-      // [옵션 2] 탄소 입자 -> 3D 와이어프레임 모핑
-      var morphPts = [];
-      for (var mp = 0; mp < 72; mp++) {
-        var ang = (mp / 72) * Math.PI * 2;
-        morphPts.push({ ax: Math.cos(ang) * 140, ay: Math.sin(ang) * 85, seed: Math.random() * 6.28 });
-      }
+      // [옵션 3] 마우스 반응형 스마트 팩토리 라인
+      var heroMouseX = 0, heroMouseY = 0;
+      moldCanvas.addEventListener('pointermove', function (e) {
+        var r = moldCanvas.getBoundingClientRect();
+        heroMouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        heroMouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      });
       function renderMoldHero() {
         moldTick += 1;
-        if (moldTick > 320) setMoldMode((moldMode + 1) % 4);
+        if (moldTick > 360) setMoldMode((moldMode + 1) % 4);
         var cfg = moldConfigs[moldMode];
         var w = moldCanvas.clientWidth || 900, h = moldCanvas.clientHeight || 350;
-        var cx = w * 0.5, cy = h * 0.5;
         mCtx.clearRect(0, 0, w, h);
 
-        var tNorm = (moldTick % 320) / 320;
-        // 0~0.35: 분자 구름 / 0.35~0.85: 와이어프레임 조립 / 0.85~1: 해체
-        var morphAmt = tNorm < 0.35 ? tNorm / 0.35 : (tNorm < 0.82 ? 1 : Math.max(0, 1 - (tNorm - 0.82) / 0.18));
+        // 마우스를 따라다니는 스포트라이트
+        var lx = w * 0.5 + heroMouseX * (w * 0.32);
+        var ly = h * 0.45 + heroMouseY * (h * 0.25);
+        var spot = mCtx.createRadialGradient(lx, ly, 15, lx, ly, w * 0.48);
+        spot.addColorStop(0, 'rgba(52,211,153,0.28)'); spot.addColorStop(1, 'rgba(0,0,0,0)');
+        mCtx.fillStyle = spot; mCtx.fillRect(0, 0, w, h);
 
-        for (var i = 0; i < morphPts.length; i++) {
-          var p = morphPts[i];
-          var a = (i / morphPts.length) * Math.PI * 2 + moldTick * 0.008;
-          var tx = 0, ty = 0;
-          if (moldMode === 0) {
-            var rad = (i % 2 === 0) ? 95 : 70;
-            tx = Math.cos(a) * rad; ty = Math.sin(a) * rad;
-          } else if (moldMode === 1) {
-            tx = ((i / morphPts.length) - 0.5) * 240;
-            ty = Math.sin(a * 6) * 48;
-          } else if (moldMode === 2) {
-            tx = Math.cos(a) * 120; ty = Math.sin(a * 2) * 52;
-          } else {
-            var side = Math.floor(i / 18), seg = (i % 18) / 18;
-            if (side === 0) { tx = -95 + seg * 190; ty = -55; }
-            else if (side === 1) { tx = 95; ty = -55 + seg * 110; }
-            else if (side === 2) { tx = 95 - seg * 190; ty = 55; }
-            else { tx = -95; ty = 55 - seg * 110; }
-          }
-          var fx = p.ax + Math.sin(moldTick * 0.03 + p.seed) * 25;
-          var fy = p.ay + Math.cos(moldTick * 0.025 + p.seed) * 22;
-          var x = cx + fx + (tx - fx) * morphAmt;
-          var y = cy + fy + (ty - fy) * morphAmt;
-
-          mCtx.fillStyle = cfg.pelletLight;
-          mCtx.beginPath(); mCtx.arc(x, y, 2.5 + morphAmt * 1.4, 0, Math.PI * 2); mCtx.fill();
-
-          if (i > 0) {
-            var prevA = ((i - 1) / morphPts.length) * Math.PI * 2 + moldTick * 0.008;
-            mCtx.strokeStyle = 'rgba(110,231,183,' + (0.08 + morphAmt * 0.25) + ')';
-            mCtx.lineWidth = 1;
-            mCtx.beginPath(); mCtx.moveTo(x, y); mCtx.lineTo(cx + tx * morphAmt, cy + ty * morphAmt); mCtx.stroke();
-          }
+        // 원근 컨베이어 레일
+        var railY = h * 0.66 + heroMouseY * 8;
+        mCtx.fillStyle = '#1E293B'; mCtx.fillRect(0, railY, w, 14);
+        for (var rx = -40; rx < w + 40; rx += 48) {
+          var sx = rx + ((moldTick * 1.8) % 48);
+          mCtx.fillStyle = '#334155'; mCtx.fillRect(sx, railY + 2, 20, 10);
         }
-        mCtx.fillStyle = '#6EE7B7'; mCtx.font = 'bold 12px monospace'; mCtx.textAlign = 'center';
-        mCtx.fillText(cfg.name + ' · MOLECULAR MORPHING', cx, h - 42);
-        mCtx.fillStyle = '#FFFFFF'; mCtx.font = 'bold 16px Pretendard,sans-serif';
-        mCtx.fillText(cfg.label, cx, h - 18);
+
+        // 흐르는 원료 펠릿 & 완성품 카드 (마우스 시차 적용)
+        for (var k = 0; k < 5; k++) {
+          var progress = ((moldTick * 0.0028 + k * 0.2) % 1);
+          var px = progress * (w + 160) - 80;
+          var py = railY - 46 + Math.sin(moldTick * 0.04 + k) * 5 + heroMouseY * -12;
+
+          mCtx.save();
+          mCtx.translate(px + heroMouseX * (k - 2) * 8, py);
+          mCtx.fillStyle = 'rgba(15,23,20,0.9)';
+          mCtx.strokeStyle = cfg.pelletLight; mCtx.lineWidth = 1.5;
+          mCtx.beginPath(); mCtx.roundRect(-48, -36, 96, 72, 12); mCtx.fill(); mCtx.stroke();
+
+          if (progress < 0.42) {
+            drawHeroPellet3D(mCtx, -12, -4, 0.3, cfg.pelletLight, cfg.pelletDark);
+            drawHeroPellet3D(mCtx, 12, 4, -0.4, cfg.pelletLight, cfg.pelletDark);
+            mCtx.fillStyle = '#94A3B8'; mCtx.font = 'bold 9px monospace'; mCtx.textAlign = 'center';
+            mCtx.fillText('PELLET', 0, 26);
+          } else {
+            mCtx.fillStyle = cfg.pelletLight;
+            mCtx.beginPath(); mCtx.arc(0, -4, 15, 0, Math.PI * 2); mCtx.fill();
+            mCtx.fillStyle = '#090F0C'; mCtx.beginPath(); mCtx.arc(0, -4, 6, 0, Math.PI * 2); mCtx.fill();
+            mCtx.fillStyle = '#6EE7B7'; mCtx.font = 'bold 9px monospace'; mCtx.textAlign = 'center';
+            mCtx.fillText('PRODUCT', 0, 26);
+          }
+          mCtx.restore();
+        }
+        mCtx.fillStyle = '#FFFFFF'; mCtx.font = 'bold 13px Pretendard,sans-serif'; mCtx.textAlign = 'center';
+        mCtx.fillText(cfg.name + ' · ' + cfg.label + ' (마우스를 움직여 보세요)', w * 0.5, 34);
 
         requestAnimationFrame(renderMoldHero);
       }
