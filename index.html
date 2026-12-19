@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>주식회사 에코원 | ECO ONE - 고기능 엔지니어링 플라스틱 &amp; 자원순환</title>
+  <link rel="icon" type="image/png" href="https://eumgreentech.bbok0615.workers.dev/favicon.png">
+  <link rel="apple-touch-icon" href="https://eumgreentech.bbok0615.workers.dev/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="주식회사 에코원 | ECO ONE">
+  <meta property="og:title" content="주식회사 에코원 | 탄소·나일론(PA) 복합소재 &amp; 글로벌 자원순환">
+  <meta property="og:description" content="30년 현장 노하우·나일론(PA) 탄소복합 특허·정부 R&amp;D 다수 성공·글로벌 수출입 전문 기업 주식회사 에코원입니다.">
+  <meta property="og:url" content="https://eumgreentech.bbok0615.workers.dev/">
+  <meta property="og:image" content="https://eumgreentech.bbok0615.workers.dev/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="description" content="나일론(PA) 탄소 함유 고기능성 엔지니어링 플라스틱 특허 출원 및 다수 정부 R&amp;D 성공 기업, 주식회사 에코원(ECO ONE)." />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -12,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
+  
   <script>
     tailwind.config = {
       theme: {
@@ -83,9 +94,34 @@
   <header class="sticky top-0 z-40 bg-surface/92 backdrop-blur-md border-b border-lineSoft">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
       <a href="#top" id="brandHomeLink" class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-teaLight border border-teaGreen/20 flex items-center justify-center text-teaGreen font-display font-bold text-sm">
-          EO
+        <div class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center shrink-0">
+          <svg width="36" height="36" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="주식회사 에코원 로고">
+            <style>
+              .eo-orbit{transform-origin:60px 60px;animation:eoSpin 12s linear infinite}
+              .eo-core{transform-origin:60px 61px;animation:eoPulse 3.2s ease-in-out infinite}
+              .eo-leaf-l{transform-origin:60px 83px;animation:eoSwayL 4s ease-in-out infinite}
+              .eo-leaf-r{transform-origin:60px 83px;animation:eoSwayR 4s ease-in-out infinite}
+              .eo-leaf-t{transform-origin:60px 47px;animation:eoBreathT 4s ease-in-out infinite}
+              @keyframes eoSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+              @keyframes eoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+              @keyframes eoSwayL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-2.2deg)}}
+              @keyframes eoSwayR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2.2deg)}}
+              @keyframes eoBreathT{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+            </style>
+            <g class="eo-orbit">
+              <path d="M 108.51 47.90 A 50 50 0 0 1 25.27 95.97" stroke="#1F6F50" stroke-width="6.5" stroke-linecap="round"></path>
+              <path d="M 11.49 72.10 A 50 50 0 0 1 94.73 24.03" stroke="#389E73" stroke-width="6.5" stroke-linecap="round"></path>
+              <circle cx="103.30" cy="35.00" r="4.5" fill="#141A17"></circle>
+              <circle cx="16.70" cy="85.00" r="4.0" fill="#1F6F50"></circle>
+            </g>
+            <path d="M 60 95 L 60 76" stroke="#1F6F50" stroke-width="6" stroke-linecap="round"></path>
+            <path class="eo-leaf-l" d="M 60 83 C 38 82 26 68 27 49 C 44 49 53 62 51 77" stroke="#1F6F50" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path class="eo-leaf-r" d="M 60 83 C 82 82 94 68 93 49 C 76 49 67 62 69 77" stroke="#1F6F50" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path class="eo-leaf-t" d="M 60 47 C 50 39 50 28 60 21 C 70 28 70 39 60 47 Z" stroke="#1F6F50" stroke-width="5.5" stroke-linejoin="round"></path>
+            <polygon class="eo-core" points="60.00,68.60 53.42,64.80 53.42,57.20 60.00,53.40 66.58,57.20 66.58,64.80" fill="#141A17"></polygon>
+          </svg>
         </div>
+        
         <div class="flex flex-col">
           <span data-editable="true" data-edit-key="brand_name" class="text-base sm:text-lg font-bold tracking-tight text-ink leading-none">주식회사 에코원</span>
           <span data-editable="true" data-edit-key="brand_sub" class="font-mono text-[10px] tracking-[0.16em] text-subInk mt-1">ECO ONE · PA-CARBON &amp; RECYCLING</span>
