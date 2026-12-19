@@ -673,173 +673,62 @@
         ctx.restore();
       }
 
+      // [옵션 2] 탄소 입자 -> 3D 와이어프레임 모핑
+      var morphPts = [];
+      for (var mp = 0; mp < 72; mp++) {
+        var ang = (mp / 72) * Math.PI * 2;
+        morphPts.push({ ax: Math.cos(ang) * 140, ay: Math.sin(ang) * 85, seed: Math.random() * 6.28 });
+      }
       function renderMoldHero() {
         moldTick += 1;
-        if (moldTick > 360) setMoldMode((moldMode + 1) % 4);
+        if (moldTick > 320) setMoldMode((moldMode + 1) % 4);
         var cfg = moldConfigs[moldMode];
         var w = moldCanvas.clientWidth || 900, h = moldCanvas.clientHeight || 350;
+        var cx = w * 0.5, cy = h * 0.5;
         mCtx.clearRect(0, 0, w, h);
 
-        var bgG = mCtx.createRadialGradient(w * 0.45, h * 0.5, 20, w * 0.45, h * 0.5, w * 0.6);
-        bgG.addColorStop(0, 'rgba(31,111,80,0.22)'); bgG.addColorStop(1, 'rgba(0,0,0,0)');
-        mCtx.fillStyle = bgG; mCtx.fillRect(0, 0, w, h);
+        var tNorm = (moldTick % 320) / 320;
+        // 0~0.35: 분자 구름 / 0.35~0.85: 와이어프레임 조립 / 0.85~1: 해체
+        var morphAmt = tNorm < 0.35 ? tNorm / 0.35 : (tNorm < 0.82 ? 1 : Math.max(0, 1 - (tNorm - 0.82) / 0.18));
 
-        mCtx.strokeStyle = 'rgba(255,255,255,0.04)'; mCtx.lineWidth = 1;
-        for (var gx = 0; gx < w; gx += 40) { mCtx.beginPath(); mCtx.moveTo(gx, 0); mCtx.lineTo(gx, h); mCtx.stroke(); }
-        for (var gy = 0; gy < h; gy += 40) { mCtx.beginPath(); mCtx.moveTo(0, gy); mCtx.lineTo(w, gy); mCtx.stroke(); }
-
-        var phase = (moldTick % 360) / 360;
-        var compact = w < 640;
-        var cy = h * 0.52;
-        var hopperX = w * (compact ? 0.14 : 0.13);
-        var moldX = w * (compact ? 0.52 : 0.48);
-        var hudX = w * (compact ? 0.72 : 0.68);
-        var hudW = w * (compact ? 0.25 : 0.27);
-
-        var clampClose = phase < 0.20 ? 1 : (phase < 0.58 ? 1 : Math.max(0, 1 - (phase - 0.58) / 0.15));
-        var fillPct = phase < 0.22 ? 0 : Math.min(1, (phase - 0.22) / 0.30);
-        var hudPct = phase < 0.58 ? 0 : Math.min(1, (phase - 0.58) / 0.22);
-
-        var barrelY = cy + 6;
-        var barrelStartX = hopperX - 24;
-        var barrelEndX = moldX - 66;
-        var barrelW = Math.max(80, barrelEndX - barrelStartX);
-
-        var hpG = mCtx.createLinearGradient(hopperX - 36, barrelY - 108, hopperX + 36, barrelY - 108);
-        hpG.addColorStop(0, '#334155'); hpG.addColorStop(0.5, '#64748B'); hpG.addColorStop(1, '#1E293B');
-        mCtx.fillStyle = hpG;
-        mCtx.beginPath();
-        mCtx.moveTo(hopperX - 38, barrelY - 108);
-        mCtx.lineTo(hopperX + 38, barrelY - 108);
-        mCtx.lineTo(hopperX + 16, barrelY - 26);
-        mCtx.lineTo(hopperX - 16, barrelY - 26);
-        mCtx.closePath(); mCtx.fill();
-        mCtx.strokeStyle = 'rgba(255,255,255,0.2)'; mCtx.lineWidth = 1.5; mCtx.stroke();
-
-        for (var p = 0; p < 10; p++) {
-          var dropT = ((moldTick * 0.025 + p * 0.11) % 1);
-          var px = hopperX + Math.sin(p * 2.1) * 14 * (1 - dropT * 0.5);
-          var py = (barrelY - 96) + dropT * 74;
-          drawHeroPellet3D(mCtx, px, py, p * 0.5 + moldTick * 0.04, cfg.pelletLight, cfg.pelletDark);
-        }
-
-        var brG = mCtx.createLinearGradient(0, barrelY - 24, 0, barrelY + 24);
-        brG.addColorStop(0, '#64748B'); brG.addColorStop(0.5, '#1E293B'); brG.addColorStop(1, '#0F172A');
-        mCtx.fillStyle = brG;
-        mCtx.beginPath(); mCtx.roundRect(barrelStartX, barrelY - 22, barrelW, 44, 6); mCtx.fill();
-
-        mCtx.save();
-        mCtx.beginPath(); mCtx.rect(barrelStartX + 6, barrelY - 11, barrelW - 12, 22); mCtx.clip();
-        mCtx.fillStyle = '#090D0B'; mCtx.fillRect(barrelStartX + 6, barrelY - 11, barrelW - 12, 22);
-        for (var sx = barrelStartX - 20; sx < barrelEndX + 20; sx += 18) {
-          var offset = (moldTick * 1.4) % 18;
-          mCtx.fillStyle = sx > barrelStartX + barrelW * 0.55 ? cfg.melt : '#94A3B8';
-          mCtx.beginPath(); mCtx.roundRect(sx + offset, barrelY - 10, 9, 20, 2); mCtx.fill();
-        }
-        mCtx.restore();
-
-        for (var hb = 0; hb < 3; hb++) {
-          var hbx = barrelStartX + barrelW * (0.28 + hb * 0.24);
-          var heatAlpha = 0.55 + Math.sin(moldTick * 0.15 + hb) * 0.25;
-          mCtx.fillStyle = 'rgba(251,146,60,' + heatAlpha + ')';
-          mCtx.fillRect(hbx, barrelY - 25, 10, 50);
-        }
-
-        if (fillPct > 0 && fillPct < 1) {
-          mCtx.fillStyle = '#FB923C';
-          mCtx.fillRect(barrelEndX, barrelY - 5, 28, 10);
-        }
-
-        mCtx.fillStyle = '#FDBA74'; mCtx.font = 'bold 10px monospace'; mCtx.textAlign = 'center';
-        mCtx.fillText(cfg.temp + '°C BARREL', barrelStartX + barrelW * 0.5, barrelY + 46);
-
-        var moldGap = (1 - clampClose) * 26;
-        mCtx.fillStyle = '#1E293B';
-        mCtx.beginPath(); mCtx.roundRect(moldX - 64, cy - 82, 128, 164, 16); mCtx.fill();
-        mCtx.strokeStyle = 'rgba(255,255,255,0.16)'; mCtx.lineWidth = 1.5; mCtx.stroke();
-
-        var mtG = mCtx.createLinearGradient(0, cy - 66, 0, cy - 8);
-        mtG.addColorStop(0, '#94A3B8'); mtG.addColorStop(1, '#334155');
-        mCtx.fillStyle = mtG;
-        mCtx.beginPath(); mCtx.roundRect(moldX - 50, cy - 58 - moldGap * 0.5, 100, 32, 6); mCtx.fill();
-
-        var mbG = mCtx.createLinearGradient(0, cy + 8, 0, cy + 66);
-        mbG.addColorStop(0, '#475569'); mbG.addColorStop(1, '#1E293B');
-        mCtx.fillStyle = mbG;
-        mCtx.beginPath(); mCtx.roundRect(moldX - 50, cy + 26 + moldGap * 0.5, 100, 32, 6); mCtx.fill();
-
-        mCtx.save();
-        mCtx.translate(moldX, cy + 2);
-        var popScale = 0.85 + fillPct * 0.15 + (1 - clampClose) * 0.12;
-        mCtx.scale(popScale, popScale);
-
-        if (moldMode === 0) {
-          mCtx.fillStyle = '#0F172A'; mCtx.strokeStyle = 'rgba(110,231,183,0.35)'; mCtx.lineWidth = 2;
-          mCtx.beginPath();
-          for (var g = 0; g < 8; g++) {
-            var a1 = g * Math.PI / 4, a2 = a1 + Math.PI / 8;
-            if (g === 0) mCtx.moveTo(Math.cos(a1) * 32, Math.sin(a1) * 32);
-            else mCtx.lineTo(Math.cos(a1) * 32, Math.sin(a1) * 32);
-            mCtx.lineTo(Math.cos(a2) * 24, Math.sin(a2) * 24);
+        for (var i = 0; i < morphPts.length; i++) {
+          var p = morphPts[i];
+          var a = (i / morphPts.length) * Math.PI * 2 + moldTick * 0.008;
+          var tx = 0, ty = 0;
+          if (moldMode === 0) {
+            var rad = (i % 2 === 0) ? 95 : 70;
+            tx = Math.cos(a) * rad; ty = Math.sin(a) * rad;
+          } else if (moldMode === 1) {
+            tx = ((i / morphPts.length) - 0.5) * 240;
+            ty = Math.sin(a * 6) * 48;
+          } else if (moldMode === 2) {
+            tx = Math.cos(a) * 120; ty = Math.sin(a * 2) * 52;
+          } else {
+            var side = Math.floor(i / 18), seg = (i % 18) / 18;
+            if (side === 0) { tx = -95 + seg * 190; ty = -55; }
+            else if (side === 1) { tx = 95; ty = -55 + seg * 110; }
+            else if (side === 2) { tx = 95 - seg * 190; ty = 55; }
+            else { tx = -95; ty = 55 - seg * 110; }
           }
-          mCtx.closePath(); mCtx.fill(); mCtx.stroke();
-          mCtx.save(); mCtx.clip();
-          mCtx.fillStyle = fillPct < 0.99 ? '#FB923C' : '#34D399';
-          mCtx.fillRect(-36, 36 - fillPct * 72, 72, 72);
-          mCtx.restore();
-          mCtx.fillStyle = '#090F0C'; mCtx.beginPath(); mCtx.arc(0, 0, 11, 0, Math.PI * 2); mCtx.fill();
-        } else if (moldMode === 1) {
-          for (var rp = -26; rp <= 26; rp += 10) {
-            var active = ((rp + 26) / 52) <= fillPct;
-            mCtx.fillStyle = active ? '#38BDF8' : '#1E293B';
-            mCtx.beginPath(); mCtx.roundRect(rp - 3.5, -20, 7, 40, 2); mCtx.fill();
+          var fx = p.ax + Math.sin(moldTick * 0.03 + p.seed) * 25;
+          var fy = p.ay + Math.cos(moldTick * 0.025 + p.seed) * 22;
+          var x = cx + fx + (tx - fx) * morphAmt;
+          var y = cy + fy + (ty - fy) * morphAmt;
+
+          mCtx.fillStyle = cfg.pelletLight;
+          mCtx.beginPath(); mCtx.arc(x, y, 2.5 + morphAmt * 1.4, 0, Math.PI * 2); mCtx.fill();
+
+          if (i > 0) {
+            var prevA = ((i - 1) / morphPts.length) * Math.PI * 2 + moldTick * 0.008;
+            mCtx.strokeStyle = 'rgba(110,231,183,' + (0.08 + morphAmt * 0.25) + ')';
+            mCtx.lineWidth = 1;
+            mCtx.beginPath(); mCtx.moveTo(x, y); mCtx.lineTo(cx + tx * morphAmt, cy + ty * morphAmt); mCtx.stroke();
           }
-        } else if (moldMode === 2) {
-          mCtx.fillStyle = 'rgba(226,232,240,' + (0.15 + fillPct * 0.72) + ')';
-          mCtx.beginPath(); mCtx.roundRect(-30, -20, 60, 40, 5); mCtx.fill();
-          mCtx.strokeStyle = '#FFFFFF'; mCtx.lineWidth = 1.5; mCtx.stroke();
-        } else {
-          mCtx.fillStyle = fillPct > 0.2 ? '#166534' : '#1E293B';
-          mCtx.beginPath(); mCtx.roundRect(-30, -20, 60, 40, 4); mCtx.fill();
-          mCtx.strokeStyle = '#A7F3D0'; mCtx.lineWidth = 1.8; mCtx.stroke();
         }
-        mCtx.restore();
-
-        mCtx.fillStyle = clampClose < 0.5 ? '#6EE7B7' : '#94A3B8';
-        mCtx.font = 'bold 10px monospace'; mCtx.textAlign = 'center';
-        mCtx.fillText(clampClose < 0.5 ? 'EJECT · COMPLETE' : 'INJECTION FILL ' + Math.round(fillPct * 100) + '%', moldX, cy + 104);
-
-        mCtx.save();
-        mCtx.fillStyle = 'rgba(15,23,20,0.85)';
-        mCtx.strokeStyle = hudPct > 0.1 ? 'rgba(52,211,153,0.45)' : 'rgba(255,255,255,0.12)';
-        mCtx.lineWidth = 1.5;
-        mCtx.beginPath(); mCtx.roundRect(hudX, cy - 82, hudW, 164, 14); mCtx.fill(); mCtx.stroke();
-
-        mCtx.textAlign = 'left';
-        mCtx.fillStyle = '#6EE7B7'; mCtx.font = 'bold 10px monospace';
-        mCtx.fillText('LIVE SPEC HUD · ' + cfg.name, hudX + 14, cy - 58);
-
-        mCtx.fillStyle = '#FFFFFF'; mCtx.font = 'bold 12px Pretendard,sans-serif';
-        mCtx.fillText(cfg.label, hudX + 14, cy - 38);
-
-        cfg.hud.forEach(function (item, i) {
-          var ry = cy - 8 + i * 34;
-          var barW = Math.max(40, hudW - 28);
-          var prog = Math.max(0.18, hudPct) * item.pct;
-
-          mCtx.fillStyle = '#94A3B8'; mCtx.font = '10px Pretendard,sans-serif'; mCtx.textAlign = 'left';
-          mCtx.fillText(item.k, hudX + 14, ry);
-
-          mCtx.fillStyle = '#FFFFFF'; mCtx.font = 'bold 11px monospace'; mCtx.textAlign = 'right';
-          mCtx.fillText(item.v, hudX + hudW - 14, ry);
-
-          mCtx.fillStyle = 'rgba(255,255,255,0.1)';
-          mCtx.beginPath(); mCtx.roundRect(hudX + 14, ry + 7, barW, 6, 3); mCtx.fill();
-
-          mCtx.fillStyle = item.c;
-          mCtx.beginPath(); mCtx.roundRect(hudX + 14, ry + 7, barW * prog, 6, 3); mCtx.fill();
-        });
-        mCtx.restore();
+        mCtx.fillStyle = '#6EE7B7'; mCtx.font = 'bold 12px monospace'; mCtx.textAlign = 'center';
+        mCtx.fillText(cfg.name + ' · MOLECULAR MORPHING', cx, h - 42);
+        mCtx.fillStyle = '#FFFFFF'; mCtx.font = 'bold 16px Pretendard,sans-serif';
+        mCtx.fillText(cfg.label, cx, h - 18);
 
         requestAnimationFrame(renderMoldHero);
       }
