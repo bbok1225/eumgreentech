@@ -1711,4 +1711,246 @@
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;369cc191f4f441ec93b3bf4e3542c035&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
 <script>window.addEventListener('DOMContentLoaded',function(){try{var s=JSON.parse(document.getElementById('ecoone-site-state').textContent);var ps=JSON.parse(localStorage.getItem('ecoone_v7_posts')||s.ecoone_v7_posts||'[]');if(typeof ecoSyncCounts==='function')ecoSyncCounts(ps.length);}catch(e){}});</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;369cc191f4f441ec93b3bf4e3542c035&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+<script id="ecoone-github-sync-script">
+(function () {
+  var CFG_KEY = 'ecoone_gh_cfg_v1';
+
+  function guessRepoInfo() {
+    var owner = 'bbok1225', repo = 'eumgreentech';
+    try {
+      var h = String(location.hostname || '');
+      if (h.endsWith('.github.io')) owner = h.split('.')[0] || owner;
+      var seg = String(location.pathname || '').split('/').filter(Boolean)[0];
+      if (seg && seg.indexOf('.html') === -1) repo = seg;
+    } catch (e) {}
+    return { owner: owner, repo: repo, branch: 'main', path: 'index.html', token: '' };
+  }
+
+  function loadCfg() {
+    var def = guessRepoInfo();
+    try {
+      var raw = localStorage.getItem(CFG_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        return Object.assign(def, parsed);
+      }
+    } catch (e) {}
+    return def;
+  }
+
+  function saveCfg(cfg) {
+    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  }
+
+  function b64ToUtf8(b64) {
+    var bin = atob(String(b64 || '').replace(/\s+/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  function utf8ToB64(str) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var res = String(fr.result || '');
+        var idx = res.indexOf(',');
+        resolve(idx >= 0 ? res.slice(idx + 1) : res);
+      };
+      fr.onerror = function () { reject(fr.error || new Error('인코딩 오류')); };
+      fr.readAsDataURL(new Blob([str], { type: 'text/plain;charset=utf-8' }));
+    });
+  }
+
+  function notify(msg) {
+    if (typeof window.showToast === 'function') {
+      window.showToast(msg);
+    } else {
+      alert(msg);
+    }
+  }
+
+  function ensureModal() {
+    if (document.getElementById('ecoGhCfgModal')) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'ecoGhCfgModal';
+    wrap.className = 'hidden fixed inset-0 z-[9999] bg-black/60 flex items-center justify-center p-4';
+    wrap.innerHTML =
+      '<div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-left">' +
+        '<div class="flex items-center justify-between">' +
+          '<h3 class="text-lg font-bold text-gray-900">GitHub 바로 반영 설정</h3>' +
+          '<button type="button" id="ecoGhCloseBtn" class="text-gray-400 hover:text-gray-700 text-xl font-bold px-2">&times;</button>' +
+        '</div>' +
+        '<p class="text-xs text-gray-600 leading-relaxed">토큰은 <b>사장님 이 컴퓨터 브라우저에만</b> 안전하게 저장되며 홈페이지 파일(index.html) 안에는 절대 들어가지 않습니다.</p>' +
+        '<div class="space-y-3 text-xs">' +
+          '<div><label class="block font-semibold text-gray-700 mb-1">GitHub 토큰 (ghp_... 또는 github_pat_...)</label>' +
+          '<input id="ecoGhTokenInp" type="password" placeholder="여기에 GitHub 토큰 붙여넣기" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" /></div>' +
+          '<div class="grid grid-cols-2 gap-2">' +
+            '<div><label class="block font-semibold text-gray-700 mb-1">아이디 (Owner)</label>' +
+            '<input id="ecoGhOwnerInp" type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" /></div>' +
+            '<div><label class="block font-semibold text-gray-700 mb-1">저장소 (Repo)</label>' +
+            '<input id="ecoGhRepoInp" type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" /></div>' +
+          '</div>' +
+          '<div class="bg-gray-50 border border-gray-200 rounded-lg p-3 text-[11px] text-gray-600 space-y-1">' +
+            '<div class="font-bold text-gray-800">토큰을 잊어버리셨을 때 1분 발급 순서:</div>' +
+            '<div>1. GitHub 로그인 → 우측 상단 프로필 → Settings</div>' +
+            '<div>2. 맨 아래 Developer settings → Personal access tokens → Tokens (classic)</div>' +
+            '<div>3. Generate new token (classic) → <b>repo</b> 체크 → Generate token 후 복사</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flex justify-end gap-2 pt-2">' +
+          '<button type="button" id="ecoGhCancelBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-xs font-semibold text-gray-700">취소</button>' +
+          '<button type="button" id="ecoGhSaveCfgBtn" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">토큰 저장</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+
+    function closeM() { wrap.classList.add('hidden'); }
+    document.getElementById('ecoGhCloseBtn').addEventListener('click', closeM);
+    document.getElementById('ecoGhCancelBtn').addEventListener('click', closeM);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeM(); });
+    document.getElementById('ecoGhSaveCfgBtn').addEventListener('click', function () {
+      var cfg = loadCfg();
+      cfg.token = document.getElementById('ecoGhTokenInp').value.trim();
+      cfg.owner = document.getElementById('ecoGhOwnerInp').value.trim() || 'bbok1225';
+      cfg.repo = document.getElementById('ecoGhRepoInp').value.trim() || 'eumgreentech';
+      if (!cfg.token) { alert('GitHub 토큰을 입력해 주세요.'); return; }
+      saveCfg(cfg);
+      closeM();
+      notify('GitHub 토큰이 이 컴퓨터에 저장되었습니다!');
+    });
+  }
+
+  function openCfgModal() {
+    ensureModal();
+    var cfg = loadCfg();
+    document.getElementById('ecoGhTokenInp').value = cfg.token || '';
+    document.getElementById('ecoGhOwnerInp').value = cfg.owner || 'bbok1225';
+    document.getElementById('ecoGhRepoInp').value = cfg.repo || 'eumgreentech';
+    document.getElementById('ecoGhCfgModal').classList.remove('hidden');
+  }
+
+  async function pushToGithubNow(btn) {
+    var cfg = loadCfg();
+    if (!cfg.token) {
+      openCfgModal();
+      return;
+    }
+    var origText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'GitHub 반영 중...';
+
+    try {
+      var postsRaw = localStorage.getItem('ecoone_v7_posts');
+      var slotsRaw = localStorage.getItem('ecoone_v7_slots');
+      if (postsRaw && postsRaw.indexOf('idb-video:') !== -1) {
+        if (!confirm('브라우저에서 직접 올린 대용량 영상이 포함되어 있습니다. 해당 영상은 다른 폰에서 재생되지 않을 수 있습니다(대량 영상은 PC의 new_media 사용 권장). 나머지 수정·삭제 내역만 GitHub에 반영할까요?')) {
+          btn.disabled = false;
+          btn.textContent = origText;
+          return;
+        }
+      }
+
+      var apiBase = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo);
+      var headers = {
+        'Authorization': 'Bearer ' + cfg.token,
+        'Accept': 'application/vnd.github+json'
+      };
+
+      var metaRes = await fetch(apiBase + '/contents/' + cfg.path + '?ref=' + encodeURIComponent(cfg.branch) + '&_=' + Date.now(), { headers: headers });
+      if (metaRes.status === 401 || metaRes.status === 403) {
+        throw new Error('토큰이 잘못되었거나 repo 권한이 없습니다. [GitHub 토큰] 버튼에서 토큰을 다시 확인해 주세요.');
+      }
+      if (!metaRes.ok) {
+        throw new Error('GitHub 파일 조회 실패 (상태코드 ' + metaRes.status + ')');
+      }
+      var meta = await metaRes.json();
+      var sha = meta.sha;
+
+      var htmlText = '';
+      if (meta.content) {
+        htmlText = b64ToUtf8(meta.content);
+      } else {
+        var blobRes = await fetch(apiBase + '/git/blobs/' + sha, { headers: headers });
+        if (!blobRes.ok) throw new Error('GitHub 원본 읽기 실패 (' + blobRes.status + ')');
+        var blobData = await blobRes.json();
+        htmlText = b64ToUtf8(blobData.content);
+      }
+
+      var reSt = /(<script[^>]*id=["']ecoone-site-state["'][^>]*>)([\s\S]*?)(<\/script>)/i;
+      var m = reSt.exec(htmlText);
+      if (!m) throw new Error('index.html 내부 상태 데이터를 찾지 못했습니다.');
+
+      var stateObj = JSON.parse(m[2]);
+      if (postsRaw) stateObj.ecoone_v7_posts = postsRaw;
+      if (slotsRaw) stateObj.ecoone_v7_slots = slotsRaw;
+      stateObj.version = Date.now();
+
+      var postsArr = JSON.parse(stateObj.ecoone_v7_posts || '[]');
+      var cnt = postsArr.length;
+
+      function syncStatic(txt) {
+        txt = txt.replace(/((?:원료·현장|소식·제품)\s*갤러리\s*\()\d+(\s*건\))/g, '$1' + cnt + '$2');
+        txt = txt.replace(/(제품\s*실사\s*전체\s*보기\s*\()\d+(\s*건\))/g, '$1' + cnt + '$2');
+        txt = txt.replace(/(전체\s*)\d+(\s*개\s*갤러리\s*열기)/g, '$1' + cnt + '$2');
+        txt = txt.replace(/(게시물\s*)\d+/g, '$1' + cnt);
+        return txt;
+      }
+
+      var idxStart = m.index + m[1].length;
+      var idxEnd = idxStart + m[2].length;
+      var updatedHtml = syncStatic(htmlText.slice(0, idxStart)) + JSON.stringify(stateObj) + syncStatic(htmlText.slice(idxEnd));
+
+      var b64Payload = await utf8ToB64(updatedHtml);
+      var putRes = await fetch(apiBase + '/contents/' + cfg.path, {
+        method: 'PUT',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+        body: JSON.stringify({
+          message: '웹 관리자에서 바로 반영 (게시물 ' + cnt + '건)',
+          content: b64Payload,
+          sha: sha,
+          branch: cfg.branch
+        })
+      });
+
+      if (!putRes.ok) {
+        var errTxt = await putRes.text();
+        throw new Error('GitHub 저장 실패 (' + putRes.status + '): ' + errTxt.slice(0, 120));
+      }
+
+      alert('✅ GitHub에 바로 반영되었습니다! (현재 게시물 ' + cnt + '건)\n약 1분 뒤 다른 컴퓨터와 휴대폰에서도 자동으로 적용됩니다.');
+    } catch (err) {
+      alert('⚠️ 반영 중 오류: ' + (err && err.message ? err.message : String(err)));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = origText;
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', function () {
+    var anchor = document.getElementById('adminWritePostBtn');
+    if (!anchor || !anchor.parentElement) return;
+    if (document.getElementById('ecoGhPushBtn')) return;
+
+    var pushBtn = document.createElement('button');
+    pushBtn.type = 'button';
+    pushBtn.id = 'ecoGhPushBtn';
+    pushBtn.textContent = 'GitHub 바로 반영';
+    pushBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition cursor-pointer';
+    pushBtn.addEventListener('click', function () { pushToGithubNow(pushBtn); });
+
+    var cfgBtn = document.createElement('button');
+    cfgBtn.type = 'button';
+    cfgBtn.id = 'ecoGhCfgBtn';
+    cfgBtn.textContent = 'GitHub 토큰';
+    cfgBtn.className = 'px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold border border-gray-300 transition cursor-pointer';
+    cfgBtn.addEventListener('click', openCfgModal);
+
+    anchor.parentElement.appendChild(pushBtn);
+    anchor.parentElement.appendChild(cfgBtn);
+  });
+})();
+</script>
+
 </body></html>
